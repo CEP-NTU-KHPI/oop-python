@@ -1,0 +1,10 @@
+Do something with arg 'n=5'
+Do something before function call.
+==> function 'foo' called...
+Do something after function call.
+15
+Do something with arg 'n=10'
+Do something before function call.
+==> function 'bar' called...
+Do something after function call.
+15

@@ -1,0 +1,2 @@
+ambiguous.cpp:6:15: error: request for member 'run' is ambiguous
+ambiguous.cpp:7:14: error: request for member 'run' is ambiguous

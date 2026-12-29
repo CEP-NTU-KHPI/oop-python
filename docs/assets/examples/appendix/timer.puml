@@ -1,0 +1,39 @@
+@startuml Timer 
+'UML of Timer class
+
+class Timer {
+_counter
+_start
+elapsed
+running
+--
+__init__()
+__enter__()
+__exit__()
+start()
+stop()
+reset()
+}
+@enduml
+
+@startuml Timer2
+'UML of Timer class
+skinparam monochrome false
+skinparam defaultFontSize 16
+skinparam classFontSize 18
+skinparam defaultFontName Roboto
+hide circle
+class Timer #LightGoldenRodYellow {
+    #_counter : Callable 
+    #_start : float | None
+    +elapsed : float
+    +running : bool
+    --
+    +__init__() : None
+    +__enter__() : Timer
+    +__exit__() : None
+    +start() : None
+    +stop() : None
+    +reset() : None
+}
+@enduml

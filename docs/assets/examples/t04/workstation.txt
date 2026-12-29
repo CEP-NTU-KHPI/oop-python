@@ -1,0 +1,20 @@
+Крок 1. Створення об'єктів.
+Крок 2. Створення робочого місця.
+Workstation is Off
+Крок 3. Вмикання обладнання.
+Computer is 'On'.
+Display is 'On'.
+Keyboard is 'On'.
+Workstation is On
+Крок 4. Вимикання обладнання.
+Computer is 'Off'.
+Display is 'Off'.
+Keyboard is 'Off'.
+Workstation is Off
+Крок 5. Видалення робочого місця.
+Workstation will be deleted.
+Крок 6. Перевірка стану компонентів.
+Computer is 'Off'.
+Keyboard is 'Off'.
+Крок 7. Перевірка стану робочого місця.
+NameError: name 'ws' is not defined

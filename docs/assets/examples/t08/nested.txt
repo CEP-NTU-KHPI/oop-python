@@ -1,0 +1,2 @@
+<bold> <italic> 2020-10-10 17:14:05.461868: Some useful text </italic></bold>
+<bold> <italic> 2020-10-10 17:14:05.461868: Another useful text </italic></bold>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 7. Множинне успадковування · ООП мовою Python</title>
+<meta content="Тема 7. Множинне успадковування. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/07.html" rel="canonical"/>
+
+
+
+<meta content="Тема 7. Множинне успадковування · ООП мовою Python" property="og:title"/><meta content="Тема 7. Множинне успадковування. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/07.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 7. Множинне успадковування · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/07.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-07.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a aria-current="page" href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 7 з 10</div><h1>Множинне успадковування</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Простежимо, як Python вибирає реалізацію методу, коли клас має кілька базових класів.</p>
+<h2 class="section" id="section-1">Множинне успадковування</h2>
+<p>Основною мотивацією використання множинного успадковування є зменшення обсягу дублювання коду за рахунок використання інтерфейсів декількох базових класів.</p>
+<p>Приклад 7.1. Побудуємо діаграму класів для професора університету (Professor) і реалізуємо її мовою Python.</p>
+<figure><div class="images triple"><a aria-label="Збільшити. Рис. 7.1. Варіанти побудови діаграми класів а" href="../assets/figures/fig-074.png"><img alt="Рис. 7.1. Варіанти побудови діаграми класів а" loading="lazy" src="../assets/figures/fig-074.png"/>а</a><a aria-label="Збільшити. Рис. 7.1. Варіанти побудови діаграми класів б" href="../assets/figures/fig-075.png"><img alt="Рис. 7.1. Варіанти побудови діаграми класів б" loading="lazy" src="../assets/figures/fig-075.png"/>б</a><a aria-label="Збільшити. Рис. 7.1. Варіанти побудови діаграми класів в" href="../assets/figures/fig-076.png"><img alt="Рис. 7.1. Варіанти побудови діаграми класів в" loading="lazy" src="../assets/figures/fig-076.png"/>в</a></div><figcaption>Рис. 7.1. Варіанти побудови діаграми класів</figcaption></figure>
+<p>Можливими є декілька варіантів<sup><a href="#n-86" id="ref-86">[86]</a></sup> рішення поставленої задачі (рис. 7.1), вибір конкретного варіанту в першу чергу залежить від мови програмування, прийнятих шаблонів проєктування на проєкті, вимог до швидкодії, ресурсів та ін.</p>
+<p>Варіанти з одиночним успадковуванням (рис. 7.1, а) та композицією (рис. 7.1, б) ми вже розглянули. Застосуємо множинне успадковування (рис. 7.1, в).</p>
+<p>Очевидно, що професор в університеті є людиною і найманим працівником одночасно, тому клас Professor успадковує інтерфейс обох означених вище класів Person (run()) та Employee (work()), а також реалізує специфічну для себе поведінку (вміє робити дослідження research()).</p>
+<p>Множинне успадковування — це успадковування від двох або більше безпосередніх базових класів.</p>
+<p>Відповідна програма:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/professor.py">t07/professor.py</a></span></header><pre tabindex="0"><code>class Person():
+    def run(self):
+        print("I can run.")
+
+class Employee():
+    def work(self):
+        print("I can work.")
+
+class Professor(Person, Employee):
+    def research(self):
+        print("I can research.")
+
+if __name__ == '__main__':
+    professor = Professor()
+    professor.run()
+    professor.work()
+    professor.research()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/professor.txt">t07/professor.txt</a></span></header><pre tabindex="0"><code>I can run.
+I can work.
+I can research.
+</code></pre></div>
+<p>Що відбудеться, якщо обидва базові класи визначають метод з однаковим ім’ям?</p>
+<p>Приклад 7.2. Нехай обидва базові класи містять метод із однаковим іменем та сигнатурою, наприклад, run(). Додавши клас Lecturer (Лектор), отримаємо діаграму класів, представлену на рис. 7.2.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 7.2. Діаграма класів" href="../assets/figures/fig-077.png"><img alt="Рис. 7.2. Діаграма класів" loading="lazy" src="../assets/figures/fig-077.png"/></a></div><figcaption>Рис. 7.2. Діаграма класів</figcaption></figure>
+<p>Для того, щоб розрізнити який метод було викликано, для класу Person будемо друкувати «Person says 'I can run.'», а для робітника — «Employee says 'I can't run.'»</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/order.py">t07/order.py</a></span></header><pre tabindex="0"><code>class Person():
+    def run(self):
+        print("Person says 'I can run.'")
+
+class Employee():
+    def run(self):
+        print("Employee says 'I can't run.'")
+
+class Professor(Person, Employee):
+    def research(self):
+        print("I can research.")
+
+class Lecturer(Employee, Person):
+    def lecture(self):
+        print("I can lecture.")
+
+if __name__=='__main__':
+    professor = Professor()
+    professor.run()
+    lecturer = Lecturer()
+    lecturer.run()
+</code></pre></div>
+<p>Питання. У класі Professor спочатку вказано Person, потім Employee. У класі Lecturer їх перелічено у зворотному порядку. Які повідомлення виведе програма?</p>
+<p>Давайте спробуємо зробити прогноз (рис. 7.3).</p>
+<div class="wide" tabindex="0"><table><caption>Рис. 7.3. Варіанти виводу повідомлень на екран</caption><tr><td>Варіант А:
+Person says 'I can run.'
+Employee says 'I can't run.'
+Person says 'I can run.'
+Employee says 'I can't run.'</td><td>Варіант Б:
+Person says 'I can run.'
+Person says 'I can run.'</td></tr><tr><td>Варіант В:
+Employee says 'I can't run.'
+Employee says 'I can't run.'</td><td>Варіант Д:
+Person says 'I can run.'
+Employee says 'I can't run.'</td></tr></table></div>
+<p>Правильним є варіант Д:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/order.txt">t07/order.txt</a></span></header><pre tabindex="0"><code>Person says 'I can run.'
+Employee says 'I can't run.'
+</code></pre></div>
+<p>Кожний підклас успадкував власний варіант run(). Якщо за умовою задачі обидва мають використовувати реалізацію Person, другий виклик дає хибний результат.</p>
+<p>Під час пошуку методу Python враховує порядок базових класів у визначенні підкласу. Пошук за іменем завершується, щойно знайдено відповідний атрибут. Сумісність аргументів перевіряють під час виклику.</p>
+<p>Щоб використати реалізацію Person в обох класах, можна змінити порядок базових класів у визначенні Lecturer. Якщо змінити потрібно тільки один виклик, запишемо Person.run(lecturer).</p>
+<p>Питання. Де почнеться пошук методу run(), якщо визначити в класі Lecturer власний метод run() і викликати в ньому super().run()?</p>
+<p>Які зміни в будові класів дадуть змогу усунути залежність результату від порядку базових класів?</p>
+<p>До цього питання повернемося після розгляду порядку пошуку методів. Множинне успадковування класів<sup><a href="#n-87" id="ref-87">[87]</a></sup> підтримують, зокрема, Python і C++. У Java та C# клас може безпосередньо успадковувати тільки один клас і реалізувати кілька інтерфейсів.</p>
+<p>Відтворимо приклад мовою C++. За замовчуванням у struct члени класу й успадковування відкриті, у class — закриті. Збережемо оголошення класів у файлі roles.hpp.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/roles.hpp">t07/roles.hpp</a></span></header><pre tabindex="0"><code>#include &lt;iostream&gt;
+struct Person {
+    virtual void run() {
+        std::cout &lt;&lt; "Person says \"I can run.\"" &lt;&lt; std::endl;
+    }
+};
+struct Employee {
+    virtual void run() {
+        std::cout &lt;&lt; "Employee says \"I can work.\"" &lt;&lt; std::endl;
+    }
+};
+struct Professor : public Person, public Employee {
+    void research() {
+        std::cout &lt;&lt; "I can research." &lt;&lt; std::endl;
+    }
+};
+struct Lecturer : public Employee, public Person {
+    void lecture() {
+        std::cout &lt;&lt; "I can lecture." &lt;&lt; std::endl;
+    }
+};
+</code></pre></div>
+<p>У кожному з класів Professor і Lecturer доступні дві реалізації run(). З’ясуємо, чи залежить вибір методу в C++ від порядку оголошення базових класів.</p>
+<p>Збережемо файл ambiguous.cpp у тому самому каталозі, що й roles.hpp. Викличемо run() без уточнення імені базового класу.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/ambiguous.cpp">t07/ambiguous.cpp</a></span></header><div class="expected">Очікуваний результат — помилка компіляції через неоднозначний виклик.</div><pre tabindex="0"><code>#include "roles.hpp"
+// Очікуємо помилку через неоднозначний виклик run().
+int main() {
+    Professor professor = Professor();
+    Lecturer lecturer = Lecturer();
+    professor.run();
+    lecturer.run();
+    }
+</code></pre></div>
+<p>Компілятор повідомляє про неоднозначність обох викликів (рис. 7.4). Наведемо два рядки з діагностики g++.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/ambiguous.txt">t07/ambiguous.txt</a></span></header><pre tabindex="0"><code>ambiguous.cpp:6:15: error: request for member 'run' is ambiguous
+ambiguous.cpp:7:14: error: request for member 'run' is ambiguous
+</code></pre></div>
+<p>Слово ambiguous вказує, що компілятор знайшов кілька придатних кандидатів. Уточнимо ім’я базового класу для кожного виклику:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/qualified.cpp">t07/qualified.cpp</a></span></header><pre tabindex="0"><code>#include "roles.hpp"
+int main() {
+    Professor professor;
+    Lecturer lecturer;
+    professor.Person::run();
+    lecturer.Person::run();
+}
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 7.4. Попередження IDE Visual Studio Code" href="../assets/figures/fig-078.png"><img alt="Рис. 7.4. Попередження IDE Visual Studio Code" loading="lazy" src="../assets/figures/fig-078.png"/></a></div><figcaption>Рис. 7.4. Попередження IDE Visual Studio Code</figcaption></figure>
+<p>У C++ об’єкт Professor містить два різні базові підоб’єкти — Person і Employee. Кожний із цих класів оголошує власний метод run(). Кваліфіковані виклики в обох випадках вибирають реалізацію Person.</p>
+<h2 class="section" id="section-2">Ромбовидне успадковування (diamond problem)</h2>
+<p>Розглянемо типову проблему при множинному успадковуванні — ромбовидне успадковування (diamond problem). Успадковування у вигляді ромбу виникає в томякщо два або більше базових класи мають загальний базовий клас (пращура)<sup><a href="#n-88" id="ref-88">[88]</a></sup>, тоді від їхнього підкласу існує два або більше альтернативних шляхи до їх пращура (рис. 7.5).</p>
+<p>У ромбоподібній ієрархії<sup><a href="#n-89" id="ref-89">[89]</a></sup> спільний базовий клас успадковують кількома шляхами. Простежимо, у якій послідовності Python перевіряє класи під час пошуку методу.</p>
+<p>Приклад 7.3. Дочірній клас не визначає жодних методів, а буде намагатися використовувати методи батьківських класів, а саме do_work().</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/printer.py">t07/printer.py</a></span></header><pre tabindex="0"><code>class Peripheral():
+   def do_work(self):
+       print("Nothing to do.")
+
+class Scanner(Peripheral):
+   def do_work(self):
+       print("Scan document.")
+
+class Printer(Peripheral):
+   def do_work(self):
+       print("Print document.")
+
+class Copier(Printer, Scanner): pass
+
+if __name__ == '__main__':
+    copier = Copier()
+    copier.do_work()
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 7.5. Ромбовидна ієрархія успадковування" href="../assets/figures/fig-079.png"><img alt="Рис. 7.5. Ромбовидна ієрархія успадковування" loading="lazy" src="../assets/figures/fig-079.png"/></a></div><figcaption>Рис. 7.5. Ромбовидна ієрархія успадковування</figcaption></figure>
+<p>Для першого оголошення Copier програма виведе «Print document.». Збережемо її у файлі printer.py. У другому файлі поміняємо місцями базові класи:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/scanner.py">t07/scanner.py</a></span></header><pre tabindex="0"><code>from printer import Scanner, Printer
+
+class Copier(Scanner, Printer): pass
+
+if __name__=='__main__':
+    copier = Copier()
+    copier.do_work()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/scanner.txt">t07/scanner.txt</a></span></header><pre tabindex="0"><code>Scan document.
+</code></pre></div>
+<p>Отримали інший результат, який аналогічний до прикладу 7.2.</p>
+<p>Перший варіант використовує реалізацію Printer.do_work(), другий — Scanner.do_work(). З’ясуємо, чому в обох випадках метод з Peripheral має нижчий пріоритет.</p>
+<h2 class="section" id="section-3">Алгоритм C3 та MRO</h2>
+<p>Коли від спільного предка до класу веде кілька шляхів, потрібно визначити послідовність пошуку методів за всіма цими шляхами.</p>
+<p>Порядок пошуку методів (method resolution order, MRO) — це послідовність класів, у якій Python шукає атрибути. Першим у ній стоїть сам клас.</p>
+<p>Python обчислює MRO за алгоритмом лінеаризації C3 (див. додаток Д). Алгоритм будує одну послідовність класів з урахуванням трьох вимог:</p>
+<div class="points"><span>•</span><div>кожний клас стоїть перед своїми предками й трапляється в послідовності один раз;</div></div>
+<div class="points"><span>•</span><div>зберігається локальний порядок старшинства — безпосередні базові класи йдуть у тому порядку, у якому їх записано в оголошенні підкласу;</div></div>
+<div class="points"><span>•</span><div>монотонність — якщо в порядку пошуку для базового класу X передує Y, то в порядку пошуку для кожного його підкласу X також передує Y.</div></div>
+<p>Порівняймо порядки пошуку для двох різних оголошень класу Copier:</p>
+<p>L1(Copier) = [Copier, Printer, Scanner, Peripheral, object]</p>
+<p>та</p>
+<p>L2(Copier) = [Copier, Scanner, Printer, Peripheral, object]</p>
+<p>В обох послідовностях Printer і Scanner передують Peripheral. Для кожного з цих класів зберігається порядок Peripheral, object.</p>
+<p>Для Copier(Printer, Scanner) одержимо L1, для Copier(Scanner, Printer) — L2. Якщо вимоги базових класів до порядку пошуку суперечать одна одній, створення підкласу завершується винятком TypeError.</p>
+<p>У першому варіанті пошук do_work() починається з Copier і завершується в Printer. До Scanner і Peripheral пошук уже не доходить.</p>
+<p>Якщо у Printer.do_work() записати super().do_work(), для цього екземпляра Copier виконається Scanner.do_work(). Який метод буде викликано, якщо створити екземпляр самого Printer?</p>
+<p>У звичайному методі екземпляра super() продовжує пошук після класу, у якому записано цей виклик, згідно з MRO фактичного класу екземпляра. Пошук може проминути кілька класів, якщо в них потрібного атрибута немає.</p>
+<p>Порядок пошуку зберігається в кортежі __mro__. Метод mro() повертає список класів. Щоб порівняти його з L1, виведемо тільки імена класів першого варіанта з файла printer.py.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/mro.py">t07/mro.py</a></span></header><pre tabindex="0"><code>from printer import Copier
+
+print([cls.__name__ for cls in Copier.mro()])
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/mro.txt">t07/mro.txt</a></span></header><pre tabindex="0"><code>['Copier', 'Printer', 'Scanner', 'Peripheral', 'object']
+</code></pre></div>
+<h2 class="section" id="section-4">Ініціалізація батьківських класів</h2>
+<p>За множинного успадковування кілька класів можуть ініціалізувати атрибути того самого екземпляра. Узгодимо, які аргументи приймає кожний метод __init__() і які передає далі.</p>
+<p>Приклад 7.4. Ініціалізація екземпляра в ієрархії на рис. 7.6. Параметр *args збирає решту позиційних аргументів у кортеж.</p>
+<p>Клас D не визначає власного методу __init__(). Під час виклику D(1, 2, 3) Python знаходить його в B. Далі B і C за допомогою super() передають решту аргументів за порядком MRO.</p>
+<p>У виразі super().__init__(*args) зірочка перед args розпаковує кортеж у позиційні аргументи.</p>
+<p>Метод B.__init__() записує 1 у self.b, C.__init__() записує 2 у self.c, а A.__init__() записує 3 у self.a. Оскільки __str__() виводить атрибути в порядку a, b, c, отримаємо 3 1 2.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 7.6. Діаграма класів" href="../assets/figures/fig-080.png"><img alt="Рис. 7.6. Діаграма класів" loading="lazy" src="../assets/figures/fig-080.png"/></a></div><figcaption>Рис. 7.6. Діаграма класів</figcaption></figure>
+<p class="authors">Порядок пошуку методів для D(B, C) — D → B → C → A → object.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/positional.py">t07/positional.py</a></span></header><pre tabindex="0"><code>class A(object):
+    def __init__(self, a):
+        self.a = a
+
+class B(A):
+    def __init__(self, b, *args):
+        self.b = b
+        super().__init__(*args)
+
+class C(A):
+    def __init__(self, c, *args):
+        self.c = c
+        super().__init__(*args)
+
+class D(B, C):
+    def __str__(self):
+        return f"{self.a} {self.b} {self.c}"
+if __name__ == '__main__':
+    d = D(1, 2, 3)
+    print(D.__mro__)
+    print(d)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/positional.txt">t07/positional.txt</a></span></header><pre tabindex="0"><code>(&lt;class '__main__.D'&gt;, &lt;class '__main__.B'&gt;, &lt;class '__main__.C'&gt;, &lt;class '__main__.A'&gt;, &lt;class 'object'&gt;)
+3 1 2
+</code></pre></div>
+<p>У другому варіанті метод D.__init__() приймає три аргументи й передає їх далі за іменами. Порядок іменованих аргументів у виклику super().__init__() можна змінити без зміни результату.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/named.py">t07/named.py</a></span></header><pre tabindex="0"><code>class A(object):
+    def __init__(self, a):
+        self.a = a
+
+class B(A):
+    def __init__(self, b, **kwargs):
+        self.b = b
+        super().__init__(**kwargs)
+
+class C(A):
+    def __init__(self, c, **kwargs):
+        self.c = c
+        super().__init__(**kwargs)
+
+class D(B, C):
+    def __init__(self, a,b,c):
+        super().__init__(a=a, b=b, c=c)
+    def __str__(self):
+        return f"a={self.a} b={self.b} c={self.c}"
+
+if __name__ == '__main__':
+    d = D(1, 2, 3)
+    print(d)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/named.txt">t07/named.txt</a></span></header><pre tabindex="0"><code>a=1 b=2 c=3
+</code></pre></div>
+<p>На рис. 7.7 програму зупинено в методі B.__init__().</p>
+<p>Аргумент b отримав значення 2. У словнику kwargs залишилися два ключі — a та c. Метод B.__init__() передасть ці аргументи далі за допомогою super().__init__(**kwargs).</p>
+<p>Метод C.__init__() одержить c = 3 і передасть a = 1 до A.__init__(). Тому цього разу програма виведе a=1 b=2 c=3.</p>
+<p>Для узгодженої ініціалізації кожний учасник виклику приймає потрібні йому аргументи й передає решту далі. До object.__init__() додаткові аргументи надходити не повинні.</p>
+<p>Якщо кільком класам потрібна тільки спільна операція, можна описати її в інтерфейсі. Тоді кожний клас сам визначить, які дані йому потрібні для виконання цієї операції.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 7.7. Фрагмент покрокового виконання програми" href="../assets/figures/fig-081.png"><img alt="Рис. 7.7. Фрагмент покрокового виконання програми" loading="lazy" src="../assets/figures/fig-081.png"/></a></div><figcaption>Рис. 7.7. Фрагмент покрокового виконання програми</figcaption></figure>
+<h2 class="section" id="section-5">Mixins та агрегатні класи</h2>
+<p>При використанні множинного успадковування легко порушити обмеження «is-a», тобто отримати гібридний клас, який використовує методи незалежних та незв’язаних базових класів.</p>
+<p>Домішка (mixin) — клас, який надає іншим класам певну поведінку. Зазвичай його використовують як один із базових класів. У прикладі 7.5 метод домішки звертається до властивості var, яку надає інша гілка ієрархії.</p>
+<p>Кожна домішка повинна визначати чітко окреслену поведінку, реалізуючи кілька дуже тісно пов’язаних методів (операцій). Міксини, як правило, вузькі за обсягом і не призначені для розширення.</p>
+<p>Мотивацією використання домішок є:</p>
+<div class="points"><span>•</span><div>доповнення класу певною поведінкою;</div></div>
+<div class="points"><span>•</span><div>повторне використання однієї операції у кількох класах (приклад 7.5);</div></div>
+<div class="points"><span>•</span><div>об’єднання кількох незалежних груп операцій в одному класі.</div></div>
+<p>Приклад 7.5. Домішка Mixin надає класам D і E метод print_var(), який виводить ім’я класу та значення властивості var.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/mixin.py">t07/mixin.py</a></span></header><pre tabindex="0"><code>class A:
+    def __init__(self, var=100):
+        self.__var = var
+
+    @property
+    def var(self):
+        return self.__var
+
+class B(A) : pass
+
+class C(A) : pass
+
+class Mixin:
+    def print_var(self):
+        print(self.__class__.__name__, "::" ,self.var)
+
+class D(Mixin, B): pass
+class E(Mixin, C): pass
+
+if __name__ == '__main__':
+    D().print_var()
+    E(50).print_var()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t07/mixin.txt">t07/mixin.txt</a></span></header><pre tabindex="0"><code>D :: 100
+E :: 50
+</code></pre></div>
+<p>Домішки можуть успадковувати поведінку декількох слабко зв’язаних класів та надавати певну зручну комбіновану абстракцію користувальницького API. Іншим способом використання множинного успадкування є агрегатний клас, який «… будується головним чином шляхом успадковування домішок і не додає ніякої структури або поведінки …» (Г. Буч).</p>
+<p>Агрегатні класи надають користувачеві більш зручний спосіб використання API, наприклад, class Widget (BaseWidget, Pack, Place, Grid), що поєднує декілька супер-класів.</p>
+<h2 class="section" id="section-6">Альтернативи множинному успадковуванню</h2>
+<p>Замість успадковування кількох реалізацій можна скористатися інтерфейсами або включити до складу об’єкта інші об’єкти й делегувати їм виконання окремих операцій.</p>
+<p>Множинне успадковування не є унікальним для Python, тому і проблеми із визначенням (вибором) методу існують у інших мовах.</p>
+<p>У C++ віртуальне успадковування дає змогу мати один спільний підоб’єкт базового класу в ромбоподібній ієрархії. Якщо обидві гілки перевизначають той самий віртуальний метод, у найнижчому класі потрібно забезпечити єдину остаточну реалізацію.</p>
+<p>У C# та Java клас має не більше одного безпосереднього базового класу й може реалізувати кілька інтерфейсів<sup><a href="#n-90" id="ref-90">[90]</a></sup>.</p>
+<p>Пригадаємо, чим відрізняється абстрактний базовий клас від інтерфейсу (рис. 7.8).</p>
+<p>Абстрактний клас може містити стан екземпляра й реалізації методів. Щоб створити екземпляр конкретного підкласу, для всіх успадкованих абстрактних операцій потрібно надати реалізації.</p>
+<p>Інтерфейс визначає, які операції має підтримувати об’єкт. У Java та C# для деяких операцій можна навести стандартну реалізацію. У Python потрібні операції можна описати за допомогою протоколу.</p>
+<p>Коли кілька інтерфейсів визначають однойменну операцію, потрібно узгодити її зміст і спосіб виклику.</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 7.8. Абстрактний клас та інтерфейс (1)" href="../assets/figures/fig-082.png"><img alt="Рис. 7.8. Абстрактний клас та інтерфейс (1)" loading="lazy" src="../assets/figures/fig-082.png"/></a><a aria-label="Збільшити. Рис. 7.8. Абстрактний клас та інтерфейс (2)" href="../assets/figures/fig-083.png"><img alt="Рис. 7.8. Абстрактний клас та інтерфейс (2)" loading="lazy" src="../assets/figures/fig-083.png"/></a></div><figcaption>Рис. 7.8. Абстрактний клас та інтерфейс</figcaption></figure>
+<p>Ще одним альтернативним підходом є композиція та делегування певних методів (див. приклад 4.8).</p>
+<h2 class="section" id="section-7">Резюме</h2>
+<p>Множинне успадковування дозволяє створити дочірній клас на основі декількох базових і використовується доволі часто. За можливості потрібно дотримуватись всіх обмежень для звичайного успадковування («is-a») на етапі дизайну. Використання захищених атрибутів та методів дозволене у дочірніх класах, але є порушенням принципів інкапсуляції.</p>
+<p>Часто множинне успадковування використовують для побудови агрегатних класів та домішок, тоді зв’язок «is-a» не витримується, але ми отримуємо певні інструменти або зручніші API на основі комбінування декількох класів.</p>
+<p>У Python алгоритм C3 визначає порядок пошуку методів (MRO). Зміна порядку безпосередніх базових класів може змінити реалізацію, яку знайде інтерпретатор.</p>
+<p>Основними мотивами використання успадковування є успадковування інтерфейсу, що призводить до появи нового типу, або успадковування реалізації, що призводить до зменшення надлишкового коду, і як правило, гарно замінюється делегуванням або композицією.</p>
+<p>Якщо один базовий клас зберігає основний стан об’єкта, а домішки додають окремі операції, простіше узгодити ініціалізацію атрибутів. У прикладі 7.4 ми розглянули випадок, коли стан мають одразу кілька базових класів.</p>
+<p>Оголошення __slots__ дає змогу заздалегідь визначити набір атрибутів екземпляра. Якщо потрібні умови виконано, кожному екземплярові можна не виділяти окремий словник (див. додаток Ж). За множинного успадковування треба враховувати сумісність розміщення атрибутів у базових класах.</p>
+<p>Вимоги до операцій можна описати за допомогою інтерфейсу або протоколу. Наприклад, у Python протокол з методом do_work() дає статичному аналізатору змогу перевірити виклики цього методу для об’єктів різних класів.</p>
+<h2 class="section" id="section-8">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Основні переваги використання успадковування?</div></div>
+<div class="points"><span>2.</span><div>Яких форм може набувати множинне успадковування?</div></div>
+<div class="points"><span>3.</span><div>Коли виникають неоднозначності використання методів у множинному успадковуванні?</div></div>
+<div class="points"><span>4.</span><div>Опишіть своїми словами алгоритм лінеаризації.</div></div>
+<div class="points"><span>5.</span><div>Для чого використовується MRO у Python?</div></div>
+<div class="points"><span>6.</span><div>У чому переваги використання інтерфейсів над множинним успадковуванням?</div></div>
+<div class="points"><span>7.</span><div>З якого місця в MRO починається пошук методу за допомогою super()? Проілюструйте відповідь на прикладі 7.4.</div></div>
+<div class="points"><span>8.</span><div>У чому переваги та недоліки використання домішок?</div></div>
+<div class="points"><span>9.</span><div>Обґрунтуйте рекомендацію мати не більше одного конкретного класу як батьківського при множинному успадковуванні.</div></div>
+<div class="points"><span>10.</span><div>Як вирішити проблеми ініціалізації об’єктів у множинному успадковуванні?</div></div>
+<h2 class="lab" id="section-9">Практичне завдання. Множинне успадковування</h2>
+<p>Побудуйте ієрархію за діаграмою свого варіанта. Порівняйте очікуваний порядок пошуку методів із тим, який показує атрибут __mro__.</p>
+<h2 class="section" id="section-10">Приклад програмної реалізації</h2>
+<p>Використайте приклади 7.1–7.5.</p>
+<h2 class="section" id="section-11">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Дайте відповіді на запитання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>На основі прикладу 7.3 про копіювальний апарат змоделюйте оброблення документа. Додайте потрібні класи, наприклад «Комп’ютер», «Документ», «Текстовий редактор», «Система розпізнавання тексту». Програма має відображати стан документа під час сканування, розпізнавання, редагування, збереження та друку.</div></div>
+<div class="points"><span>1)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points"><span>•</span><div>визначити ієрархію класів згідно варіанта;</div></div>
+<div class="points"><span>•</span><div>записати лінеаризації для всіх класів («Додаток Д. Механізм MRO у Python»), за необхідності поміняти порядок оголошення базових класів;</div></div>
+<div class="points"><span>•</span><div>розробіть програму й створіть екземпляр класу нижнього рівня ієрархії;</div></div>
+<div class="points"><span>•</span><div>визначте в кожному класі щонайменше одне приватне поле та забезпечте ініціалізацію всіх полів під час створення екземпляра нижнього рівня;</div></div>
+<div class="points"><span>•</span><div>розробіть метод, який виводить значення приватних полів, визначених на кожному рівні ієрархії;</div></div>
+<div class="points"><span>•</span><div>Додайте домішку (mixin), метод якої виводить порядок пошуку методів, наприклад B → A → object.</div></div>
+<p>Варіанти завдань:</p>
+<figure><div class="images triple"><a aria-label="Збільшити. Варіант завдання 1" href="../assets/figures/fig-084.png"><img alt="Варіант завдання 1" loading="lazy" src="../assets/figures/fig-084.png"/>1</a><a aria-label="Збільшити. Варіант завдання 2" href="../assets/figures/fig-085.png"><img alt="Варіант завдання 2" loading="lazy" src="../assets/figures/fig-085.png"/>2</a><a aria-label="Збільшити. Варіант завдання 3" href="../assets/figures/fig-086.png"><img alt="Варіант завдання 3" loading="lazy" src="../assets/figures/fig-086.png"/>3</a></div></figure>
+<figure><div class="images triple"><a aria-label="Збільшити. Варіант завдання 4" href="../assets/figures/fig-087.png"><img alt="Варіант завдання 4" loading="lazy" src="../assets/figures/fig-087.png"/>4</a><a aria-label="Збільшити. Варіант завдання 5" href="../assets/figures/fig-088.png"><img alt="Варіант завдання 5" loading="lazy" src="../assets/figures/fig-088.png"/>5</a><a aria-label="Збільшити. Варіант завдання 6" href="../assets/figures/fig-089.png"><img alt="Варіант завдання 6" loading="lazy" src="../assets/figures/fig-089.png"/>6</a></div></figure>
+<figure><div class="images triple"><a aria-label="Збільшити. Варіант завдання 7" href="../assets/figures/fig-090.png"><img alt="Варіант завдання 7" loading="lazy" src="../assets/figures/fig-090.png"/>7</a><a aria-label="Збільшити. Варіант завдання 8" href="../assets/figures/fig-091.png"><img alt="Варіант завдання 8" loading="lazy" src="../assets/figures/fig-091.png"/>8</a><a aria-label="Збільшити. Варіант завдання 9" href="../assets/figures/fig-092.png"><img alt="Варіант завдання 9" loading="lazy" src="../assets/figures/fig-092.png"/>9</a></div></figure>
+<figure><div class="images triple"><a aria-label="Збільшити. Варіант завдання 10" href="../assets/figures/fig-093.png"><img alt="Варіант завдання 10" loading="lazy" src="../assets/figures/fig-093.png"/>10</a><a aria-label="Збільшити. Варіант завдання 11" href="../assets/figures/fig-094.png"><img alt="Варіант завдання 11" loading="lazy" src="../assets/figures/fig-094.png"/>11</a><a aria-label="Збільшити. Варіант завдання 12" href="../assets/figures/fig-095.png"><img alt="Варіант завдання 12" loading="lazy" src="../assets/figures/fig-095.png"/>12</a></div></figure>
+<figure><div class="images triple"><a aria-label="Збільшити. Варіант завдання 13" href="../assets/figures/fig-096.png"><img alt="Варіант завдання 13" loading="lazy" src="../assets/figures/fig-096.png"/>13</a><a aria-label="Збільшити. Варіант завдання 14" href="../assets/figures/fig-097.png"><img alt="Варіант завдання 14" loading="lazy" src="../assets/figures/fig-097.png"/>14</a><a aria-label="Збільшити. Варіант завдання 15" href="../assets/figures/fig-098.png"><img alt="Варіант завдання 15" loading="lazy" src="../assets/figures/fig-098.png"/>15</a></div></figure><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-86"><span><a aria-label="Повернутися до примітки 86 в тексті" href="#ref-86">86</a></span><div>Далі розглянемо цей випадок докладніше.</div></div><div class="points" id="n-87"><span><a aria-label="Повернутися до примітки 87 в тексті" href="#ref-87">87</a></span><div>Використовуються protocol та interface, при цьому один клас може імплементувати декілька протоколів/інтерфейсів</div></div><div class="points" id="n-88"><span><a aria-label="Повернутися до примітки 88 в тексті" href="#ref-88">88</a></span><div>У попередніх прикладах для мови Python ми маємо ромбовидну структуру — всі класи у Python 3 успадковуються від object</div></div><div class="points" id="n-89"><span><a aria-label="Повернутися до примітки 89 в тексті" href="#ref-89">89</a></span><div>У С++ є механізм віртуального успадковування, що дозволяє автоматично визначити тільки один екземпляр базового класу</div></div><div class="points" id="n-90"><span><a aria-label="Повернутися до примітки 90 в тексті" href="#ref-90">90</a></span><div>Заборона множинного успадковування скоріш за все була відповіддю на проблеми із ним у мові C++</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="06.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Поліморфізм</b></a><a href="08.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Перевантаження операторів. Декоратори</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Множинне успадковування</a><a href="#section-2">Ромбовидне успадковування (diamond problem)</a><a href="#section-3">Алгоритм C3 та MRO</a><a href="#section-4">Ініціалізація батьківських класів</a><a href="#section-5">Mixins та агрегатні класи</a><a href="#section-6">Альтернативи множинному успадковуванню</a><a href="#section-7">Резюме</a><a href="#section-8">Питання для самоперевірки</a><a href="#section-9">Практичне завдання. Множинне успадковування</a><a href="#section-10">Приклад програмної реалізації</a><a href="#section-11">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

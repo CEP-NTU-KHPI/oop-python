@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Додатки · ООП мовою Python</title>
+<meta content="Додатки. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/11.html" rel="canonical"/>
+
+
+
+<meta content="Додатки · ООП мовою Python" property="og:title"/><meta content="Додатки. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/11.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Додатки · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/11.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-11.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a aria-current="page" href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Посібник</div><h1>Додатки</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><h2 class="section" id="section-1">Додаток А. Програмування мовою Python у Microsoft Visual Studio</h2>
+<p>Microsoft Visual Studio Community Edition 2019 — інтегроване середовище розробки. На рисунках цього додатка показано інтерфейс версії 2019 року.</p>
+<p>Щоб працювати з Python у Visual Studio, спершу потрібно встановити відповідні компоненти.</p>
+<p>Розглянемо встановлення та початкове налаштування середовища для роботи з Python.<sup><a href="#n-108" id="ref-108">[108]</a></sup></p>
+<div class="points sub"><span>1.</span><div>Запустіть інсталятор (рис. А.1), натисніть «Modify» і виберіть набір компонентів «Python development» (рис. А.2).</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.1. Інсталятор" href="../assets/figures/fig-124.png"><img alt="Рис. А.1. Інсталятор" loading="lazy" src="../assets/figures/fig-124.png"/></a></div><figcaption>Рис. А.1. Інсталятор</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.2. Додавання підтримки мови Python" href="../assets/figures/fig-125.png"><img alt="Рис. А.2. Додавання підтримки мови Python" loading="lazy" src="../assets/figures/fig-125.png"/></a></div><figcaption>Рис. А.2. Додавання підтримки мови Python</figcaption></figure>
+<div class="points sub"><span>2.</span><div>Для створення проєкту виберіть «Create a new project» (рис. А.3).</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.3. Старт менеджера проєктів" href="../assets/figures/fig-126.png"><img alt="Рис. А.3. Старт менеджера проєктів" loading="lazy" src="../assets/figures/fig-126.png"/></a></div><figcaption>Рис. А.3. Старт менеджера проєктів</figcaption></figure>
+<div class="points sub"><span>3.</span><div>У фільтрах виберіть Python, All platforms і All project types. Знайдіть шаблон Python Application і натисніть Next (рис. А.4). У наступному вікні вкажіть ім’я проєкту та каталог для його файлів (рис. А.5).</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.4. Вибір мови програмування" href="../assets/figures/fig-127.png"><img alt="Рис. А.4. Вибір мови програмування" loading="lazy" src="../assets/figures/fig-127.png"/></a></div><figcaption>Рис. А.4. Вибір мови програмування</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.5. Вибір мови програмування" href="../assets/figures/fig-128.png"><img alt="Рис. А.5. Вибір мови програмування" loading="lazy" src="../assets/figures/fig-128.png"/></a></div><figcaption>Рис. А.5. Вибір мови програмування</figcaption></figure>
+<div class="points sub"><span>4.</span><div>Перевірте, який інтерпретатор вибрано для проєкту. На рис. А.6 це Python 3.8 (32 bit). Щоб додати інше середовище, виберіть Add Environment.</div></div>
+<div class="points sub"><span>5.</span><div>Віртуальне середовище (virtual environment) дає змогу зберігати окремий набір пакетів для проєкту. Під час його створення вибираємо базовий інтерпретатор. Від цього вибору залежить, які конструкції мови можна використати.</div></div>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. А.6. Вибір інтерпретатора (1)" href="../assets/figures/fig-129.png"><img alt="Рис. А.6. Вибір інтерпретатора (1)" loading="lazy" src="../assets/figures/fig-129.png"/></a><a aria-label="Збільшити. Рис. А.6. Вибір інтерпретатора (2)" href="../assets/figures/fig-130.png"><img alt="Рис. А.6. Вибір інтерпретатора (2)" loading="lazy" src="../assets/figures/fig-130.png"/></a></div><figcaption>Рис. А.6. Вибір інтерпретатора</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.7. Додаткові налаштуванням середовища" href="../assets/figures/fig-131.png"><img alt="Рис. А.7. Додаткові налаштуванням середовища" loading="lazy" src="../assets/figures/fig-131.png"/></a></div><figcaption>Рис. А.7. Додаткові налаштуванням середовища</figcaption></figure>
+<p>Якщо для двох проєктів потрібні різні версії однієї бібліотеки, створіть для кожного з них окреме віртуальне середовище.</p>
+<p>Щоб змінити середовище проєкту, скористайтеся вікном Solution Explorer (рис. А.8).</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. А.8. Зміна віртуального оточення (1)" href="../assets/figures/fig-132.png"><img alt="Рис. А.8. Зміна віртуального оточення (1)" loading="lazy" src="../assets/figures/fig-132.png"/></a><a aria-label="Збільшити. Рис. А.8. Зміна віртуального оточення (2)" href="../assets/figures/fig-133.png"><img alt="Рис. А.8. Зміна віртуального оточення (2)" loading="lazy" src="../assets/figures/fig-133.png"/></a></div><figcaption>Рис. А.8. Зміна віртуального оточення</figcaption></figure>
+<div class="points sub"><span>6.</span><div>Перевірка роботи. Наберіть програму з рис. А.9 і виконайте команду «Start». У вікні консолі має з’явитися рядок «Hello, world». Під час набирання тексту перевірте роботу системи підказок IntelliSense.</div></div>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. А.9. Перевірка роботи середовища (1)" href="../assets/figures/fig-134.png"><img alt="Рис. А.9. Перевірка роботи середовища (1)" loading="lazy" src="../assets/figures/fig-134.png"/></a><a aria-label="Збільшити. Рис. А.9. Перевірка роботи середовища (2)" href="../assets/figures/fig-135.png"><img alt="Рис. А.9. Перевірка роботи середовища (2)" loading="lazy" src="../assets/figures/fig-135.png"/></a></div><figcaption>Рис. А.9. Перевірка роботи середовища</figcaption></figure>
+<p>Для роботи з Python можна скористатися також редакторами Visual Studio Code та Sublime Text.</p>
+<p>За допомогою розширень до редактора додають засоби запуску програм, налагодження й тестування (рис. А.10).</p>
+<p>У Visual Studio Code можна працювати з програмами, написаними різними мовами, зокрема Python, C++, JavaScript та Julia.<sup><a href="#n-109" id="ref-109">[109]</a></sup></p>
+<p>Система IntelliSense пропонує варіанти доповнення коду. Наприклад, після імені об’єкта та крапки редактор може показати список доступних атрибутів і методів.<sup><a href="#n-110" id="ref-110">[110]</a></sup><sup><a href="#n-111" id="ref-111">[111]</a></sup><sup><a href="#n-112" id="ref-112">[112]</a></sup></p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. А.10. Visual Studio Code" href="../assets/figures/fig-136.png"><img alt="Рис. А.10. Visual Studio Code" loading="lazy" src="../assets/figures/fig-136.png"/></a></div><figcaption>Рис. А.10. Visual Studio Code</figcaption></figure>
+<p>Для запуску програми достатньо інтерпретатора Python. Той самий файл можна виконати з командного рядка або з редактора.</p>
+<h2 class="section" id="section-2">Додаток Б. Модульне тестування у Microsoft Visual Studio</h2>
+<p>Налаштуємо Visual Studio Community Edition 2019 для роботи з модульними тестами unittest.</p>
+<div class="points"><span>1)</span><div>У властивостях проєкту виберіть unittest (рис. Б.1 і Б.2).</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Б.1 — Вибір властивостей проєкту" href="../assets/figures/fig-137.png"><img alt="Рис. Б.1 — Вибір властивостей проєкту" loading="lazy" src="../assets/figures/fig-137.png"/></a></div><figcaption>Рис. Б.1 — Вибір властивостей проєкту</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Б.2 — Налаштування тестового фрейворку: Root directory — папка з тестами, у даному випадку тести розміщуються у папці з кодом модуля" href="../assets/figures/fig-138.png"><img alt="Рис. Б.2 — Налаштування тестового фрейворку: Root directory — папка з тестами, у даному випадку тести розміщуються у папці з кодом модуля" loading="lazy" src="../assets/figures/fig-138.png"/></a></div><figcaption>Рис. Б.2 — Налаштування тестового фрейворку: Root directory — папка з тестами, у даному випадку тести розміщуються у папці з кодом модуля</figcaption></figure>
+<div class="points"><span>2)</span><div>Запуск тестів (рис. Б.3):</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Б.3. Запуск тестів" href="../assets/figures/fig-139.png"><img alt="Рис. Б.3. Запуск тестів" loading="lazy" src="../assets/figures/fig-139.png"/></a></div><figcaption>Рис. Б.3. Запуск тестів</figcaption></figure>
+<div class="points"><span>3)</span><div>Результат виконання тестів (рис Б.4):</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Б.4. Результат виконання тестів" href="../assets/figures/fig-034.png"><img alt="Рис. Б.4. Результат виконання тестів" loading="lazy" src="../assets/figures/fig-034.png"/></a></div><figcaption>Рис. Б.4. Результат виконання тестів</figcaption></figure>
+<div class="points"><span>4)</span><div>Тести можна запустити також із командного рядка (рис. Б.5).</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Б.5. Результат виконання тестів" href="../assets/figures/fig-140.png"><img alt="Рис. Б.5. Результат виконання тестів" loading="lazy" src="../assets/figures/fig-140.png"/></a></div><figcaption>Рис. Б.5. Результат виконання тестів</figcaption></figure>
+<h2 class="section" id="section-3">Додаток В. PlantUML</h2>
+<p>PlantUML — засіб із відкритим вихідним кодом для побудови діаграм за текстовим описом. Розглянемо, як описати клас Timer, зв’язки між класами й дії користувача на діаграмі варіантів використання.<sup><a href="#n-113" id="ref-113">[113]</a></sup></p>
+<p>Приклад В.1. Діаграма класу Timer</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. В.1. Модифікатори доступу" href="../assets/figures/fig-141.png"><img alt="Рис. В.1. Модифікатори доступу" loading="lazy" src="../assets/figures/fig-141.png"/></a></div><figcaption>Рис. В.1. Модифікатори доступу</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/timer.puml">appendix/timer.puml</a></span></header><pre tabindex="0"><code>@startuml Timer 
+'UML of Timer class
+
+class Timer {
+_counter
+_start
+elapsed
+running
+--
+__init__()
+__enter__()
+__exit__()
+start()
+stop()
+reset()
+}
+@enduml
+
+@startuml Timer2
+'UML of Timer class
+skinparam monochrome false
+skinparam defaultFontSize 16
+skinparam classFontSize 18
+skinparam defaultFontName Roboto
+hide circle
+class Timer #LightGoldenRodYellow {
+    #_counter : Callable 
+    #_start : float | None
+    +elapsed : float
+    +running : bool
+    --
+    +__init__() : None
+    +__enter__() : Timer
+    +__exit__() : None
+    +start() : None
+    +stop() : None
+    +reset() : None
+}
+@enduml
+</code></pre></div>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. В.2. Діаграми класу Timer (1)" href="../assets/figures/fig-142.png"><img alt="Рис. В.2. Діаграми класу Timer (1)" loading="lazy" src="../assets/figures/fig-142.png"/></a><a aria-label="Збільшити. Рис. В.2. Діаграми класу Timer (2)" href="../assets/figures/fig-143.png"><img alt="Рис. В.2. Діаграми класу Timer (2)" loading="lazy" src="../assets/figures/fig-143.png"/></a></div><figcaption>Рис. В.2. Діаграми класу Timer</figcaption></figure>
+<p>Приклад В.2. Діаграма класів та ієрархія успадкування. Порівняйте записи зв’язків у PlantUML із позначеннями на діаграмі (табл. В.1).</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця В.1. Типи стрілок</caption><tr><th>Вираз</th><th>Діаграма</th><th>Коментар</th></tr><tr><td>Foo -&gt;Bar</td><td><a aria-label="Збільшити. Позначення Foo -&gt;Bar" href="../assets/figures/fig-144.png"><img alt="Позначення Foo -&gt;Bar" loading="lazy" src="../assets/figures/fig-144.png"/></a></td><td>Асоціація</td></tr><tr><td>Foo -* Bar</td><td><a aria-label="Збільшити. Позначення Foo -* Bar" href="../assets/figures/fig-145.png"><img alt="Позначення Foo -* Bar" loading="lazy" src="../assets/figures/fig-145.png"/></a></td><td>Композиція</td></tr><tr><td>Foo -o Bar</td><td><a aria-label="Збільшити. Позначення Foo -o Bar" href="../assets/figures/fig-146.png"><img alt="Позначення Foo -o Bar" loading="lazy" src="../assets/figures/fig-146.png"/></a></td><td>Агрегація</td></tr><tr><td>Foo -|&gt; Bar</td><td><a aria-label="Збільшити. Позначення Foo -|&gt; Bar" href="../assets/figures/fig-147.png"><img alt="Позначення Foo -|&gt; Bar" loading="lazy" src="../assets/figures/fig-147.png"/></a></td><td>Успадковування</td></tr><tr><td>Foo -x Bar</td><td><a aria-label="Збільшити. Позначення Foo -x Bar" href="../assets/figures/fig-148.png"><img alt="Позначення Foo -x Bar" loading="lazy" src="../assets/figures/fig-148.png"/></a></td><td>Хрестик</td></tr><tr><td>Foo -# Bar</td><td><a aria-label="Збільшити. Позначення Foo -# Bar" href="../assets/figures/fig-149.png"><img alt="Позначення Foo -# Bar" loading="lazy" src="../assets/figures/fig-149.png"/></a></td><td>Квадрат</td></tr><tr><td>Foo -{ Bar</td><td><a aria-label="Збільшити. Позначення Foo -{ Bar" href="../assets/figures/fig-150.png"><img alt="Позначення Foo -{ Bar" loading="lazy" src="../assets/figures/fig-150.png"/></a></td><td>Розгалуження</td></tr><tr><td>Foo -+ Bar</td><td><a aria-label="Збільшити. Позначення Foo -+ Bar" href="../assets/figures/fig-151.png"><img alt="Позначення Foo -+ Bar" loading="lazy" src="../assets/figures/fig-151.png"/></a></td><td>Знак «+»</td></tr><tr><td>Foo -^ Bar</td><td><a aria-label="Збільшити. Позначення Foo -^ Bar" href="../assets/figures/fig-152.png"><img alt="Позначення Foo -^ Bar" loading="lazy" src="../assets/figures/fig-152.png"/></a></td><td>Вістря</td></tr></table></div>
+<p>Одним дефісом або крапкою задають переважно горизонтальне розташування об’єктів, двома дефісами або крапками — вертикальне. Дефіс позначає суцільну лінію, крапка — штрихову (рис. В.3).</p>
+<div class="wide" tabindex="0"><table><caption>Рис. В.3. З’єднувальні лінії</caption><tr><td>Foo -+ Bar</td><td><a aria-label="Збільшити. Позначення Foo -+ Bar" href="../assets/figures/fig-153.png"><img alt="Позначення Foo -+ Bar" loading="lazy" src="../assets/figures/fig-153.png"/></a></td></tr><tr><td>Foo -^ Bar</td><td><a aria-label="Збільшити. Позначення Foo -^ Bar" href="../assets/figures/fig-154.png"><img alt="Позначення Foo -^ Bar" loading="lazy" src="../assets/figures/fig-154.png"/></a></td></tr><tr><td>Foo. Bar</td><td><a aria-label="Збільшити. Позначення Foo. Bar" href="../assets/figures/fig-155.png"><img alt="Позначення Foo. Bar" loading="lazy" src="../assets/figures/fig-155.png"/></a></td></tr></table></div>
+<p>У прикладі на рис. В.4 лініями різного типу позначено успадкування та належність об’єктів до метакласу.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. В.4. Зв’язки між класами та метакласом type" href="../assets/figures/fig-156.png"><img alt="Рис. В.4. Зв’язки між класами та метакласом type" loading="lazy" src="../assets/figures/fig-156.png"/></a></div><figcaption>Рис. В.4. Зв’язки між класами та метакласом type</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/metaclass.puml">appendix/metaclass.puml</a></span></header><pre tabindex="0"><code>@startuml Metaclass
+'Metaclass
+skinparam defaultFontName Roboto
+hide circle
+hide members
+hide methods
+class OnFlyClass as "  OnFlyClass " #WhiteSmoke
+class str as "         str        " #WhiteSmoke
+class Type as "        type        " &lt;&lt;metaclass&gt;&gt; #LightCyan
+class object as "      object      "
+Type &lt;.. OnFlyClass
+Type &lt;.. str : instance of
+Type &lt;.. Type
+Type &lt;.. object
+object &lt;|-- str #line:DarkRed;line.bold
+object &lt;|-- OnFlyClass #line:DarkRed;line.bold
+@enduml
+</code></pre></div>
+<p>Приклад В.3. Елементи на діаграмі класів. У цьому прикладі представлений зовнішній вигляд основних елементів, що використовують на діаграмах класів (рис. В.5) і відповідний код для їх визначення.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/elements.puml">appendix/elements.puml</a></span></header><pre tabindex="0"><code>@startuml Classes
+'UML of Timer class
+skinparam monochrome false
+skinparam defaultFontSize 16
+skinparam classFontSize 14
+skinparam defaultFontName Roboto
+
+interface       interface
+abstract        abstract
+abstract class  "abstract class"
+class           class
+annotation      annotation
+entity          entity
+enum            enum
+circle          circle
+()              circle_shot_form
+diamond         diamond
+&lt;&gt;              diamond_short_form
+@enduml
+</code></pre></div>
+<p>Приклад В.4. Use Case діаграма. У прикладі представлені різні варіанти оформлення діаграми прецедентів (рис. В.6).</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/restaurant.puml">appendix/restaurant.puml</a></span></header><pre tabindex="0"><code>@startuml FoodCritic
+skinparam monochrome false
+skinparam defaultFontSize 16
+skinparam classFontSize 18
+skinparam defaultFontName Roboto
+skinparam classAttributeIconSize 0
+' hide circle
+left to right direction
+skinparam actorStyle Hollow
+actor "Food Critic" as fc #Blue
+rectangle Restaurant {
+  usecase "Eat Food" as UC1 #LightSkyBlue
+  usecase "Drink" as UC3 #LightCyan
+  usecase "Pay for Food" as UC2 #LightGoldenRodYellow
+}
+fc --&gt; UC1
+fc --&gt; UC3
+fc --&gt; UC2
+@enduml
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. В.5. Елементи діаграми класів" href="../assets/figures/fig-157.png"><img alt="Рис. В.5. Елементи діаграми класів" loading="lazy" src="../assets/figures/fig-157.png"/></a></div><figcaption>Рис. В.5. Елементи діаграми класів</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. В.6. Діаграма варіантів використання" href="../assets/figures/fig-158.png"><img alt="Рис. В.6. Діаграма варіантів використання" loading="lazy" src="../assets/figures/fig-158.png"/></a></div><figcaption>Рис. В.6. Діаграма варіантів використання</figcaption></figure>
+<h2 class="section" id="section-4">Додаток Г. Рядки та форматовані рядки</h2>
+<p>Залежно від того, чи можна змінити об’єкт після його створення, розрізняють дві групи об’єктів.</p>
+<div class="points"><span>•</span><div>Змінювані (mutable).</div></div>
+<div class="points"><span>•</span><div>Незмінювані (immutable).</div></div>
+<p>Числа, рядки str, послідовності байтів bytes та кортежі tuple незмінювані. Кортеж може містити список. Змінити вміст цього списку можна, замінити сам елемент кортежу іншим списком — ні.</p>
+<p>Списки list, множини set, словники dict і масиви байтів bytearray можна змінювати. Для власного класу програміст визначає, які зміни дозволено робити з його екземплярами.</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця Г.1. Літерали та вирази для роботи з текстом і байтами</caption><tr><th>Вираз</th><th>Значення</th></tr><tr><td>plain = 'два\nрядки'</td><td>Текст із переходом на новий рядок</td></tr><tr><td>raw = r'два\nрядки'</td><td>Сирий літерал зі зворотною скісною рискою та літерою n</td></tr><tr><td>text = u'рядок'</td><td>Рядок Unicode. У Python 3 префікс u можна опустити.</td></tr><tr><td>word = 'так'
+repeated = f'{word * 3}'</td><td>Рядок «тактактак»</td></tr><tr><td>data = 'рядок'.encode('utf-8')</td><td>Незмінювана послідовність байтів UTF-8</td></tr><tr><td>file_name = 'data'
+path = rf'home\my_doc\{file_name}.csv'</td><td>Сирий f-рядок із підставленою назвою файла</td></tr><tr><td>raw_bytes = br'\x77\x6f\x72\x6c\x64'</td><td>Сирий байтовий літерал зі збереженими зворотними скісними рисками</td></tr></table></div>
+<div class="points"><span>•</span><div>У рядку str неможливо замінити окремий символ присвоєнням за індексом. Метод replace() повертає результат заміни, а вихідний рядок зберігає своє значення.</div></div>
+<div class="points"><span>•</span><div>Одинарні й подвійні лапки в Python рівноправні. Вирази 's' і "s" дають однакові рядки довжиною один символ.</div></div>
+<div class="points"><span>•</span><div>У звичайному літералі \n позначає перехід на новий рядок, \t — табуляцію, \\ — одну зворотну скісну риску. У сирому літералі r'\n' зберігаються два символи. Сирий літерал не може завершуватися непарною кількістю зворотних скісних рисок.</div></div>
+<div class="points"><span>•</span><div>У f-рядку інтерпретатор обчислює вираз у фігурних дужках. Порожнє поле {} допустиме у шаблоні для str.format(). У f-рядку таке поле спричинить синтаксичну помилку.</div></div>
+<p>Порівняйте обидва способи в табл. Г.2. У прикладах name — рядок, obj має атрибут weight, а players — непорожній список. Щоб отримати у тексті самі фігурні дужки, подвойте їх.</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця Г.2. Метод str.format() і форматовані рядки</caption><tr><th>Вираз</th><th>Звідки береться значення</th></tr><tr><td>"First, count to {0}".format(3)</td><td>Позиційний аргумент з індексом 0</td></tr><tr><td>"Bring me a {}".format("book")</td><td>Перший позиційний аргумент</td></tr><tr><td>"From {} to {}".format(1, 5)</td><td>Два аргументи в порядку передавання</td></tr><tr><td>f"My quest is {name}"</td><td>Змінна name</td></tr><tr><td>f"Weight in tons {obj.weight}"</td><td>Атрибут weight об’єкта obj</td></tr><tr><td>f"Destroyed: {players[0]}"</td><td>Перший елемент списку players</td></tr></table></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/string_literals.py">appendix/string_literals.py</a></span></header><pre tabindex="0"><code>"""Приклади з таблиць Г.1 і Г.2. Запуск із перевірками через assert."""
+from types import SimpleNamespace
+
+plain = 'два\nрядки'
+raw = r'два\nрядки'
+text = u'рядок'
+word = 'так'
+repeated = f'{word * 3}'
+data = 'рядок'.encode('utf-8')
+file_name = 'data'
+path = rf'home\my_doc\{file_name}.csv'
+raw_bytes = br'\x77\x6f\x72\x6c\x64'
+
+assert plain.splitlines() == ['два', 'рядки']
+assert raw == 'два\\nрядки'
+assert isinstance(text, str) and repeated == 'тактактак'
+assert isinstance(data, bytes) and data.decode() == text
+assert path == r'home\my_doc\data.csv'
+assert raw_bytes != b'world' and raw_bytes.startswith(b'\\x77')
+
+name = 'Python'
+obj = SimpleNamespace(weight=5)
+players = ['Ada', 'Lin']
+assert "First, count to {0}".format(3) == 'First, count to 3'
+assert "Bring me a {}".format("book") == 'Bring me a book'
+assert "From {} to {}".format(1, 5) == 'From 1 to 5'
+assert f"My quest is {name}" == 'My quest is Python'
+assert f"Weight in tons {obj.weight}" == 'Weight in tons 5'
+assert f"Destroyed: {players[0]}" == 'Destroyed: Ada'
+</code></pre></div>
+<h2 class="section" id="section-5">Додаток Д. Механізм MRO у Python</h2>
+<p>Для звичайних класів Python визначає порядок пошуку методів (method resolution order, MRO) за допомогою алгоритму лінеаризації C3. Отриманий кортеж класів доступний як атрибут __mro__.<sup><a href="#n-114" id="ref-114">[114]</a></sup><sup><a href="#n-115" id="ref-115">[115]</a></sup></p>
+<p>Алгоритм C3 ґрунтується на трьох основних принципах:</p>
+<div class="points"><span>•</span><div>похідний клас передує своїм предкам;</div></div>
+<div class="points"><span>•</span><div>безпосередні базові класи зберігають порядок, у якому їх указано в заголовку класу;</div></div>
+<div class="points"><span>•</span><div>зберігається монотонність — якщо в порядку пошуку для класу B клас X передує Y, то і в нащадках B клас X має передувати Y.</div></div>
+<p>Нехай C успадковує від A і B у такому порядку. Позначимо через L[C] список класів, у яких виконується пошук. До списків L[A] та L[B] додаємо ще один список — [A, B].</p>
+<p>L[C] = [C] + merge(L[A], L[B], [A, B])</p>
+<p>Розглянемо більш детально роботу алгоритму злиття.</p>
+<p>Розглянемо об’єднання непорожніх списків, зокрема й списку безпосередніх базових класів.</p>
+<div class="points"><span>•</span><div>Крок 1. Вибираємо перший елемент першого непорожнього списку.</div></div>
+<div class="points"><span>•</span><div>Крок 2. Якщо вибраний клас трапляється після першої позиції хоча б в одному зі списків, беремо перший елемент наступного непорожнього списку й повторюємо перевірку.</div></div>
+<div class="points"><span>•</span><div>Крок 3. Якщо вибраний клас не входить до хвоста жодного списку, дописуємо його до результату. Видаляємо цей клас із початку всіх списків, у яких він трапляється.</div></div>
+<div class="points"><span>•</span><div>Крок 4. Вилучаємо порожні списки. Якщо залишилися непорожні, повертаємося до кроку 1, інакше злиття завершено.</div></div>
+<div class="points"><span>•</span><div>Крок 5. Якщо жоден кандидат не пройшов перевірки на кроці 2, узгодженого порядку немає. Під час створення класу виникне TypeError.</div></div>
+<p>Розглянемо приклад побудови лінеаризації та роботи алгоритму злиття.</p>
+<p>Нехай A успадковує від object, а B — від A. Спробуємо оголосити class C(A, B): pass.</p>
+<p>Для кожного класу побудуємо лінеаризації:</p>
+<p>L[C] = [C] + merge(L[A], L[B], [A, B])</p>
+<p>L[B] = [B] + merge(L[A], [A])</p>
+<p>L[A] = [A] + merge(L[object], [object]) = [A, object]</p>
+<p>Підстановки:</p>
+<p>L[B] = [B] + merge([A, object], [A]) = [B, A, object]</p>
+<p>L[C] = [C] + merge([A, object], [B, A, object], [A, B])</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Д.1. Ієрархія класів" href="../assets/figures/fig-159.png"><img alt="Рис. Д.1. Ієрархія класів" loading="lazy" src="../assets/figures/fig-159.png"/></a></div><figcaption>Рис. Д.1. Ієрархія класів</figcaption></figure>
+<p>Виконати merge([A, object], [B, A, object], [A, B]) неможливо.</p>
+<div class="points"><span>•</span><div>Клас A стоїть на початку двох списків, проте входить до хвоста списку [B, A, object].</div></div>
+<div class="points"><span>•</span><div>Клас B стоїть на початку [B, A, object], проте входить до хвоста [A, B]. Отже, вибрати перший клас для злиття неможливо.</div></div>
+<p>Питання. Чому інструкція class C(B, A): pass виконається без помилки?</p>
+<p>Відповідь. Спочатку вибираємо B, який не входить до хвоста жодного списку. Залишаються списки [A, object], [A, object] та [A]. Вибираємо A, потім object. Отримуємо L[C] = [C, B, A, object].</p>
+<h2 class="section" id="section-6">Додаток Е. Менеджери контексту</h2>
+<p>Менеджер контексту визначає дії під час входу до блока with і виходу з нього. Створіть у поточному каталозі текстовий файл data.data. Після зчитування рядків із файла менеджер контексту закриє його.<sup><a href="#n-116" id="ref-116">[116]</a></sup></p>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/read.py">appendix/read.py</a></span></header><pre tabindex="0"><code># Підготуйте текстовий файл data.data.
+with open("data.data", "r") as file:
+    content = file.readlines()
+</code></pre></div>
+<p>Розглянемо приклад класу, що може використовуватися як менеджер контексту. У даному випадку реалізуємо клас таймера, який буде автоматично запускатися та фіксувати час виконання операції.</p>
+<p>Менеджер контексту має два спеціальних методи:</p>
+<div class="points"><span>•</span><div>__enter__(self) викликається під час входу в контекст. Його результат отримує змінна, зазначена після as.</div></div>
+<div class="points"><span>•</span><div>Після успішного входу в контекст Python викликає __exit__(self, exc_type, exc_value, traceback) під час виходу з блока. Якщо стався виняток, метод отримує його тип, об’єкт і дані трасування. Істинне значення, повернене методом, припиняє поширення винятку.</div></div>
+<p>Приклад Е.1. Клас таймера як менеджер контексту</p>
+<p>Атрибут elapsed зберігає сумарну тривалість виміряних інтервалів у секундах. Функція time.perf_counter() повертає показ монотонного годинника. Від показу наприкінці інтервалу віднімаємо початковий показ. Час очікування під час time.sleep(5) також входить до результату.</p>
+<p>Метод __enter__() запускає таймер і повертає його. Під час виходу з блока __exit__() викликає stop(). Повторіть вимірювання й порівняйте покази. Момент відновлення роботи залежить від планувальника операційної системи.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/timer.py">appendix/timer.py</a></span></header><pre tabindex="0"><code>import time
+
+class Timer():
+    def __init__(self):
+        self.elapsed = 0.0
+        self._counter = time.perf_counter
+        self._start = None
+
+    def start(self):
+        if self._start is not None:
+            raise RuntimeError('Already started')
+        self._start = self._counter()
+
+    def stop(self):
+        if self._start is None:
+            raise RuntimeError('Not started')
+        end = self._counter()
+        self.elapsed += end - self._start
+        self._start = None
+
+    def reset(self):
+        self.elapsed = 0.0
+
+    @property
+    def running(self):
+        return self._start is not None
+
+    def __enter__(self):
+        self.start()
+        return self
+
+    def __exit__(self, *args):
+        self.stop()
+
+if __name__ == "__main__":
+    with Timer() as tm:
+        time.sleep(5)
+    print(tm.elapsed)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/appendix/timer.txt">appendix/timer.txt</a></span></header><pre tabindex="0"><code>5.002447344995744
+</code></pre></div>
+<h2 class="section" id="section-7">Додаток Ж. Використання __slots__</h2>
+<p>Гнучкість мови Python багато в чому обумовлена можливостями динамічного додавання або видалення атрибутів — змінних або методів класу (рис. Ж.1).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Ж.1. Динамічне додавання атрибутів у клас" href="../assets/figures/fig-160.png"><img alt="Рис. Ж.1. Динамічне додавання атрибутів у клас" loading="lazy" src="../assets/figures/fig-160.png"/></a></div><figcaption>Рис. Ж.1. Динамічне додавання атрибутів у клас</figcaption></figure>
+<p>У цьому прикладі foo.__dict__ містить атрибути екземпляра, а Foo.__dict__ дає доступ до простору імен класу (рис. Ж.1).</p>
+<p>Якщо набір атрибутів екземпляра відомий заздалегідь, їхні імена можна перелічити в __slots__ під час визначення класу (рис. Ж.2).</p>
+<p>Порівняємо способи зберігання атрибутів на рис. Ж.1 і Ж.2.</p>
+<div class="points"><span>•</span><div>Розмір самого класу залежить від кількості створених дескрипторів та реалізації інтерпретатора.</div></div>
+<div class="points"><span>•</span><div>Для порівняння пам’яті, зайнятої екземплярами, враховуйте окремо словник атрибутів, якщо він є. Значення sys.getsizeof(obj) не охоплює всіх об’єктів, на які посилається obj.</div></div>
+<div class="points"><span>•</span><div>Для кожного імені з __slots__ Python створює в класі дескриптор, а в екземплярі відводить місце для значення.</div></div>
+<div class="points"><span>•</span><div>Якщо словника екземпляра немає ні в базових класах, ні серед явно оголошених слотів, звернення до obj.__dict__ спричиняє AttributeError.</div></div>
+<div class="points"><span>•</span><div>Присвоєння значення атрибуту, для якого не передбачено місця або методу запису, також спричиняє AttributeError. Значення вже оголошених атрибутів можна змінювати.</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Ж.2. Атрибути екземпляра класу з __slots__" href="../assets/figures/fig-161.png"><img alt="Рис. Ж.2. Атрибути екземпляра класу з __slots__" loading="lazy" src="../assets/figures/fig-161.png"/></a></div><figcaption>Рис. Ж.2. Атрибути екземпляра класу з __slots__</figcaption></figure>
+<p>Використання __slots__ має деякі обмеження при успадковуванні:</p>
+<div class="points"><span>•</span><div>Похідний клас успадковує слоти базового класу.</div></div>
+<div class="points"><span>•</span><div>Якщо в похідному класі пропустити __slots__, його екземпляри зазвичай матимуть словник атрибутів. Тому в прикладі можна додати атрибут c. Щоб зберегти обмеження, у похідному класі без додаткових атрибутів запишіть __slots__ = ().</div></div>
+<div class="points"><span>•</span><div>За множинного успадкування може виникнути конфлікт розміщення даних (рис. Ж.4). Лише один із незалежних базових класів може додавати власні непорожні слоти для даних. Слот __weakref__ дає змогу створювати слабкі посилання на екземпляри.</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Ж.3. Успадковування класу із __slots__" href="../assets/figures/fig-162.png"><img alt="Рис. Ж.3. Успадковування класу із __slots__" loading="lazy" src="../assets/figures/fig-162.png"/></a></div><figcaption>Рис. Ж.3. Успадковування класу із __slots__</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. Ж.4. Множинне успадковування класів із __slots__" href="../assets/figures/fig-163.png"><img alt="Рис. Ж.4. Множинне успадковування класів із __slots__" loading="lazy" src="../assets/figures/fig-163.png"/></a></div><figcaption>Рис. Ж.4. Множинне успадковування класів із __slots__</figcaption></figure><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-108"><span><a aria-label="Повернутися до примітки 108 в тексті" href="#ref-108">108</a></span><div>Інколи потрібно установити певну версію інтерпретатора Python у систему. Це можна зробити безкоштовно через магазин додатків Windows або використати офіційний інсталятор із сайту <a href="https://www.python.org/">https://www.python.org/</a></div></div><div class="points" id="n-109"><span><a aria-label="Повернутися до примітки 109 в тексті" href="#ref-109">109</a></span><div>Visual Studio Code - Code Editing. Redefined, <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></div></div><div class="points" id="n-110"><span><a aria-label="Повернутися до примітки 110 в тексті" href="#ref-110">110</a></span><div>brainfuck - Esolang (esolangs.org) <a href="https://esolangs.org/wiki/Brainfuck">https://esolangs.org/wiki/Brainfuck</a></div></div><div class="points" id="n-111"><span><a aria-label="Повернутися до примітки 111 в тексті" href="#ref-111">111</a></span><div>Forth, <a href="https://uk.wikipedia.org/wiki/Forth">https://uk.wikipedia.org/wiki/Forth</a></div></div><div class="points" id="n-112"><span><a aria-label="Повернутися до примітки 112 в тексті" href="#ref-112">112</a></span><div>ALGOL, <a href="https://uk.wikipedia.org/wiki/ALGOL">https://uk.wikipedia.org/wiki/ALGOL</a></div></div><div class="points" id="n-113"><span><a aria-label="Повернутися до примітки 113 в тексті" href="#ref-113">113</a></span><div>PlantUML in nutshell (<a href="https://plantuml.com/">https://plantuml.com/</a>)</div></div><div class="points" id="n-114"><span><a aria-label="Повернутися до примітки 114 в тексті" href="#ref-114">114</a></span><div>Порядок пошуку методів. <a href="https://docs.python.org/3.14/howto/mro.html">https://docs.python.org/3.14/howto/mro.html</a></div></div><div class="points" id="n-115"><span><a aria-label="Повернутися до примітки 115 в тексті" href="#ref-115">115</a></span><div>Лінеаризація C3. <a href="https://docs.python.org/3.14/howto/mro.html">https://docs.python.org/3.14/howto/mro.html</a></div></div><div class="points" id="n-116"><span><a aria-label="Повернутися до примітки 116 в тексті" href="#ref-116">116</a></span><div>Протокол менеджера контексту. <a href="https://docs.python.org/3.14/reference/datamodel.html#with-statement-context-managers">https://docs.python.org/3.14/reference/datamodel.html#with-statement-context-managers</a></div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="10.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Метакласи та декоратори</b></a><a href="12.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Список літератури</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Додаток А. Програмування мовою Python у Microsoft Visual Studio</a><a href="#section-2">Додаток Б. Модульне тестування у Microsoft Visual Studio</a><a href="#section-3">Додаток В. PlantUML</a><a href="#section-4">Додаток Г. Рядки та форматовані рядки</a><a href="#section-5">Додаток Д. Механізм MRO у Python</a><a href="#section-6">Додаток Е. Менеджери контексту</a><a href="#section-7">Додаток Ж. Використання __slots__</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

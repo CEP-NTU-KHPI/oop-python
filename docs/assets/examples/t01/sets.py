@@ -1,0 +1,16 @@
+st = {1, 2, 3, 4, 4, 5, 4, 3, 1}
+print(st)
+print(7 in st, 1 in st)
+st.add(10)
+print(st)
+st.discard(10)
+print(st)
+st2 = {3, 4, 5}
+print(st2)
+print(st == st2)
+print(st >= st2)
+print(st <= st2)
+print(st | st2)
+print(st & st2)
+print(st - st2, st2 - st)
+print(st ^ st2, st2 ^ st)

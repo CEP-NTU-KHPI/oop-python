@@ -1,0 +1,1 @@
+{'object_scope_variable': 0}

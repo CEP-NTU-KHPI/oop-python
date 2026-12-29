@@ -1,0 +1,3 @@
+Я качка, я можу плавати та крякати.
+Я робот-качка, я можу плавати та крякати.
+AttributeError: 'Fish' object has no attribute 'swim_quack'

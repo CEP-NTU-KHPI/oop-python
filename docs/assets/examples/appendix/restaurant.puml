@@ -1,0 +1,19 @@
+@startuml FoodCritic
+skinparam monochrome false
+skinparam defaultFontSize 16
+skinparam classFontSize 18
+skinparam defaultFontName Roboto
+skinparam classAttributeIconSize 0
+' hide circle
+left to right direction
+skinparam actorStyle Hollow
+actor "Food Critic" as fc #Blue
+rectangle Restaurant {
+  usecase "Eat Food" as UC1 #LightSkyBlue
+  usecase "Drink" as UC3 #LightCyan
+  usecase "Pay for Food" as UC2 #LightGoldenRodYellow
+}
+fc --> UC1
+fc --> UC3
+fc --> UC2
+@enduml

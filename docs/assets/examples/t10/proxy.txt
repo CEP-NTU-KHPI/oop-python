@@ -1,0 +1,5 @@
+ElapsedTime called.
+debug: <bound method Calc.instance_add of <__main__.Calc object at 0x...>> will be decorated.
+Executing of instance_add took ... seconds.
+debug: <bound method Calc.classmethod_add of <class '__main__.Calc'>> will be decorated.
+Executing of classmethod_add took ... seconds.

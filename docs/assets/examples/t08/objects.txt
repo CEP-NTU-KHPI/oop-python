@@ -1,0 +1,2 @@
+i: <__main__.Integer object at 0x...>
+j: <__main__.Integer object at 0x...>

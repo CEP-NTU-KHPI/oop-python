@@ -1,0 +1,8 @@
+Person is waking up.
+Person is walking.
+Person is sleeping.
+==============================
+Student is waking up.
+Student is walking.
+Student is studying.
+Student is preparing for exams.

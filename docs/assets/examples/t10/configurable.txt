@@ -1,0 +1,5 @@
+Using of the decorator parameter 'param=5'
+Prepare to function call.
+==> function 'foo' called...
+After function call.
+7

@@ -1,0 +1,38 @@
+.bookIntro h1{overflow-wrap:normal;hyphens:auto;text-wrap:balance}
+.bookIntro .authors{flex-wrap:wrap}
+.head .quickPDF{margin-left:auto}
+.prose .images{display:flex;flex-wrap:wrap;gap:15px;align-items:center;justify-content:center}
+.prose .images a{display:block;min-width:0;max-width:100%;text-align:center;text-decoration:none}
+.prose .images.multi a{flex:1 1 42%}
+.prose .images.triple a{flex:1 1 28%}
+.prose .images a img,.prose table img{height:auto;max-width:100%;object-fit:contain;cursor:zoom-in}
+.prose .images a img{border:1px solid #e0e7f0;border-radius:4px}
+.prose .images a:hover img{border-color:#3172cc}
+.prose figure{margin-inline:0}
+.prose figcaption{text-align:center}
+.prose tr>*{white-space:pre-line}
+.prose table img{min-width:110px}
+.prose .lab{margin-top:2.2em;padding-top:.65em;border-top:3px solid var(--brand)}
+.prose .points{display:grid;grid-template-columns:3ch minmax(0,1fr);gap:10px;margin-block:.55em}
+.prose .points span{color:#1752b6;text-align:right;font-weight:600}
+.prose .points div{overflow-wrap:anywhere}
+.prose .points.sub{margin-left:1.45em}
+.prose .listing{margin-block:1.15em;max-width:100%}
+.prose .listing header{display:flex;justify-content:space-between;gap:.6em;align-items:center;font-size:16px;padding:9px 13px;background:#eaf1fc;border-radius:9px 9px 0 0;flex-wrap:wrap}
+.prose .listing header a{word-break:break-word}
+.prose .listing header button{appearance:none;background:white;border:1px solid #adc6e8;border-radius:6px;padding:5px 10px;cursor:pointer;color:#0a4296;font:inherit}
+.prose .listing header button:hover{background:#f6faff}
+.prose .listing pre{border-radius:0 0 9px 9px;margin:0;background:#f5f8fc;border:1px solid #d6e4f9}
+.prose .listing pre code{color:#102441;tab-size:4;font-variant-ligatures:none}
+.prose .listing .expected{color:#6d3e00;font-size:16px;line-height:1.35;padding:8px 12px;background:#fff3cf}
+.prose .notes{font-size:16px;overflow-wrap:anywhere}
+.prose .notes :target,.prose .points:target{background:#fff4cc}
+.prose sup{font:500 .71em var(--mono)}
+.prose .wide{scrollbar-width:thin}
+.prose h2,.prose p,.prose li,.prose .notes div{scroll-margin-top:100px;overflow-wrap:anywhere}
+.prose .chapterLinks{display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+.onpage{overflow-y:auto;scrollbar-width:thin}
+@media(max-width:650px){.bookIntro h1{font-size:clamp(27px,7.5vw,39px)}.prose .images.multi a,.prose .images.triple a{flex:1 1 100%}.prose .points{grid-template-columns:2.2ch minmax(0,1fr)}.prose .listing pre code{font-size:14px}.bookIntro .actions a{justify-content:center}.layout h1{overflow-wrap:anywhere}}
+@media print{.prose .listing header button{display:none}.prose .listing pre code{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+.bookIntro .origin{font-size:17px;margin:18px 0 0}.bookIntro .origin a{color:#0b4dc5;text-decoration:underline;text-underline-offset:4px}

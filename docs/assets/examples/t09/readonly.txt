@@ -1,0 +1,2 @@
+Cannot write to file. not writable
+Звільнення ресурсів.

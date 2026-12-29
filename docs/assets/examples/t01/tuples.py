@@ -1,0 +1,8 @@
+tt = (1, 2, 3, 4, 5, 6, 7)
+print(tt)
+print(tt[0], tt[-1])
+print(tt[0::3])
+print([el * el for el in tt])
+print(tt == (1, 2, 3, 4, 5, 6, 7))
+print(len(tt))
+print(tt.count(7))

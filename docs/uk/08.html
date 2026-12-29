@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 8. Перевантаження операторів. Декоратори · ООП мовою Python</title>
+<meta content="Тема 8. Перевантаження операторів. Декоратори. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/08.html" rel="canonical"/>
+
+
+
+<meta content="Тема 8. Перевантаження операторів. Декоратори · ООП мовою Python" property="og:title"/><meta content="Тема 8. Перевантаження операторів. Декоратори. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/08.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 8. Перевантаження операторів. Декоратори · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/08.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-08.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a aria-current="page" href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 8 з 10</div><h1>Перевантаження операторів. Декоратори</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>З’ясуємо, який метод викликає Python під час обчислення виразу a + b. Далі простежимо, як декоратор змінює поведінку функції.</p>
+<h2 class="section" id="section-1">Перевантаження операторів</h2>
+<p>Додавання чисел позначаємо знаком «+», ділення — знаком «/». Коли розробляємо клас для роботи з матрицями, то й суму двох матриць зручно записати у звичній формі A + B. Таку можливість дає перевантаження операторів.</p>
+<div class="points"><span>•</span><div>Перевантаження операторів дає змогу визначити дію наявного оператора для об’єктів нового класу. Це одна з форм поліморфізму.</div></div>
+<div class="points"><span>•</span><div>Замість виклику методу додавання можемо записати вираз зі знаком «+». Такий спосіб запису іноді називають «синтаксичним цукром».</div></div>
+<div class="points"><span>•</span><div>Добираючи оператор, зважайте на його звичайне значення у відповідній предметній галузі.</div></div>
+<div class="points"><span>•</span><div>Для кожного оператора потрібно визначити, які типи операндів припустимі та яким буде тип результату.</div></div>
+<div class="points"><span>•</span><div>У C++ додавання можна реалізувати функцією operator+(), у Python — методом __add__().</div></div>
+<div class="points"><span>•</span><div>У Java користувач не може перевантажувати оператори. У C# для цього передбачено спеціальні методи.</div></div>
+<p>У таблиці 8.1 наведено прямі та відображені форми арифметичних операцій. У виклику y.__rsub__(x) об’єкт y є правим операндом виразу x − y. Порядок операндів суттєвий і для множення матриць, адже добутки AB і BA можуть відрізнятися.</p>
+<p>У таблиці 8.2 наведено методи для побітових операцій та порівнянь. Оператори and і or обчислюють другий операнд лише тоді, коли значення першого недостатньо для визначення результату.</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 8.1. Перевантаження арифметичних операторів</caption><tr><th>Операція</th><th>Запис</th><th>Пряма форма</th><th>Відображена форма</th></tr><tr><td>Додавання</td><td>x + y</td><td>__add__(self, other)</td><td>__radd__(self, other)</td></tr><tr><td>Віднімання</td><td>x - y</td><td>__sub__(self, other)</td><td>__rsub__(self, other)</td></tr><tr><td>Множення</td><td>x * y</td><td>__mul__(self, other)</td><td>__rmul__(self, other)</td></tr><tr><td>Ділення</td><td>x / y</td><td>__truediv__(self, other)</td><td>__rtruediv__(self, other)</td></tr><tr><td>Цілочисельне ділення</td><td>x // y</td><td>__floordiv__(self, other)</td><td>__rfloordiv__(self, other)</td></tr><tr><td>Залишок від ділення</td><td>x % y</td><td>__mod__(self, other)</td><td>__rmod__(self, other)</td></tr><tr><td>Частка та залишок</td><td>divmod(x, y)</td><td>__divmod__(self, other)</td><td>__rdivmod__(self, other)</td></tr><tr><td>Піднесення до степеня</td><td>(x ** y)</td><td>__pow__(self, other)</td><td>__rpow__(self, other)</td></tr><tr><td>Унарний «-»</td><td>-a</td><td>__neg__(self)</td><td></td></tr><tr><td>Унарний «+»</td><td>+a</td><td>__pos__(self)</td><td></td></tr><tr><td>Модуль</td><td>abs(a)</td><td>__abs__(self)</td><td></td></tr></table></div>
+<div class="wide" tabindex="0"><table><caption>Таблиця 8.2. Побітові операції та порівняння</caption><tr><th>Операція</th><th>Запис</th><th>Пряма форма</th><th>Відображена форма</th></tr><tr><td>Кон’юнкція</td><td>x &amp; y</td><td>__and__(self, other)</td><td>__rand__(self, other)</td></tr><tr><td>Диз’юнкція</td><td>x | y</td><td>__or__(self, other)</td><td>__ror__(self, other)</td></tr><tr><td>Виключна диз’юнкція</td><td>x ^ y</td><td>__xor__(self, other)</td><td>__rxor__(self, other)</td></tr><tr><td>Зсув ліворуч</td><td>x &lt;&lt; y</td><td>__lshift__(self, other)</td><td>__rlshift__(self, other)</td></tr><tr><td>Зсув праворуч</td><td>x &gt;&gt; y</td><td>__rshift__(self, other)</td><td>__rrshift__(self, other)</td></tr><tr><td>Менше</td><td>x &lt; y</td><td>__lt__(self, other)</td><td>__gt__(self, other)</td></tr><tr><td>Менше або дорівнює</td><td>x &lt;= y</td><td>__le__(self, other)</td><td>__ge__(self, other)</td></tr><tr><td>Дорівнює</td><td>x == y</td><td>__eq__(self, other)</td><td>__eq__(self, other)</td></tr><tr><td>Не дорівнює</td><td>x != y</td><td>__ne__(self, other)</td><td>__ne__(self, other)</td></tr><tr><td>Більше</td><td>x &gt; y</td><td>__gt__(self, other)</td><td>__lt__(self, other)</td></tr><tr><td>Більше або дорівнює</td><td>x &gt;= y</td><td>__ge__(self, other)</td><td>__le__(self, other)</td></tr></table></div>
+<p>Для інструкції a += b Python спочатку шукає метод __iadd__(). Якщо методу немає або він повертає NotImplemented, Python виконує звичайне додавання. В обох випадках результат присвоюється a (табл. 8.3).</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 8.3. Комбіновані оператори присвоєння</caption><tr><th>Оператор</th><th>Функція</th><th>Оператор</th><th>Функція</th></tr><tr><td>+=</td><td>__iadd__(self, other)</td><td>**=</td><td>__ipow__(self, other)</td></tr><tr><td>-=</td><td>__isub__(self, other)</td><td>&lt;&lt;=</td><td>__ilshift__(self, other)</td></tr><tr><td>*=</td><td>__imul__(self, other)</td><td>&gt;&gt;=</td><td>__irshift__(self, other)</td></tr><tr><td>/=</td><td>__itruediv__(self, other)</td><td>&amp;=</td><td>__iand__(self, other)</td></tr><tr><td>//=</td><td>__ifloordiv__(self, other)</td><td>^=</td><td>__ixor__(self, other)</td></tr><tr><td>%=</td><td>__imod__(self, other)</td><td>|=</td><td>__ior__(self, other)</td></tr></table></div>
+<p>У таблицях 8.4–8.6 наведено спеціальні методи, які визначають поведінку об’єктів під час створення, звернення до атрибутів, перетворення типів та інших операцій.</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 8.4. Створення, ініціалізація та подання об’єктів</caption><tr><th>Метод</th><th>Пояснення</th></tr><tr><td>__new__(cls, *args, **kwargs)</td><td>Створює й повертає об’єкт. Якщо це екземпляр cls, Python викликає його ініціалізатор.</td></tr><tr><td>__init__(self, *args, **kwargs)</td><td>Ініціалізує створений екземпляр і повертає None.</td></tr><tr><td>__del__(self)</td><td>Фіналізатор. Момент його виклику не гарантовано. Інструкція del вилучає прив’язку імені.</td></tr><tr><td>__repr__(self)</td><td>Повертає рядок для repr(), зручний для діагностики.</td></tr><tr><td>__str__(self)</td><td>Повертає текстове подання для str() і print().</td></tr><tr><td>__bytes__(self)</td><td>Повертає об’єкт bytes для bytes().</td></tr><tr><td>__format__(self, format_spec)</td><td>Повертає рядок відповідно до специфікації формату.</td></tr></table></div>
+<p>Спеціальні методи Python викликає відповідно до виконуваної операції. Наприклад, str(obj) і print(obj) використовують __str__(), а format(obj, spec) — __format__().</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 8.5. Атрибути, елементи контейнера й інші операції над об’єктом</caption><tr><th>Метод</th><th>Пояснення</th></tr><tr><td>__getattr__(self, name)</td><td>Визначає, як діяти, якщо звичайний пошук атрибута завершився винятком AttributeError.</td></tr><tr><td>__setattr__(self, name, value)</td><td>призначення атрибута</td></tr><tr><td>__delattr__(self, name)</td><td>видалення атрибута (del obj.name)</td></tr><tr><td>__getitem__(self, key)</td><td>доступ за індексом або за ключем</td></tr><tr><td>__setitem__(self, key, value)</td><td>призначення елемента за індексом</td></tr><tr><td>__delitem__(self, key)</td><td>видалення елемента за індексом</td></tr><tr><td>__contains__(self, item)</td><td>Перевірка належності елемента контейнеру</td></tr><tr><td>__iter__(self)</td><td>повертає ітератор для контейнера</td></tr><tr><td>__reversed__(self)</td><td>реверсний ітератор елементів</td></tr><tr><td>__len__(self)</td><td>довжина об’єкта</td></tr><tr><td>__call__(self, *args, **kwargs)</td><td>виклик екземпляра класу як функції</td></tr><tr><td>__hash__(self)</td><td>Повертає ціле хеш-значення. У рівних об’єктів воно має бути однаковим.</td></tr></table></div>
+<p>Розглянемо обмеження на перевантаження операторів.</p>
+<div class="points"><span>•</span><div>У самому класі int не можна замінити __add__(), проте можна визначити цей метод у похідному класі.</div></div>
+<div class="points"><span>•</span><div>Для is, and, or і not окремих методів перевантаження немає. На перевірку істинності об’єкта впливають __bool__() та, за його відсутності, __len__().</div></div>
+<p>Забороняється створювати нові оператори, можна перевантажувати тільки існуючі. Декілька операторів використовують у різних контекстах:</p>
+<div class="points"><span>•</span><div>«%» — остача від ділення або форматування рядка;</div></div>
+<div class="points"><span>•</span><div>«+»: додавання та конкатенація послідовностей, рядків тощо;</div></div>
+<div class="points"><span>•</span><div>«*»: множення та повторення послідовності.</div></div>
+<div class="wide" tabindex="0"><table><caption>Таблиця 8.6. Приведення до типу та менеджери контексту</caption><tr><th>Дія</th><th>Приклад</th><th>Спеціальний метод</th></tr><tr><th colspan="3">Приведення до типу</th></tr><tr><td>Комплексний</td><td>complex(a)</td><td>__complex__(self)</td></tr><tr><td>Цілочисельний</td><td>int(a)</td><td>__int__(self)</td></tr><tr><td>Дійсний</td><td>float(a)</td><td>__float__(self)</td></tr><tr><td>Рядок</td><td>str(a)</td><td>__str__(self)</td></tr><tr><td>Округлення</td><td>round(a)</td><td>__round__(self[, n])</td></tr><tr><th colspan="3">Менеджер контексту (використовується із with)</th></tr><tr><td>Вхід у контекст</td><td>with a as v</td><td>__enter__(self)</td></tr><tr><td>Вихід із контексту</td><td>Завершення блоку with</td><td>__exit__(self, exc_type, exc_value, traceback)</td></tr></table></div>
+<p>Приклад 8.1. Перевантаження оператора додавання для класу Integer. Значення цілого числа зберігатимемо в атрибуті self.__a.<sup><a href="#n-91" id="ref-91">[91]</a></sup></p>
+<p>Визначимо метод __add__() для додавання двох екземплярів Integer.</p>
+<p>Метод __add__() повертає новий екземпляр Integer. Метод __radd__() реалізує відображену форму додавання, а __str__() повертає рядок для виведення результату.<sup><a href="#n-92" id="ref-92">[92]</a></sup></p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/integer.py">t08/integer.py</a></span></header><pre tabindex="0"><code>class Integer:
+    def __init__(self, a):
+        self.__a = a
+
+    def __add__(self, other):
+        return Integer(self.__a + other.__a)
+
+    def __radd__(self, other):
+        return self + other
+
+    def __str__(self):
+        return str(self.__a)
+
+if __name__ == "__main__":
+    i = Integer(10)
+    j = Integer(20)
+    print(f"{i} + {j} = {i+j}")
+    print(f"{j} + {i} = {j+i}")
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/integer.txt">t08/integer.txt</a></span></header><pre tabindex="0"><code>10 + 20 = 30
+20 + 10 = 30
+</code></pre></div>
+<p>Питання. Який результат отримаємо за спроби виконати віднімання для об’єктів типу Integer?</p>
+<p>У разі відсутності перевантаженої версії якогось оператора буде генеруватися виняток TypeError (рис. 8.1).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 8.1. Помилка за відсутності перевантаженого оператора" href="../assets/figures/fig-099.png"><img alt="Рис. 8.1. Помилка за відсутності перевантаженого оператора" loading="lazy" src="../assets/figures/fig-099.png"/></a></div><figcaption>Рис. 8.1. Помилка за відсутності перевантаженого оператора</figcaption></figure>
+<p>Питання. Чи можна додати до екземпляра Integer ціле число типу int?</p>
+<p>Спробуємо виконати наступний код:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/bad_add.py">t08/bad_add.py</a></span></header><div class="expected">Очікуваний результат — AttributeError під час додавання.</div><pre tabindex="0"><code>from integer import Integer
+
+# Приклад завершується винятком.
+i = Integer(50) + 50
+</code></pre></div>
+<p>У результаті отримаємо виняток AttributeError (рис. 8.2). Існує декілька способів вирішити цю проблему:</p>
+<div class="points"><span>•</span><div>перевірити тип другого операнда й перетворити ціле число на екземпляр Integer;</div></div>
+<div class="points"><span>•</span><div>повернути NotImplemented для операнда, тип якого метод не підтримує.</div></div>
+<p>Далі змінюватимемо методи класу Integer з прикладу 8.1. У файлах із фрагментами методів звернення self._Integer__a відповідає запису self.__a в тілі класу. Збережіть ці файли та integer.py в одному каталозі.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 8.2. Помилка у разі спроби скласти дані несумісних типів" href="../assets/figures/fig-100.png"><img alt="Рис. 8.2. Помилка у разі спроби скласти дані несумісних типів" loading="lazy" src="../assets/figures/fig-100.png"/></a></div><figcaption>Рис. 8.2. Помилка у разі спроби скласти дані несумісних типів</figcaption></figure>
+<p>Приклад 8.2. У прикладі використовуємо додаткову перевірку типу у реалізації операції додавання (isinstance(other, int))</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/mixed_add.py">t08/mixed_add.py</a></span></header><pre tabindex="0"><code># Фрагмент класу Integer, винесений у функцію.
+from integer import Integer
+
+def __add__(self, other):
+    if isinstance(other, int):
+        other = Integer(other)
+    return Integer(self._Integer__a + other._Integer__a)
+</code></pre></div>
+<p>Якщо other є екземпляром int, спочатку створюємо Integer з таким самим значенням.</p>
+<p>Питання. Як обчислюється сума трьох екземплярів Integer? Що зміниться, якщо третій доданок має тип int?</p>
+<p>Нам не потрібно робити будь-які зміни в коді, розглянемо наступний фрагмент коду:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/chain.py">t08/chain.py</a></span></header><pre tabindex="0"><code>from integer import Integer
+from mixed_add import __add__
+
+Integer.__add__ = __add__
+
+i = Integer(10)
+j = Integer(20)
+m = i + j + 40
+print(m)
+</code></pre></div>
+<p>Імена i та j посилаються на два різні об’єкти. Їхнє стандартне представлення можна отримати за допомогою repr(i) та repr(j). Числові ідентифікатори залежать від запуску.<sup><a href="#n-93" id="ref-93">[93]</a></sup></p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/objects.txt">t08/objects.txt</a></span></header><pre tabindex="0"><code>i: &lt;__main__.Integer object at 0x...&gt;
+j: &lt;__main__.Integer object at 0x...&gt;
+</code></pre></div>
+<p>Вираз m = i + j + 40 обчислюється зліва направо у два етапи.</p>
+<div class="points"><span>1)</span><div>Спочатку i + j дає тимчасовий об’єкт Integer зі значенням 30.</div></div>
+<div class="points"><span>2)</span><div>До нього додається 40. Ім’я m тепер посилається на об’єкт Integer зі значенням 70.</div></div>
+<p>Коли на проміжний об’єкт не лишається посилань, інтерпретатор може звільнити зайняту ним пам’ять.<sup><a href="#n-94" id="ref-94">[94]</a></sup></p>
+<p>Приклад 8.3. Додавання з присвоєнням «+=».</p>
+<p>Для цього розробимо перевантажену функцію __iadd__().</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/inplace.py">t08/inplace.py</a></span></header><pre tabindex="0"><code># Фрагмент класу Integer, винесений у функцію.
+from integer import Integer
+
+def __iadd__(self, other):
+    self._Integer__a = self._Integer__a + other._Integer__a
+    return self
+</code></pre></div>
+<p>Метод __iadd__() змінює атрибут об’єкта й повертає self. Якщо до додавання два імені посилалися на цей об’єкт, то зміну значення побачимо через обидва імені.</p>
+<p>Приклад 8.4. Перевантаження оператор «логічне дорівнює, ==».</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/equal.py">t08/equal.py</a></span></header><pre tabindex="0"><code># Фрагмент класу Integer, винесений у функцію.
+def __eq__(self, other):
+    return self._Integer__a == other._Integer__a
+</code></pre></div>
+<p>Спробуємо виконати наступний фрагмент програми:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/compare.py">t08/compare.py</a></span></header><div class="expected">Очікуваний результат — AttributeError під час порівняння.</div><pre tabindex="0"><code>from integer import Integer
+from equal import __eq__
+
+Integer.__eq__ = __eq__
+
+# Приклад завершується винятком.
+i = Integer(10)
+j = Integer(10)
+print(i == j)
+print(i == Integer(10))
+print(i == 5)
+</code></pre></div>
+<p>Питання. Чи виконається останній рядок?</p>
+<p>Перші дві інструкції print() виведуть True. В останньому порівнянні ціле число не має атрибута _Integer__a, тому виникне AttributeError (рис. 8.2).</p>
+<p>Стандартний метод object.__ne__() викликає __eq__() і заперечує отриманий результат, якщо він відмінний від NotImplemented. Відтворимо цю поведінку у фрагменті класу.<sup><a href="#n-95" id="ref-95">[95]</a></sup></p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/unequal.py">t08/unequal.py</a></span></header><pre tabindex="0"><code># Фрагмент класу Integer, винесений у функцію.
+def __ne__(self, other):
+    result = self.__eq__(other)
+    if result is NotImplemented:
+        return NotImplemented
+    return not result
+</code></pre></div>
+<p>Таким чином, нам достатньо у багатьох випадках просто перевантажити __eq__().</p>
+<p>Приклад 8.5. Вибір методу додавання. Розглянемо вираз foo + bar для об’єктів різних типів. Якщо тип bar є строгим підкласом типу foo і має власну реалізацію __radd__(), Python спершу випробовує її. В інших випадках порядок такий.</p>
+<div class="points"><span>•</span><div>Спочатку викликається __add__() лівого операнда, якщо його тип визначає цей метод.</div></div>
+<div class="points"><span>•</span><div>Якщо методу немає або він повернув NotImplemented, Python пробує __radd__() правого операнда. Кожен із цих методів перевіряється щонайбільше один раз.</div></div>
+<div class="points"><span>•</span><div>Якщо жоден метод не підтримує цієї пари типів, виникає TypeError.</div></div>
+<p>У фрагменті __add__() перехопимо TypeError і AttributeError та повернемо NotImplemented. Такий обробник може також приховати помилку всередині самого додавання, тому для відомого набору типів доречно окремо перевіряти тип операнда.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/dispatch.py">t08/dispatch.py</a></span></header><pre tabindex="0"><code># Фрагмент класу Integer, винесений у функцію.
+from integer import Integer
+
+def __add__(self, other):
+    try:
+        return Integer(self._Integer__a + other._Integer__a)
+    except (TypeError, AttributeError):
+        return NotImplemented
+</code></pre></div>
+<p>Після внесених змін отримаємо відповідну поведінку (замість AttributeError повідомлення про неприпустимі типи операндів):</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/part06_ex5.py">t08/part06_ex5.py</a></span></header><div class="expected">Очікуваний результат — TypeError для несумісних операндів.</div><pre tabindex="0"><code>from integer import Integer
+from dispatch import __add__
+
+Integer.__add__ = __add__
+
+# Приклад завершується винятком.
+i = Integer(10)
+j = i + 10
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/part06_ex5.txt">t08/part06_ex5.txt</a></span></header><pre tabindex="0"><code>TypeError: unsupported operand type(s) for +: 'Integer' and 'int'
+</code></pre></div>
+<h2 class="section" id="section-2">Замикання та декоратори</h2>
+<p>Далі розглянемо декоратори, які широко застосовуються у програмуванні мовою Python.</p>
+<p>Функції в Python є об’єктами першого класу. Функцію можна записати до списку, передати як аргумент або повернути з іншої функції.<sup><a href="#n-96" id="ref-96">[96]</a></sup></p>
+<p>Функцію, яка отримує іншу функцію як аргумент або повертає функцію, називають функцією вищого порядку.<sup><a href="#n-97" id="ref-97">[97]</a></sup></p>
+<p>Замикання (closure) — це функція разом зі зв’язками з іменами із зовнішньої функції, які вона використовує. Ці зв’язки зберігаються й після того, як зовнішня функція завершила роботу.</p>
+<p>Область видимості (scope) визначає, у якій частині програми можна звертатися до імені безпосередньо.</p>
+<p>Приклад 8.6. Замикання дозволяє вкладеній функції inner() використовувати параметр name зовнішньої функції. Значення параметра зберігається під час створення змінної-функції та використовується при кожному зверненні до неї.</p>
+<p>Функція inner() отримує доступ також до локальних змінних зовнішньої функції (enclosed_name). Функція greeting повертає об’єкт-функцію inner (записується без круглих дужок).</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/greeting.py">t08/greeting.py</a></span></header><pre tabindex="0"><code>def greeting(name):
+    enclosed_name = name
+    def inner():
+        print(f"Hello, {enclosed_name}")
+
+    return inner
+
+if __name__ == "__main__":
+    a = greeting("Оксана")
+    a()
+    b = greeting("Володимир")
+    b()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/greeting.txt">t08/greeting.txt</a></span></header><pre tabindex="0"><code>Hello, Оксана
+Hello, Володимир
+</code></pre></div>
+<p>Приклад 8.7. Замикання із внутрішнім станом.</p>
+<p>Замикання дозволяє зберігати внутрішній стан на основі використання параметрів</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/add.py">t08/add.py</a></span></header><pre tabindex="0"><code>def add(const):
+    def inner(value):
+        return const + value
+    return inner
+
+if __name__ == "__main__":
+    add2 = add(2)
+    print(add2(5))
+    add7 = add(7)
+    print(add7(5))
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/add.txt">t08/add.txt</a></span></header><pre tabindex="0"><code>7
+12
+</code></pre></div>
+<p>Під час першого звернення до замикання add2 = add(2) створюється функція, в якій запам’ятовується значення const = 2.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 8.3. Представлення add2 та add7 у програмі" href="../assets/figures/fig-101.png"><img alt="Рис. 8.3. Представлення add2 та add7 у програмі" loading="lazy" src="../assets/figures/fig-101.png"/></a></div><figcaption>Рис. 8.3. Представлення add2 та add7 у програмі</figcaption></figure>
+<p>Виклик add2(5) додає до value = 5 збережене значення const = 2. Одержуємо 7. Замикання add7 зберігає інше значення const, тому add7(5) повертає 12 (рис. 8.3).</p>
+<p>Приклад 8.8. Функція-лічильник — ще один приклад використання внутрішнього стану у замиканнях.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/counter.py">t08/counter.py</a></span></header><pre tabindex="0"><code>def counter():
+    count = 0
+    def inner():
+        nonlocal count
+        count += 1
+        return count
+
+    return inner
+</code></pre></div>
+<p>Кожний виклик counter() створює власну змінну count. Оголошення nonlocal count дає функції inner() змогу змінювати саме цю змінну. Порівняйте результати двох послідовних викликів одного лічильника з першим викликом іншого.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 8.4. Лічильник на основі замикання" href="../assets/figures/fig-102.png"><img alt="Рис. 8.4. Лічильник на основі замикання" loading="lazy" src="../assets/figures/fig-102.png"/></a></div><figcaption>Рис. 8.4. Лічильник на основі замикання</figcaption></figure>
+<p>Декоратор — це об’єкт, який можна викликати, передавши йому функцію або клас. Із початковим іменем Python зв’язує результат виклику декоратора. У цьому прикладі результатом є замикання inner.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/trace.py">t08/trace.py</a></span></header><pre tabindex="0"><code>def decorator_function(f):
+    def inner():
+        print("Enter in decorator.")
+        f()
+        print("Exit from decorator.")
+    return inner
+
+def do_work():
+    print("do work.")
+
+def wait():
+    print("wait.")
+
+if __name__ == "__main__":
+    do_work = decorator_function(do_work)
+    wait = decorator_function(wait)
+    do_work()
+    wait()
+</code></pre></div>
+<p>Порівняємо представлення do_work до й після присвоєння результату decorator_function(do_work). Ідентифікатори об’єктів під час кожного запуску можуть відрізнятися.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/functions.txt">t08/functions.txt</a></span></header><pre tabindex="0"><code>до декорування: &lt;function do_work at 0x...&gt;
+після: &lt;function decorator_function.&lt;locals&gt;.inner at 0x...&gt;
+</code></pre></div>
+<p>Тепер do_work посилається на inner. Початкова функція доступна в замиканні як f. Щоб перенести її ім’я та рядок документації до обгортки, використовують functools.wraps.<sup><a href="#n-98" id="ref-98">[98]</a></sup></p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 8.5. Приклад роботи декоратора" href="../assets/figures/fig-103.png"><img alt="Рис. 8.5. Приклад роботи декоратора" loading="lazy" src="../assets/figures/fig-103.png"/></a></div><figcaption>Рис. 8.5. Приклад роботи декоратора</figcaption></figure>
+<p>Приклад 8.9. Вкладені декоратори.</p>
+<p>Застосуємо до функції text два декоратори. Для порівняння порядку виведення тегів задамо обом повідомленням однакову позначку часу.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/nested.py">t08/nested.py</a></span></header><pre tabindex="0"><code>from datetime import datetime
+
+def bold(text):
+    def inner(*args, **kwargs):
+        print("&lt;bold&gt;", end=" ")
+        text(*args, **kwargs)
+        print("&lt;/bold&gt;", end=" ")
+    return inner
+
+
+def italic(text):
+    def inner(*args, **kwargs):
+        print("&lt;italic&gt;", end=" ")
+        text(*args, **kwargs)
+        print("&lt;/italic&gt;", end="")
+    return inner
+
+def text(timestamp, message):
+    print(f"{timestamp}: {message}", end=" ")
+if __name__ == "__main__":
+    text = bold(italic(text))
+    text(datetime(2020, 10, 10, 17, 14, 5, 461868), "Some useful text")
+    print()
+    text(datetime(2020, 10, 10, 17, 14, 5, 461868), "Another useful text")
+    print()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/nested.txt">t08/nested.txt</a></span></header><pre tabindex="0"><code>&lt;bold&gt; &lt;italic&gt; 2020-10-10 17:14:05.461868: Some useful text &lt;/italic&gt;&lt;/bold&gt;
+&lt;bold&gt; &lt;italic&gt; 2020-10-10 17:14:05.461868: Another useful text &lt;/italic&gt;&lt;/bold&gt;
+</code></pre></div>
+<p>Той самий виклик декораторів можна записати за допомогою символу @. Порядок @italic і @bold у наступному прикладі відповідає виразу text = italic(bold(text)).</p>
+<p>У фрагменті на рис. 8.6 найближчий до функції декоратор застосовується першим.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/stacked.py">t08/stacked.py</a></span></header><div class="expected">Фрагмент для зіставлення порядку декораторів. Потребує визначень із сусіднього прикладу.</div><pre tabindex="0"><code># Фрагмент для трьох визначених декораторів.
+@decorator_1
+@decorator_2
+@decorator_3
+def function():
+    pass
+</code></pre></div>
+<p>Що відповідає запису</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/composition.py">t08/composition.py</a></span></header><div class="expected">Фрагмент для зіставлення порядку декораторів. Потребує визначень із сусіднього прикладу.</div><pre tabindex="0"><code># Фрагмент для трьох визначених декораторів.
+function = decorator_1(decorator_2(decorator_3(function)))
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 8.6. Застосування декораторів до функції" href="../assets/figures/fig-164.png"><img alt="Рис. 8.6. Застосування декораторів до функції" loading="lazy" src="../assets/figures/fig-164.png"/></a></div><figcaption>Рис. 8.6. Застосування декораторів до функції</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/tags.py">t08/tags.py</a></span></header><pre tabindex="0"><code>from nested import bold, italic, datetime
+
+@italic
+@bold
+def text(timestamp, message):
+    print(f"{timestamp}: {message}", end=" ")
+
+if __name__ == "__main__":
+    text(datetime(2020, 10, 10, 17, 14, 5, 461868), "Some useful text")
+    print()
+    text(datetime(2020, 10, 10, 17, 14, 5, 461868), "Another useful text")
+    print()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/tags.txt">t08/tags.txt</a></span></header><pre tabindex="0"><code>&lt;italic&gt; &lt;bold&gt; 2020-10-10 17:14:05.461868: Some useful text &lt;/bold&gt; &lt;/italic&gt;
+&lt;italic&gt; &lt;bold&gt; 2020-10-10 17:14:05.461868: Another useful text &lt;/bold&gt; &lt;/italic&gt;
+</code></pre></div>
+<p>Декоратори можуть застосовуватися до класів, методів класів та окремих функцій, що дозволяє змінювати поведінку відповідних об’єктів. Ми ще повернемось до теми декораторів («Тема 10. Метакласи та декоратори»).</p>
+<h2 class="section" id="section-3">Резюме</h2>
+<p>Перевантажуючи оператор, зберігайте звичний зміст операції. За записом foo + bar читач очікує додавання. Метод __add__() може повернути NotImplemented, і тоді за відповідних типів операндів Python звернеться до __radd__().</p>
+<p>Замикання зберігає стан між викликами функції. Декоратор може скористатися замиканням, щоб викликати початкову функцію та виконувати додаткові дії до або після її виклику.</p>
+<p>Декоратори @property та @variable.setter дають змогу викликати методи читання й запису атрибута за допомогою звичайних виразів obj.variable та obj.variable = value.</p>
+<h2 class="section" id="section-4">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Переваги та недоліки перевантаження операторів?</div></div>
+<div class="points"><span>2.</span><div>Для чого використовують пряму та реверсну форми перевантаження операторів?</div></div>
+<div class="points"><span>3.</span><div>Чим відрізняється перевантаження звичайних та комбінованих операторів додавання? Призначення NotImlemented?</div></div>
+<div class="points"><span>4.</span><div>Чи можна перевантажити оператор «+», щоб він виконував операцію множення? Обґрунтуйте чи заперечте такий підхід.</div></div>
+<div class="points"><span>5.</span><div>Чи всі оператори можна перевантажити?</div></div>
+<div class="points"><span>6.</span><div>Для чого використовують замикання?</div></div>
+<div class="points"><span>7.</span><div>Як зберігати внутрішній стан у замиканнях між викликами?</div></div>
+<div class="points"><span>8.</span><div>Для чого використовують декоратори?</div></div>
+<div class="points"><span>9.</span><div>Як застосовувати декілька декораторів до однієї функції?</div></div>
+<div class="points"><span>10.</span><div>Про що нам каже запис виду @some_name на рядку, що передує визначенню функції?</div></div>
+<h2 class="lab" id="section-5">Практичне завдання. Перевантаження операторів. Декоратори</h2>
+<p>Реалізуйте операції над об’єктами власного класу. Використайте замикання й декоратори та перевірте, як змінюється результат виклику.</p>
+<h2 class="section" id="section-6">Приклад програмної реалізації</h2>
+<p>Скористайтеся прикладами 8.1–8.9.</p>
+<h2 class="section" id="section-7">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Дайте відповіді на запитання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>розробіть клас, що відповідає варіанту,</div></div>
+<div class="points sub"><span>•</span><div>визначте та обґрунтуйте перелік атрибутів та методів (інтерфейс класу);</div></div>
+<div class="points sub"><span>•</span><div>Побудуйте діаграму класу. Наведіть програмний код і результати виконання. Можна використати різні види зв’язків між класами.</div></div>
+<div class="points sub"><span>•</span><div>Розробіть модульні тести.</div></div>
+<p>Варіанти завдань:</p>
+<div class="points"><span>1.</span><div>Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у вигляді десяткового дробу.</div></div>
+<div class="points"><span>2.</span><div>Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «*», «*=», «/», «/=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у вигляді десяткового дробу.</div></div>
+<div class="points"><span>3.</span><div>Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «&gt;», «&gt;=», «&lt;», «&lt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у вигляді десяткового дробу.</div></div>
+<div class="points"><span>4.</span><div>Клас, що репрезентує «великі» цілі числа, число зберігається у двох змінних — молодша частина та старша частина, кожна частина може зберігати від 0 до 9999, перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>5.</span><div>Клас, що репрезентує великі цілі числа, число зберігається у двох змінних — молодша частина та старша частина, кожна частина може зберігати від 0 до 9999, перевантажте «&gt;», «&gt;=», «&lt;», «&lt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>6.</span><div>Реалізувати клас, що репрезентує римські числа, перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>7.</span><div>Реалізувати клас, що репрезентує римські числа, перевантажте «&gt;», «&gt;=», «&lt;», «&lt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>8.</span><div>Реалізувати клас, що репрезентує час у форматі «HH:MM:SS» Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>9.</span><div>Реалізувати клас, що репрезентує час у форматі «HH:MM:SS» Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «-», «-=», «&gt;», «&gt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>10.</span><div>Реалізувати клас, що репрезентує дату у форматі «YY:MM:DD», перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>11.</span><div>Реалізувати клас, що репрезентує час у форматі «DD:MM:YY», перевантажте «-», «-=», «&gt;», «&gt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>12.</span><div>Реалізувати клас, для роботи із зростом людей та тварин у форматі «M,CC», максимальний зріс — 6 м 99 см, перевантажте «+», «+=», «-», «-=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>13.</span><div>Реалізувати клас, для роботи із вагою у форматі «KK,GGG», тобто максимальна вага не перевищує 99,999 кг, перевантажте «+», «+=», «-», «-=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>14.</span><div>Реалізувати клас для роботи із 4-х розрядними вісімковими числами (0000…7777), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>15.</span><div>Реалізувати клас для роботи із 3-х розрядними п’ятирічними числами (000…555), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>4)</span><div>Додайте до класу метод show(), який виводить відомості про об’єкт. Напишіть декоратор, що доповнює ці відомості назвою модуля, іменами класу та методу, датою й часом виклику. Дотримуйтеся наведеного формату.</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t08/log.txt">t08/log.txt</a></span></header><pre tabindex="0"><code>[Module]:
+[Class]:
+[Method]:
+Результат роботи методу show()
+[Date]:
+[Time]:
+</code></pre></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-91"><span><a aria-label="Повернутися до примітки 91 в тексті" href="#ref-91">91</a></span><div>Це дуже простий приклад, клас є просто обгорткою над стандартним int</div></div><div class="points" id="n-92"><span><a aria-label="Повернутися до примітки 92 в тексті" href="#ref-92">92</a></span><div>Це важливо для даних різних типів, у даному випадку буде визвано __add__() для обох рядків</div></div><div class="points" id="n-93"><span><a aria-label="Повернутися до примітки 93 в тексті" href="#ref-93">93</a></span><div>Адреси міняються залежно від конфігурації апаратної частини та версії операційної системи на комп’ютері</div></div><div class="points" id="n-94"><span><a aria-label="Повернутися до примітки 94 в тексті" href="#ref-94">94</a></span><div>gc — Garbage Collector interface (<a href="https://docs.python.org/3/library/gc.html">https://docs.python.org/3/library/gc.html</a>)</div></div><div class="points" id="n-95"><span><a aria-label="Повернутися до примітки 95 в тексті" href="#ref-95">95</a></span><div>L. Ramalho. Fluent Python. O’Reilly Media, 2015.</div></div><div class="points" id="n-96"><span><a aria-label="Повернутися до примітки 96 в тексті" href="#ref-96">96</a></span><div>У мові C, де функції не є об’єктами першого класу, за допомогою вказівників на функцію можна отримати частину аналогічної поведінки</div></div><div class="points" id="n-97"><span><a aria-label="Повернутися до примітки 97 в тексті" href="#ref-97">97</a></span><div>Closure (<a href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">https://en.wikipedia.org/wiki/Closure_(computer_programming)</a>)</div></div><div class="points" id="n-98"><span><a aria-label="Повернутися до примітки 98 в тексті" href="#ref-98">98</a></span><div>Є механізми, що дозволяють зберегти ім’я, див. декоратор functools.wraps</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="07.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Множинне успадковування</b></a><a href="09.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Виняткові ситуації</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Перевантаження операторів</a><a href="#section-2">Замикання та декоратори</a><a href="#section-3">Резюме</a><a href="#section-4">Питання для самоперевірки</a><a href="#section-5">Практичне завдання. Перевантаження операторів. Декоратори</a><a href="#section-6">Приклад програмної реалізації</a><a href="#section-7">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

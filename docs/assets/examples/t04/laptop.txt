@@ -1,0 +1,29 @@
+Крок 1. Створення об'єктів.
+Display is Off.
+Keyboard is Off.
+MotherBoard is Off.
+FingerScanner is Off.
+HardDrive is Off.
+Laptop is Off
+Крок 2. Вмикання ноутбука.
+Display is On.
+Keyboard is On.
+MotherBoard is On.
+FingerScanner is On.
+HardDrive is On.
+Laptop is On
+Крок 3. Вимикання ноутбука.
+Display is Off.
+Keyboard is Off.
+MotherBoard is Off.
+FingerScanner is Off.
+HardDrive is Off.
+Laptop is Off
+Крок 4. Видалення об'єкта.
+Laptop will be deleted.
+Display will be deleted.
+Keyboard will be deleted.
+MotherBoard will be deleted.
+FingerScanner will be deleted.
+HardDrive will be deleted.
+NameError: name 'laptop' is not defined. Did you mean: 'Laptop'?

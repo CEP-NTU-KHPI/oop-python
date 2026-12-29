@@ -1,0 +1,17 @@
+@startuml Metaclass
+'Metaclass
+skinparam defaultFontName Roboto
+hide circle
+hide members
+hide methods
+class OnFlyClass as "  OnFlyClass " #WhiteSmoke
+class str as "         str        " #WhiteSmoke
+class Type as "        type        " <<metaclass>> #LightCyan
+class object as "      object      "
+Type <.. OnFlyClass
+Type <.. str : instance of
+Type <.. Type
+Type <.. object
+object <|-- str #line:DarkRed;line.bold
+object <|-- OnFlyClass #line:DarkRed;line.bold
+@enduml

@@ -1,0 +1,19 @@
+@startuml Classes
+'UML of Timer class
+skinparam monochrome false
+skinparam defaultFontSize 16
+skinparam classFontSize 14
+skinparam defaultFontName Roboto
+
+interface       interface
+abstract        abstract
+abstract class  "abstract class"
+class           class
+annotation      annotation
+entity          entity
+enum            enum
+circle          circle
+()              circle_shot_form
+diamond         diamond
+<>              diamond_short_form
+@enduml

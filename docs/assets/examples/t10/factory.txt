@@ -1,0 +1,9 @@
+Allocating resources for class: Foo.
+Configuring class: Foo
+Allocating resources for class: Bar.
+Configuring class: Bar
+Allocating resources for class: Undefined.
+Configuring class: Undefined
+In foo()
+In bar()
+AttributeError: 'Undefined' object has no attribute 'foo'

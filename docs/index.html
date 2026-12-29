@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Об’єктно-орієнтоване програмування мовою Python</title>
+<meta content="Як спроєктувати клас, написати модульні тести й перевірити взаємодію об’єктів. Десять тем із практичними завданнями та прикладами для завантаження." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/" rel="canonical"/>
+
+
+
+<meta content="Об’єктно-орієнтоване програмування мовою Python" property="og:title"/><meta content="Як спроєктувати клас, написати модульні тести й перевірити взаємодію об’єктів. Десять тем із практичними завданнями та прикладами для завантаження." property="og:description"/>
+<meta content="website" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="assets/main.js"></script>
+<link href="assets/qr.css" rel="stylesheet"/>
+<script defer="" src="assets/qr.js"></script>
+<link href="assets/book.css" rel="stylesheet"/><script defer="" src="assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}]}</script></head><body class="guide" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="https://cep-ntu-khpi.github.io/library/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Бібліотека кафедри</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="assets/qr/oop-python.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><main id="main"><div class="splash"><div class="wrap bookIntro"><div>
+<div class="kicker">Навчальний посібник · Бакалаврат · 10 тем</div>
+<h1>Об’єктно-орієнтоване програмування мовою Python</h1><p class="authors">О. В. Мнушка, В. М. Савченко, О. Б. Маций · Харків, ХНАДУ, 2021</p>
+<p>Як спроєктувати клас, написати модульні тести й перевірити взаємодію об’єктів. Десять тем із практичними завданнями та прикладами для завантаження.</p>
+<div class="actions"><a class="btn primary" href="uk/00.html">Читати з початку <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a><a class="btn secondary" download="" href="pdf/oop-python-uk.pdf">Завантажити PDF <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg></a><a class="btn secondary" download="" href="assets/examples.zip">Приклади ZIP</a></div><p class="origin"><a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ ↗</a></p></div>
+<figure><img alt="Обкладинка" src="assets/front.jpg" width="288"/></figure>
+</div></div><div class="wrap contents" id="contents">
+<div class="bar"><h2>Зміст посібника</h2><label class="find" hidden=""><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0z"></path></svg><input aria-label="Пошук за назвою" id="find" placeholder="Знайти тему" type="search"/></label></div>
+<ol class="chapters"><li><a href="uk/00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="uk/01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="uk/02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="uk/03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="uk/04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="uk/05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="uk/06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="uk/07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="uk/08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="uk/09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="uk/10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="uk/11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="uk/12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol>
+<p hidden="" id="none" role="status">Такої назви немає. Введіть інше слово або номер теми.</p>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></div></main><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

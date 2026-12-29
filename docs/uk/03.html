@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 3. Модульне тестування із використанням unittest · ООП мовою Python</title>
+<meta content="Тема 3. Модульне тестування із використанням unittest. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/03.html" rel="canonical"/>
+
+
+
+<meta content="Тема 3. Модульне тестування із використанням unittest · ООП мовою Python" property="og:title"/><meta content="Тема 3. Модульне тестування із використанням unittest. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/03.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 3. Модульне тестування із використанням unittest · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/03.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-03.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a aria-current="page" href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 3 з 10</div><h1>Модульне тестування із використанням unittest</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Навчимося добирати тестові дані й порівнювати фактичний результат роботи функції з очікуваним за допомогою unittest.</p>
+<h2 class="section" id="section-1">Модульне тестування</h2>
+<p>Щоб перевірити метод класу, задамо початковий стан об’єкта, викличемо метод і зіставимо одержаний результат та новий стан з очікуваними.</p>
+<p>Під час модульного тестування (unit testing) перевіряють окрему частину програми<sup><a href="#n-36" id="ref-36">[36]</a></sup>. Це може бути функція, метод чи клас. Щоб знайти причину збою, потрібні відтворювані початкові умови. Наприклад, результат тесту ліфта не має залежати від поверху, на якому завершився попередній тест.</p>
+<p>Для написання тестів потрібні опис очікуваної поведінки функції<sup><a href="#n-37" id="ref-37">[37]</a></sup> та засоби запуску тестів. Скористаємося модулем unittest<sup><a href="#n-38" id="ref-38">[38]</a></sup> зі стандартної бібліотеки Python. Інший поширений засіб, pytest<sup><a href="#n-39" id="ref-39">[39]</a></sup>, установлюють окремо. Порядок підключення тестів у Visual Studio 2019 описано в додатку Б «Модульне тестування у Microsoft Visual Studio». З підготовкою даних для тесту допомагають фікстури<sup><a href="#n-40" id="ref-40">[40]</a></sup>.</p>
+<p>Для кожної функції добираємо дані, за яких вона має виконувати різні дії. Розглянемо окремо звичайний випадок, неповні дані й помилки формату. Для кожного рядка запишемо очікуваний результат ще до запуску тесту.</p>
+<p>Приклад 3.1. Функція str_to_list() повертає список із трьох непорожніх полів, розділених символами табуляції. Якщо полів більше або менше чи хоча б одне з них порожнє, функція повертає None.</p>
+<p>Функція str_to_list отримує рядок із трьох непорожніх полів, розділених двома символами табуляції (\t), і повертає список цих полів. Якщо кількість полів інша або хоча б одне поле порожнє, функція повертає None.</p>
+<p>Файл str_to_list.py:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t03/str_to_list.py">t03/str_to_list.py</a></span></header><pre tabindex="0"><code>def str_to_list(raw: str) -&gt; list[str] | None:
+    """Повертає три непорожні поля, розділені табуляцією."""
+    fields = raw.split("\t")
+    if len(fields) != 3 or "" in fields:
+        return None
+    return fields
+
+
+if __name__ == "__main__":
+    print(str_to_list("122\t325"))
+    print(str_to_list("\t122\t325"))
+    print(str_to_list("123\t456\t789"))
+</code></pre></div>
+<p>Визначимо набір тестових даних (табл. 3.1).</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 3.1. Набір тестових даних</caption><tr><th>Характеристика</th><th>Вхідні дані</th><th>Результат</th></tr><tr><td>коректні дані</td><td>"12\t45\t67"</td><td>["12","45","67"]</td></tr><tr><td>відсутність символу табуляції</td><td>"12\t45t67"</td><td>None</td></tr><tr><td>неповний рядок</td><td>"12\t45"</td><td>None</td></tr><tr><td>неправильний формат</td><td>"\t45\t64"</td><td>None</td></tr></table></div>
+<p>Імпортуємо модуль unittest і визначимо клас TestClass, успадкувавши його від unittest.TestCase. Методи цього класу дають змогу зіставляти фактичний результат a з очікуваним b, а також перевіряти типи, винятки й попередження.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t03/assertions.txt">t03/assertions.txt</a></span></header><pre tabindex="0"><code>assertEqual(a, b): a == b
+assertNotEqual(a, b): a != b
+assertTrue(x): bool(x) is True
+assertFalse(x): bool(x) is False
+assertIs(a, b): a is b
+assertIsNot(a, b): a is not b
+assertIsNone(x): x is None
+assertIsNotNone(x): x is not None
+assertIn(a, b): a in b
+assertNotIn(a, b): a not in b
+assertIsInstance(a, b): isinstance(a, b)
+assertNotIsInstance(a, b): not isinstance(a, b)
+assertRaises(exc, fun, *args, **kwds) — очікуємо виняток exc
+assertRaisesRegex(exc, r, fun, *args, **kwds) — виняток exc із повідомленням за шаблоном r
+assertWarns(warn, fun, *args, **kwds) — попередження warn
+assertWarnsRegex(warn, r, fun, *args, **kwds) — попередження warn за шаблоном r
+assertAlmostEqual(a, b): round(a-b, 7) == 0
+assertNotAlmostEqual(a, b): round(a-b, 7) != 0
+assertGreater(a, b): a &gt; b
+assertGreaterEqual(a, b):  a &gt;= b
+assertLess(a, b): a &lt; b
+assertLessEqual(a, b): a &lt;= b
+assertRegex(s, r): r.search(s)
+assertNotRegex(s, r): not r.search(s)
+assertCountEqual(a, b): однакові елементи з однаковою кратністю
+</code></pre></div>
+<p>Методи підготовки й завершення тестів дають змогу керувати тестовим середовищем. Зіставте, які з них unittest викликає для кожного тесту, а які — один раз для класу.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t03/fixtures.py">t03/fixtures.py</a></span></header><pre tabindex="0"><code>import unittest
+
+class TestExample(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -&gt; None:
+        """
+        Фікстура setUpClass викликається 
+        один раз перед стартом тестів класу.
+        """
+
+
+    @classmethod
+    def tearDownClass(cls) -&gt; None:
+        """
+        Фікстура tearDownClass викликається після тестів класу.
+        """
+    def setUp(self) -&gt; None:
+        """
+        Фікстура setUp викликається перед кожним тестом.
+        """
+
+    def tearDown(self) -&gt; None:
+        """
+        Фікстура tearDown викликається після кожного тесту
+        """
+</code></pre></div>
+<p>Тестовий клас помістимо у файл test_1.py<sup><a href="#n-41" id="ref-41">[41]</a></sup> та додамо чотири тест-кейси, а також необов’язкову функцію для логування роботи.</p>
+<p>Файл test_1.py:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t03/test_1.py">t03/test_1.py</a></span></header><pre tabindex="0"><code>from str_to_list import str_to_list
+import unittest
+import inspect
+
+class TestClass(unittest.TestCase):
+    def setUp(self):
+        self.__result = ["12","45","67"]
+        self.__good_str = "12\t45\t67"
+        self.__missing_tab = "12\t45t67"
+        self.__incomplete_str = "12\t45"
+        self.__wrong_fmt = "\t45\t64"
+        self.log()
+
+    def tearDown(self):
+        # автоматично виконується після тесту
+        self.log()
+
+    def test_good_data(self):
+        self.log()
+        self.assertEqual(str_to_list(self.__good_str), self.__result)
+
+    def test_missing_tab(self):
+        self.log()
+        self.assertIsNone(str_to_list(self.__missing_tab))
+
+    def test_incomplete_data(self):
+        self.log()
+        self.assertIsNone(str_to_list(self.__incomplete_str))
+
+    def test_wrong_format(self):
+        self.log()
+        self.assertIsNone(str_to_list(self.__wrong_fmt))
+
+    def log(self):
+        prev_frame = inspect.currentframe().f_back
+        cls = prev_frame.f_locals["self"].__class__.__name__
+        method = prev_frame.f_code.co_name
+        print(f"{cls}::{method}")
+
+
+if __name__ == "__main__":
+    unittest.main()
+</code></pre></div>
+<p>Результат роботи представлено на рис. 3.1, також для кожного окремого тесту доступні результати виводу у консоль (рис. 3.2).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 3.1. Запуск тестів у Visual Studio 2019" href="../assets/figures/fig-034.png"><img alt="Рис. 3.1. Запуск тестів у Visual Studio 2019" loading="lazy" src="../assets/figures/fig-034.png"/></a></div><figcaption>Рис. 3.1. Запуск тестів у Visual Studio 2019</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 3.2. Додаткова інформація про окремий тест" href="../assets/figures/fig-035.png"><img alt="Рис. 3.2. Додаткова інформація про окремий тест" loading="lazy" src="../assets/figures/fig-035.png"/></a></div><figcaption>Рис. 3.2. Додаткова інформація про окремий тест</figcaption></figure>
+<h2 class="section" id="section-2">Резюме</h2>
+<p>Модульне тестування є обов’язком програміста. Модульні тести використовують для перевірки правильності роботи окремих функцій на різних наборах даних. Безпомилкове виконання модульних тестів не гарантує правильності<sup><a href="#n-42" id="ref-42">[42]</a></sup> роботи програми в цілому.</p>
+<p>Для підтвердження правильності роботи програми використовують інші види тестування — функціональне, мануальне, інтеграційне й т. п.</p>
+<h2 class="section" id="section-3">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Для чого використовують модульне тестування?</div></div>
+<div class="points"><span>2.</span><div>Чи можуть результати модульного тестування гарантувати правильність роботи класу?</div></div>
+<div class="points"><span>3.</span><div>Як визначити набір даних для тестування?</div></div>
+<div class="points"><span>4.</span><div>Що таке фікстура, які функції вона виконує?</div></div>
+<div class="points"><span>5.</span><div>Які стандартні фікстури ви знаєте?</div></div>
+<div class="points"><span>6.</span><div>Який порядок застосування фікстур до коду тесту?</div></div>
+<div class="points"><span>7.</span><div>Які фікстури застосовуються до класу, а які до тесту?</div></div>
+<div class="points"><span>8.</span><div>Опишіть структуру тесту.</div></div>
+<div class="points"><span>9.</span><div>Назвіть основні методи для тестування, які надає unittest?</div></div>
+<div class="points"><span>10.</span><div>Опишіть процес підготовки та виконання тесту.</div></div>
+<h2 class="lab" id="section-4">Практичне завдання. Модульне тестування</h2>
+<p>Напишіть тести для класу, який моделює переходи між станами. За повідомленням про невдалий тест з’ясуйте, яку саме послідовність дій слід перевірити.</p>
+<h2 class="section" id="section-5">Приклад програмної реалізації</h2>
+<p>Завдання — розробити модульні тести для класу, що репрезентує машину станів.</p>
+<p>Приклад машини станів<sup><a href="#n-43" id="ref-43">[43]</a></sup>, що тестується, представлено на рис. 3.3, де стани — округлені прямокутники, а переходи — стрілки, що показують послідовність переходів. Перехід — дія, що призводить до зміну стану. Всі недопустимі переходи мають призводити до помилки.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 3.3. Машина станів" href="../assets/figures/fig-036.png"><img alt="Рис. 3.3. Машина станів" loading="lazy" src="../assets/figures/fig-036.png"/></a></div><figcaption>Рис. 3.3. Машина станів</figcaption></figure>
+<p>Поточний стан зберігатимемо в атрибуті екземпляра, а переходи реалізуємо методами. Кожному станові відповідає іменована константа переліку State. Значення OFF, ON, INITIAL, OPERATE та ERROR порівнюватимемо за іменами.</p>
+<p>Файл state_machine.py:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t03/state_machine.py">t03/state_machine.py</a></span></header><pre tabindex="0"><code>from enum import Enum
+
+class State(Enum):
+    '''Перелік, що описує допустимі стани'''
+    OFF = 0
+    ON = 1
+    INITIAL = 2
+    OPERATE = 3
+    ERROR = 4
+
+
+class StateMachine:
+    '''Клас машини станів'''
+    def __init__(self) -&gt; None:
+        self.__state = State.OFF
+
+    def on(self):
+        if self.__state == State.OFF:
+            self.__state = State.ON
+        else:
+            self.__state = State.ERROR
+
+    def operate(self):
+        if self.__state == State.INITIAL:
+            self.__state = State.OPERATE
+        else:
+            self.__state = State.ERROR
+
+    def init(self):
+        if self.__state == State.ON:
+            self.__state = State.INITIAL
+        else:
+            self.__state = State.ERROR
+
+    def off(self):
+        if self.__state != State.OFF:
+            self.__state = State.OFF
+
+    @property
+    def state(self):
+        return self.__state
+</code></pre></div>
+<p>Запустіть test_state_machine.py. Один із п’яти тестів завершується з AssertionError. Зіставте перехід на рис. 3.3, реалізацію методу off() та очікуваний у тесті стан. Яке твердження слід виправити?</p>
+<p>Файл test_state_machine.py розмістимо поряд із файлом state_machine.py.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t03/test_state_machine.py">t03/test_state_machine.py</a></span></header><div class="expected">Очікуваний результат — невдалий тест test_on_off_error.</div><pre tabindex="0"><code>import inspect
+import unittest
+
+from state_machine import StateMachine, State
+
+class TestMachineUnitTest(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls) -&gt; None:
+        """
+        Фікстура setUpClass викликається
+        один раз перед стартом тестів
+        """
+        print(f"{cls.__name__}::setUpClass.")
+
+    @classmethod
+    def tearDownClass(cls) -&gt; None:
+        """
+        Фікстура tearDownClass викликається після тестів класу.
+        """
+        print(f"{cls.__name__}::tearDownClass")
+
+    def setUp(self) -&gt; None:
+        """
+        Фікстура setUp викликається перед кожним тестом.
+        Створюємо екземпляр класу StateMachine.
+        """
+        self.sc = StateMachine()
+        self.log()
+
+    def tearDown(self) -&gt; None:
+        """
+        Фікстура tearDown викликається після кожного тесту
+        """
+        self.log()
+
+    def test_off(self):
+        self.log()
+        self.sc.off()
+        self.assertEqual(self.sc.state, State.OFF)
+
+    def test_on(self):
+        self.log()
+        self.sc.on()
+        self.assertEqual(self.sc.state, State.ON)
+
+    def test_initial(self):
+        self.log()
+        self.sc.on()
+        self.assertEqual(self.sc.state, State.ON)
+        self.sc.init()
+        self.assertEqual(self.sc.state, State.INITIAL)
+
+    def test_operate(self):
+        self.log()
+        self.sc.on()
+        self.sc.init()
+        self.sc.operate()
+        self.assertEqual(self.sc.state, State.OPERATE)
+
+    # Завдання для налагодження. Очікуємо AssertionError.
+    def test_on_off_error(self):
+        self.log()
+        self.sc.on()
+        self.sc.off()
+        self.assertEqual(self.sc.state, State.ERROR)
+
+    def log(self):
+        prev_frame = inspect.currentframe().f_back
+        cls = prev_frame.f_locals["self"].__class__.__name__
+        method = prev_frame.f_code.co_name
+        print(f"{cls}::{method}")
+
+if __name__ == '__main__':
+    unittest.main()
+</code></pre></div>
+<h2 class="section" id="section-6">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Дайте відповіді на запитання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклад, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>Розробіть модульні тести для двох або трьох функцій на вибір з індивідуального завдання до теми 1.</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-36"><span><a aria-label="Повернутися до примітки 36 в тексті" href="#ref-36">36</a></span><div>Модульне тестування (<a href="https://uk.wikipedia.org/wiki/Модульне_тестування">https://uk.wikipedia.org/wiki/Модульне_тестування</a>)</div></div><div class="points" id="n-37"><span><a aria-label="Повернутися до примітки 37 в тексті" href="#ref-37">37</a></span><div>За технологією TDD (Test driven development) спочатку пишуть тести, а після — код. При цьому, якщо unit-тести не проходять — змінюють код, е не тести. Тому на достатньо мати тільки опис алгоритму функції або методу</div></div><div class="points" id="n-38"><span><a aria-label="Повернутися до примітки 38 в тексті" href="#ref-38">38</a></span><div>Модуль unittest (<a href="https://docs.python.org/3/library/unittest.html">https://docs.python.org/3/library/unittest.html</a>)</div></div><div class="points" id="n-39"><span><a aria-label="Повернутися до примітки 39 в тексті" href="#ref-39">39</a></span><div>Модуль pytest (<a href="https://docs.pytest.org/en/latest/">https://docs.pytest.org/en/latest/</a>)</div></div><div class="points" id="n-40"><span><a aria-label="Повернутися до примітки 40 в тексті" href="#ref-40">40</a></span><div>Фікстура (англ. fixtures) — це набір дій. Їх використовують для підготовки оточення із заздалегідь фіксованим (відомим) станом для гарантії повторюваності процесу тестування - підключення до бази даних; зчитування даних із файлу, надання певних значень атрибутам класу й т. п.</div></div><div class="points" id="n-41"><span><a aria-label="Повернутися до примітки 41 в тексті" href="#ref-41">41</a></span><div>У «Додаток Б. Модульне тестування у Microsoft Visual Studio» див. пояснення такої назви</div></div><div class="points" id="n-42"><span><a aria-label="Повернутися до примітки 42 в тексті" href="#ref-42">42</a></span><div>Під правильністю розуміємо відповідність різним вимогам (Software Requirements)</div></div><div class="points" id="n-43"><span><a aria-label="Повернутися до примітки 43 в тексті" href="#ref-43">43</a></span><div>Машина станів задає можливі стани системи, події та переходи між станами.</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="02.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a><a href="04.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Модульне тестування</a><a href="#section-2">Резюме</a><a href="#section-3">Питання для самоперевірки</a><a href="#section-4">Практичне завдання. Модульне тестування</a><a href="#section-5">Приклад програмної реалізації</a><a href="#section-6">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

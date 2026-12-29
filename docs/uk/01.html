@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 1. Основи програмування мовою Python · ООП мовою Python</title>
+<meta content="Тема 1. Основи програмування мовою Python. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/01.html" rel="canonical"/>
+
+
+
+<meta content="Тема 1. Основи програмування мовою Python · ООП мовою Python" property="og:title"/><meta content="Тема 1. Основи програмування мовою Python. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/01.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 1. Основи програмування мовою Python · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/01.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-01.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a aria-current="page" href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 1 з 10</div><h1>Основи програмування мовою Python</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Напишемо коротку програму, запустимо її у файлі й повторимо окремі інструкції в інтерактивному режимі. Це дасть змогу порівняти результат обчислення зі значеннями змінних на кожному кроці.</p>
+<h2 class="section" id="section-1">Структура програми</h2>
+<p>Розглянемо файл fibonacci.py (рис. 1.1). У ньому легко виділити кілька частин.</p>
+<div class="points"><span>•</span><div>Перший рядок #!/usr/bin/python3 вказує шлях до інтерпретатора в системах, які підтримують такий спосіб запуску<sup><a href="#n-3" id="ref-3">[3]</a></sup>.</div></div>
+<div class="points"><span>•</span><div>Коментар починається з символу # і триває до кінця рядка.</div></div>
+<div class="points"><span>•</span><div>Інструкції імпорту дають змогу користуватися кодом інших модулів.</div></div>
+<div class="points sub"><span>•</span><div>Після import module звертаємося до функції через ім’я модуля, наприклад module.function().</div></div>
+<div class="points sub"><span>•</span><div>Після from module import something користуємося іменем something без префікса module.</div></div>
+<div class="points"><span>•</span><div>Далі визначаємо константу й функцію fibo(). У складніших програмах тут можуть бути також визначення класів.</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.1. Програма на Python 3" href="../assets/figures/fig-001.png"><img alt="Рис. 1.1. Програма на Python 3" loading="lazy" src="../assets/figures/fig-001.png"/></a></div><figcaption>Рис. 1.1. Програма на Python 3</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/fibonacci.py">t01/fibonacci.py</a></span></header><pre tabindex="0"><code>#!/usr/bin/python3
+# Приклад програми
+import typing
+from logging import Logger
+
+MODULE_LEVEL_CONSTANT = "Constanta"
+
+
+def fibo(n):
+    """Повертає число Фібоначчі з невід’ємним індексом n."""
+    if n &lt; 0:
+        raise ValueError("Від’ємний індекс")
+    if n == 0:
+        return 0
+    if n == 1 or n == 2:
+        return 1
+    return fibo(n-1) + fibo(n-2)
+
+if __name__ == "__main__":
+    n = int(input('Введіть число більше за 1: '))
+    print(fibo(n))
+</code></pre></div>
+<p>Програму з рис. 1.1 можна запустити за допомогою Python 3<sup><a href="#n-4" id="ref-4">[4]</a></sup> як файл. В інтерактивному режимі IPython<sup><a href="#n-5" id="ref-5">[5]</a></sup> або Python (рис. 1.2) уведемо ті самі інструкції або імпортуємо функцію fibo з файла fibonacci.py.</p>
+<p>Для роботи достатньо інтерпретатора Python 3 та текстового редактора. У додатку А наведено приклад налаштування проєкту у Visual Studio 2019. Самі програми можна запускати з командного рядка.</p>
+<p>Короткі вирази зручно перевіряти в інтерактивному режимі. Якщо приклад складається з кількох модулів або працює з файлами, збережіть усю папку відповідної теми.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.2. Робота із інтерпретатором Python 3" href="../assets/figures/fig-002.png"><img alt="Рис. 1.2. Робота із інтерпретатором Python 3" loading="lazy" src="../assets/figures/fig-002.png"/></a></div><figcaption>Рис. 1.2. Робота із інтерпретатором Python 3</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/console.py">t01/console.py</a></span></header><pre tabindex="0"><code>from fibonacci import fibo
+
+n = int(input('Введіть число більше за 1: '))
+print(fibo(n))
+</code></pre></div>
+<p>Перевірте, якою командою у вашій системі запускається Python 3. У Linux це зазвичай python3, у Windows — py. Якщо інтерпретатора немає, установіть його.</p>
+<h2 class="section" id="section-2">Уведення/виведення даних у консольних програмах</h2>
+<p>Для введення даних використовують функцію input(), якій як параметра можна передати рядок тексту. Результатом її роботи є рядок символів, зчитаних із стандартного пристрою введення — консолі (рис. 1.3).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.3. Уведення даних" href="../assets/figures/fig-003.png"><img alt="Рис. 1.3. Уведення даних" loading="lazy" src="../assets/figures/fig-003.png"/></a></div><figcaption>Рис. 1.3. Уведення даних</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/read_value.py">t01/read_value.py</a></span></header><pre tabindex="0"><code>n = input('Enter n: ')
+print(type(n))
+</code></pre></div>
+<p>Функція print() перетворює свої аргументи на рядки й виводить їх через пробіл. Зіставте різні способи форматування на рис. 1.4. Щоб побачити вміст списку або словника, досить передати його функції print() (рис. 1.5).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.4. Виведення даних" href="../assets/figures/fig-004.png"><img alt="Рис. 1.4. Виведення даних" loading="lazy" src="../assets/figures/fig-004.png"/></a></div><figcaption>Рис. 1.4. Виведення даних</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/print_value.py">t01/print_value.py</a></span></header><div class="expected">Очікуваний результат — TypeError під час множення двох рядків.</div><pre tabindex="0"><code>n = input('Enter n: ')
+print(n)
+print("n = ", n)
+print("n = {}".format(n))
+print(f"n = {n}")
+print("n = {n}, n^2 = {n*n}")
+# Очікуємо TypeError, бо обидва операнди є рядками.
+print(f"n = {n}, n^2 = {n*n}")
+</code></pre></div>
+<p>Функція input() повернула рядок '10'. У звичайному рядку фігурні дужки й текст між ними виводяться без змін. У форматованому рядку Python обчислює вираз n*n, а множення двох рядків спричиняє TypeError. Щоб отримати квадрат числа, перед обчисленням виконайте n = int(n).</p>
+<p>Якщо функція не обробляє виняток, інтерпретатор шукає обробник у функції, яка її викликала, і так далі вздовж стека викликів. Для необробленого винятку бачимо послідовність викликів і повідомлення про помилку («Тема 9. Виняткові ситуації»).</p>
+<p>Функція help() виводить довідку про об’єкт. Викличемо help(x) для цілого числа x і дістанемо опис типу int (рис. 1.6).</p>
+<p>Рядок, записаний першою інструкцією модуля, класу або функції, слугує документацією (docstring). Його можна прочитати через атрибут __doc__. Потрійні лапки дають змогу записати опис у кількох рядках. Цими описами користуються й системи підказок, зокрема IntelliSense<sup><a href="#n-6" id="ref-6">[6]</a></sup>.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.5. Виведення вмісту контейнерів" href="../assets/figures/fig-005.png"><img alt="Рис. 1.5. Виведення вмісту контейнерів" loading="lazy" src="../assets/figures/fig-005.png"/></a></div><figcaption>Рис. 1.5. Виведення вмісту контейнерів</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/containers.py">t01/containers.py</a></span></header><pre tabindex="0"><code>_list = ["one", "two", "three"]
+_dict = {"1": "one", "2": "two"}
+_tuple = (1, "shell", ["dog", "cat"])
+_set = {1, 3, 3, 4, 5, 6, 5}
+print(_list)
+print(_dict)
+print(_tuple)
+print(_set)
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.6. Довідка про об’єкт" href="../assets/figures/fig-006.png"><img alt="Рис. 1.6. Довідка про об’єкт" loading="lazy" src="../assets/figures/fig-006.png"/></a></div><figcaption>Рис. 1.6. Довідка про об’єкт</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/integer_help.py">t01/integer_help.py</a></span></header><pre tabindex="0"><code>x = 10
+help(x)
+</code></pre></div>
+<h2 class="section" id="section-3">Типи даних та стандартні контейнери</h2>
+<p>Python має динамічну типізацію. Тип належить об’єкту. Те саме ім’я в різні моменти виконання програми може посилатися на об’єкти різних типів («Тема 6. Поліморфізм»).</p>
+<p>Числа й результати обчислень можуть бути:</p>
+<div class="points"><span>•</span><div>int (цілі) — 1, -300, 123456, 100**100, 25 // 7;</div></div>
+<div class="points"><span>•</span><div>float (дійсні) — 1.23, 25 / 7, sin(x)<sup><a href="#n-7" id="ref-7">[7]</a></sup>;</div></div>
+<div class="points"><span>•</span><div>complex (комплексні) — 1 + 2j, (3 - 4j) * (2 + 8j);</div></div>
+<div class="points"><span>•</span><div>bool (логічний тип, підклас int) — True, False, 2 &gt; 3. Цілі числа -5 та 0 у логічному виразі дають відповідно True і False.</div></div>
+<p>Для чисел використовують додавання (+), віднімання (-), множення (*), ділення (/) і піднесення до степеня (**). Для цілих чисел операція // округлює частку вниз, а % повертає остачу. Наприклад, -7 // 3 дорівнює -3, а -7 % 3 дорівнює 2<sup><a href="#n-8" id="ref-8">[8]</a></sup>.</p>
+<p>Цікавою особливістю цілих чисел є те, що вони можуть бути дуже великими, фактично їх розмір обмежений оперативною пам’яттю комп’ютера<sup><a href="#n-9" id="ref-9">[9]</a></sup>.</p>
+<p>Розглянемо чотири вбудовані типи контейнерів. Елементи одного контейнера можуть мати різні типи.</p>
+<div class="points"><span>•</span><div>list (список, [ ]) містить елементи однакових чи різних типів даних — числа, рядки, списки, словники. Доступ до елементу списку здійснюють за допомогою індексації та зрізів, дозволено індексувати список у зворотному порядку за допомогою від’ємних індексів;</div></div>
+<div class="points"><span>•</span><div>Словник dict зберігає пари «ключ — значення». Ключем може бути об’єкт, для якого визначено стабільне хеш-значення і виконується правило рівності хешів рівних об’єктів.</div></div>
+<div class="points"><span>•</span><div>tuple (кортеж) зберігає послідовність посилань на об’єкти. Кортеж з одного елемента записуємо як (x,). Змінити сам кортеж після створення неможливо, проте список усередині нього можна змінювати;</div></div>
+<div class="points"><span>•</span><div>Множина set містить унікальні елементи, до яких можна застосувати hash(). Вираз {1, 2} задає множину, set() — порожню множину, а {} — порожній словник.</div></div>
+<p>До списку можна додати елемент, замінити його за індексом або вилучити (рис. 1.7).</p>
+<p>Список використовують як аналог одновимірного масиву у C/C++/C#, або як заміни для масиву масивів змінної довжини.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.7. Робота зі списком" href="../assets/figures/fig-007.png"><img alt="Рис. 1.7. Робота зі списком" loading="lazy" src="../assets/figures/fig-007.png"/></a></div><figcaption>Рис. 1.7. Робота зі списком</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/lists.py">t01/lists.py</a></span></header><pre tabindex="0"><code>ll = [1, 2, 3, 4, 5, 6, 7]
+print(ll[0], ll[-1])
+print(ll[0::2])
+print(ll[-1::-2])
+print(ll[0:6:2])
+print([el * el for el in ll])
+ll.extend([7, 6, 5])
+print(ll)
+ll.append([-1, -2, 3])
+print(ll)
+ll.remove(3)
+print(ll)
+print(len(ll))
+print(ll.count(7))
+</code></pre></div>
+<p>Кортеж є аналогом незмінюваного (immutable) списку (рис. 1.8).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.8. Робота зі кортежем" href="../assets/figures/fig-008.png"><img alt="Рис. 1.8. Робота зі кортежем" loading="lazy" src="../assets/figures/fig-008.png"/></a></div><figcaption>Рис. 1.8. Робота зі кортежем</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/tuples.py">t01/tuples.py</a></span></header><pre tabindex="0"><code>tt = (1, 2, 3, 4, 5, 6, 7)
+print(tt)
+print(tt[0], tt[-1])
+print(tt[0::3])
+print([el * el for el in tt])
+print(tt == (1, 2, 3, 4, 5, 6, 7))
+print(len(tt))
+print(tt.count(7))
+</code></pre></div>
+<p>Словник у Python реалізовано за допомогою геш-таблиці. Ключем може бути будь-який гешовний об’єкт. На рис. 1.9 ключі 1 та '1' різні. Присвоєння dd['1'] = 'ONE' додає нову пару, а присвоєння dd[1] = 'ONE_ONE' замінює значення. Якщо ключа немає, звернення dd[key] спричиняє KeyError, а dd.get(key, default) повертає default.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.9. Робота зі словником" href="../assets/figures/fig-009.png"><img alt="Рис. 1.9. Робота зі словником" loading="lazy" src="../assets/figures/fig-009.png"/></a></div><figcaption>Рис. 1.9. Робота зі словником</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/dictionary.py">t01/dictionary.py</a></span></header><pre tabindex="0"><code>dd = {1: "one", 2: "two", 3: "three", 4: "four"}
+print(dd)
+print(dd[1], dd[4])
+print(dd.keys())
+print(dd.values())
+dd["1"] = "ONE"
+print(dd)
+dd[1] = "ONE_ONE"
+print(dd)
+print(dd.get(8, "not available"))
+print(dd.get(3, "not available"))
+dd.update({8: "eight"})
+print(dd)
+dd.update({4: "eight"})
+print(dd)
+</code></pre></div>
+<p>Множина — змінюваний контейнер, кожний його елемент має бути гешовним. Перетворивши список на множину, вилучимо дублікати (рис. 1.10). Початковий порядок елементів при цьому може змінитися<sup><a href="#n-10" id="ref-10">[10]</a></sup>.</p>
+<p>Для множин визначено операції об’єднання, перетину, різниці та симетричної різниці (рис. 1.11).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.10. Видалення дублікатів із списку" href="../assets/figures/fig-010.png"><img alt="Рис. 1.10. Видалення дублікатів із списку" loading="lazy" src="../assets/figures/fig-010.png"/></a></div><figcaption>Рис. 1.10. Видалення дублікатів із списку</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/duplicates.py">t01/duplicates.py</a></span></header><pre tabindex="0"><code>ll = [1, 2, 3, 4, 4, 5, 6, 7, 8, 8, 9, 1, 2]
+ll = set(ll)
+print(ll)
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.11. Робота із множиною" href="../assets/figures/fig-011.png"><img alt="Рис. 1.11. Робота із множиною" loading="lazy" src="../assets/figures/fig-011.png"/></a></div><figcaption>Рис. 1.11. Робота із множиною</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/sets.py">t01/sets.py</a></span></header><pre tabindex="0"><code>st = {1, 2, 3, 4, 4, 5, 4, 3, 1}
+print(st)
+print(7 in st, 1 in st)
+st.add(10)
+print(st)
+st.discard(10)
+print(st)
+st2 = {3, 4, 5}
+print(st2)
+print(st == st2)
+print(st &gt;= st2)
+print(st &lt;= st2)
+print(st | st2)
+print(st &amp; st2)
+print(st - st2, st2 - st)
+print(st ^ st2, st2 ^ st)
+</code></pre></div>
+<p>Рядки незмінювані. Окремий символ можна прочитати за індексом, але присвоїти йому інше значення не можна. Перевірте, що повертає метод replace() і що залишається у вихідному рядку (рис. 1.12).</p>
+<p>У модулі collections стандартної бібліотеки є й інші засоби роботи з колекціями.</p>
+<div class="points"><span>•</span><div>Функція namedtuple() створює підклас tuple з іменованими полями.</div></div>
+<div class="points"><span>•</span><div>deque — двобічна черга;</div></div>
+<div class="points"><span>•</span><div>ChainMap — об’єднує декілька словників в єдине відображення;</div></div>
+<div class="points"><span>•</span><div>Лічильник Counter зберігає кількість входжень кожного елемента. Ключами в ньому можуть бути ті самі об’єкти, що й у словнику.</div></div>
+<div class="points"><span>•</span><div>OrderedDict зберігає порядок ключів і має спеціальні операції, зокрема move_to_end(). Звичайний dict також зберігає порядок додавання ключів.</div></div>
+<div class="points"><span>•</span><div>Якщо словнику defaultdict задано фабрику значень, звернення d[key] за відсутнім ключем викликає фабрику й додає отримане значення до словника. Метод get() цього не робить.</div></div>
+<div class="points"><span>•</span><div>UserDict, UserList, UserString — базові класи для підтримки відповідних класів користувача за допомогою успадковування.</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.12. Робота із рядками" href="../assets/figures/fig-012.png"><img alt="Рис. 1.12. Робота із рядками" loading="lazy" src="../assets/figures/fig-012.png"/></a></div><figcaption>Рис. 1.12. Робота із рядками</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/strings.py">t01/strings.py</a></span></header><pre tabindex="0"><code>str1 = "Hello"
+str2 = "World"
+print(str1, str2)
+txt = str1 + ', ' + str2 + '!'
+print(txt)
+print(txt.replace('World', 'User'))
+print(txt)
+print(txt[0:], txt[-9::-1])
+print(str1 * 3)
+str1 += str2
+print(str1)
+print(str1.find("World"), str1.find("User"))
+print("_".join(list("Hello")))
+</code></pre></div>
+<h2 class="section" id="section-4">Основи роботи із файлами</h2>
+<p>Коли файл відкрито в текстовому режимі, програма читає й записує рядки str. У двійковому режимі вона працює з байтами. Режим задаємо в другому аргументі функції open() (табл. 1.1).</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 1.1. Режими відкриття</caption><tr><th>Режим</th><th>Призначення</th></tr><tr><td>'r'</td><td>відкриття для читання</td></tr><tr><td>'w'</td><td>відкриття для запису, файл створюється або перезаписується</td></tr><tr><td>'x'</td><td>відкриття на запис тільки нового файлу</td></tr><tr><td>'a'</td><td>відкриття на додавання</td></tr><tr><td>'b'</td><td>відкриття у двійковому режимі</td></tr><tr><td>'t'</td><td>відкриття у текстовому режимі</td></tr><tr><td>'+'</td><td>модифікатор основного режиму для читання й запису</td></tr></table></div>
+<p>Програма на рис. 1.13 створює текстовий файл myfile.txt у поточному робочому каталозі. Якщо файл уже існує, режим 'w' стирає його попередній вміст. Зіставте рядки файла на рис. 1.14 з результатом читання на рис. 1.15.</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 1.13. Робота із текстовим файлом (1)" href="../assets/figures/fig-013.png"><img alt="Рис. 1.13. Робота із текстовим файлом (1)" loading="lazy" src="../assets/figures/fig-013.png"/></a><a aria-label="Збільшити. Рис. 1.13. Робота із текстовим файлом (2)" href="../assets/figures/fig-014.png"><img alt="Рис. 1.13. Робота із текстовим файлом (2)" loading="lazy" src="../assets/figures/fig-014.png"/></a></div><figcaption>Рис. 1.13. Робота із текстовим файлом</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/text_file.py">t01/text_file.py</a></span></header><pre tabindex="0"><code>txt = "Hello, world"
+with open("myfile.txt", "w", encoding="utf-8") as fl:
+    fl.write(txt + "\n")
+    fl.write(txt[::-1] + "\n")
+    fl.writelines([txt + "\n", txt])
+
+with open("myfile.txt", "r", encoding="utf-8") as fl:
+    text = fl.readlines()
+    fl.seek(0)
+    fl.readline()
+    line = fl.readline().strip()
+    ch = fl.read(5)
+
+print("text:&gt;  ", text)
+print("line:&gt;  ", line)
+print("chars:&gt; ", ch)
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.14. Вміст текстового файлу" href="../assets/figures/fig-015.png"><img alt="Рис. 1.14. Вміст текстового файлу" loading="lazy" src="../assets/figures/fig-015.png"/></a></div><figcaption>Рис. 1.14. Вміст текстового файлу</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.1.15. Результат читання текстового файла" href="../assets/figures/fig-016.png"><img alt="Рис. 1.1.15. Результат читання текстового файла" loading="lazy" src="../assets/figures/fig-016.png"/></a></div><figcaption>Рис. 1.1.15. Результат читання текстового файла</figcaption></figure>
+<p>У двійковому режимі read() повертає байти, а write() записує послідовність байтів. Метод tell() повертає поточну позицію у файлі, seek() змінює її. Спосіб тлумачення байтів визначає формат файла.</p>
+<h2 class="section" id="section-5">Керувальні конструкції</h2>
+<p>Для вибору дій і повторення інструкцій у Python використовують такі конструкції.</p>
+<div class="points"><span>•</span><div>умовний оператор if … elif … else …;</div></div>
+<div class="points"><span>•</span><div>умовний тернарний оператор … if … else …;</div></div>
+<div class="points"><span>•</span><div>цикл while … else …;</div></div>
+<div class="points"><span>•</span><div>цикл for … in … else…;</div></div>
+<p>Після заголовка умовного оператора або циклу ставимо двокрапку. Інструкції одного блока записуємо з однаковим відступом (рис. 1.16).</p>
+<p>Інструкція continue передає керування до наступної ітерації, а break завершує цикл. Блок else виконується, коли ітератор вичерпано або умова while стала хибною. Якщо виконано break, блок else пропускається.</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 1.16. Приклади використання керуючих конструкцій (1)" href="../assets/figures/fig-017.png"><img alt="Рис. 1.16. Приклади використання керуючих конструкцій (1)" loading="lazy" src="../assets/figures/fig-017.png"/></a><a aria-label="Збільшити. Рис. 1.16. Приклади використання керуючих конструкцій (2)" href="../assets/figures/fig-018.png"><img alt="Рис. 1.16. Приклади використання керуючих конструкцій (2)" loading="lazy" src="../assets/figures/fig-018.png"/></a><a aria-label="Збільшити. Рис. 1.16. Приклади використання керуючих конструкцій (3)" href="../assets/figures/fig-019.png"><img alt="Рис. 1.16. Приклади використання керуючих конструкцій (3)" loading="lazy" src="../assets/figures/fig-019.png"/></a><a aria-label="Збільшити. Рис. 1.16. Приклади використання керуючих конструкцій (4)" href="../assets/figures/fig-020.png"><img alt="Рис. 1.16. Приклади використання керуючих конструкцій (4)" loading="lazy" src="../assets/figures/fig-020.png"/></a></div><figcaption>Рис. 1.16. Приклади використання керуючих конструкцій</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/control.py">t01/control.py</a></span></header><pre tabindex="0"><code>x = 10
+y = 20
+if x == y:
+    print("==")
+elif x &lt;= y:
+    print("&lt;=")
+else:
+    print("&gt;")
+print("&lt;" if x &lt; y else "&gt;=")
+
+while y:
+    print(y, end="")
+    y -= 1
+print()
+
+total = 0
+for val in range(-10, 10):
+    total += val
+print(f"Sum = {total}")
+</code></pre></div>
+<h2 class="section" id="section-6">Функції</h2>
+<p>Після ключового слова def записуємо ім’я функції, параметри в круглих дужках і двокрапку. Під час виклику функції її локальні імена параметрів зв’язуються з переданими об’єктами. Змінивши список через параметр, побачимо зміну й у програмі, яка викликала функцію. Присвоєння параметрові іншого списку змінить лише локальне посилання. Запис *args збирає додаткові позиційні аргументи в кортеж, **kwargs — іменовані у словник<sup><a href="#n-11" id="ref-11">[11]</a></sup>.</p>
+<p>Для повернення результату або виходу із функції використовують інструкцію return. Функція, яка не повертає результат, повертає None, що відноситься до NoneType та є аналогом null, nil у інших мовах програмування.</p>
+<p>Функції у Python є об’єктами першого класу, про особливості їх використання поговоримо, коли будемо розбиратися із роботою декораторів.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 1.17. Визначення функції" href="../assets/figures/fig-021.png"><img alt="Рис. 1.17. Визначення функції" loading="lazy" src="../assets/figures/fig-021.png"/></a></div><figcaption>Рис. 1.17. Визначення функції</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t01/customize.py">t01/customize.py</a></span></header><pre tabindex="0"><code>def customize(a, b, *args, **kwargs):
+    """Поділяє цифри степеня a ** b двома знаками підкреслення."""
+    return '__'.join(str(a ** b))
+
+
+if __name__ == "__main__":
+    print(customize(10, 2))
+</code></pre></div>
+<h2 class="section" id="section-7">Резюме</h2>
+<p>Розглянуто основи програмування мовою Python 3, в т. ч. структуру програми, основні типами даних, керуючі конструкції та функції. Для кожного типу даних є певна кількість визначених функцій (методів), ознайомитися з якими можна у документації на сайті Python. Роботу із рядками та винятками буде розглянуто більш докладно у наступних темах.</p>
+<p>Представленого матеріалу достатньо для розуміння синтаксису мови та прикладів, представлених у наступних темах.</p>
+<p>Стандартна бібліотека Python 3 містить функції майже на всі стандартні випадки, а для специфічних задач є додаткові бібліотеки та фреймворки, тому рекомендуємо ознайомитися із керуванням пакетами за допомогою утиліти pip<sup><a href="#n-12" id="ref-12">[12]</a></sup>.</p>
+<p>Документація Python доступна за адресою <a href="https://docs.python.org/uk/3/">https://docs.python.org/uk/3/</a>. Для подальшої роботи скористайтеся також книжками й методичними матеріалами <a href="12.html#bib-1">[1–12]</a> та електронними ресурсами <a href="12.html#bib-13">[13–16]</a>.</p>
+<h2 class="section" id="section-8">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Назвіть основні елементи програми на Python.</div></div>
+<div class="points"><span>2.</span><div>Як виконується програма? Що таке інтерпретатор?</div></div>
+<div class="points"><span>3.</span><div>Яку версію Python установлено у вашій системі?</div></div>
+<div class="points"><span>4.</span><div>Чи потрібно оголошувати змінні у програмі на Python?</div></div>
+<div class="points"><span>5.</span><div>Що таке контейнер, як його можна використати у програмі?</div></div>
+<div class="points"><span>6.</span><div>Які з розглянутих об’єктів можна змінити після створення (mutable)?</div></div>
+<div class="points"><span>7.</span><div>Які об’єкти незмінювані (immutable)? Чи можна змінити список, що входить до кортежу?</div></div>
+<div class="points"><span>8.</span><div>Які типи файлів використовуються? Назвіть основні функції для роботи із фалами?</div></div>
+<div class="points"><span>9.</span><div>Які режими роботи із файлом використовують?</div></div>
+<div class="points"><span>10.</span><div>Напишіть ітеративну версію програми розрахунку факторіала, чому дорівнює факторіал 1024? Поясніть результат.</div></div>
+<h2 class="lab" id="section-9">Практичне завдання. Основи програмування мовою Python</h2>
+<p>Запустіть інтерпретатор, виконайте кілька інструкцій в інтерактивному режимі, а потім збережіть програму у файлі й запустіть її повторно.</p>
+<h2 class="section" id="section-10">Приклад програмної реалізації</h2>
+<p>Використайте програми з першої теми. Змінюйте по одному вхідному значенню й перед кожним запуском записуйте очікуваний результат.</p>
+<h2 class="section" id="section-11">Індивідуальне завдання</h2>
+<div class="points"><span>1.</span><div>Виконайте приклади за допомогою встановленого інтерпретатора Python 3.</div></div>
+<div class="points"><span>2.</span><div>Налаштуйте середовище розробки. Для Visual Studio 2019 Community скористайтеся додатком А.</div></div>
+<div class="points"><span>3.</span><div>Виконайте завдання свого варіанта. Вхідні дані зчитайте з консолі, результат запишіть у файл. Основне обчислення оформіть як функцію.</div></div>
+<div class="points"><span>1.</span><div>Розробіть програму, що друкує всі можливі перестановки для цілих чисел від 1 до N.</div></div>
+<div class="points"><span>2.</span><div>Розробіть програму, що друкує всі підмножини множини чисел {1, 2, ..., N}.</div></div>
+<div class="points"><span>3.</span><div>Розробіть програму, що друкує всі можливі зображення натурального числа N у вигляді суми інших натуральних чисел.</div></div>
+<div class="points"><span>4.</span><div>Дано число n, десятковий запис якого не містить нулів. Отримайте число, записане тими ж цифрами, але в протилежному порядку. Результат повинен бути числом, а не рядком або набором цифр.</div></div>
+<div class="points"><span>5.</span><div>Задано послідовність натуральних чисел, що завершується числом 0. Визначте найбільше значення числа в цій послідовності. Числа вводяться з клавіатури.</div></div>
+<div class="points"><span>6.</span><div>Підрахувати кількість цифр у заданому числі.</div></div>
+<div class="points"><span>7.</span><div>Знайти НСД (найбільший спільний дільник) двох натуральних чисел.</div></div>
+<div class="points"><span>8.</span><div>Виведіть всі цифри десяткового числа у зворотному порядку, розділяючи вивід пробілами.</div></div>
+<div class="points"><span>9.</span><div>Розробіть програму переведення десяткового числа в довільну систему числення з основою меншою за десять.</div></div>
+<div class="points"><span>10.</span><div>Обчисліть суму цифр десяткового числа.</div></div>
+<div class="points"><span>11.</span><div>Напишіть програму, яка визначає, чи є задане число точним степенем двійки.</div></div>
+<div class="points"><span>12.</span><div>Задано два цілих числа: A і В. Виведіть всі числа від A до B включно в порядку зростання або в порядку убування.</div></div>
+<div class="points"><span>13.</span><div>Реалізуйте алгоритм бінарного пошуку.</div></div>
+<div class="points"><span>14.</span><div>Написати функцію додавання двох чисел, використовуючи тільки додавання одиниці.</div></div>
+<div class="points"><span>15.</span><div>Розробіть програму множення двох чисел, використовуючи тільки операцію складання.</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-3"><span><a aria-label="Повернутися до примітки 3 в тексті" href="#ref-3">3</a></span><div>Shebang (Unix) (<a href="https://en.wikipedia.org/wiki/Shebang_%28Unix%29">https://en.wikipedia.org/wiki/Shebang_%28Unix%29</a>)</div></div><div class="points" id="n-4"><span><a aria-label="Повернутися до примітки 4 в тексті" href="#ref-4">4</a></span><div>Підтримку Python 2 завершено 1 січня 2020 року.</div></div><div class="points" id="n-5"><span><a aria-label="Повернутися до примітки 5 в тексті" href="#ref-5">5</a></span><div>Інтерактивний Python (ipython) є альтернативною оболонкою з розширеними можливостями (<a href="https://uk.wikipedia.org/wiki/IPython">https://uk.wikipedia.org/wiki/IPython</a>)</div></div><div class="points" id="n-6"><span><a aria-label="Повернутися до примітки 6 в тексті" href="#ref-6">6</a></span><div>PEP 257 — Docstring Conventions (<a href="https://peps.python.org/pep-0257/">https://peps.python.org/pep-0257/</a>)</div></div><div class="points" id="n-7"><span><a aria-label="Повернутися до примітки 7 в тексті" href="#ref-7">7</a></span><div>Модуль math містить математичні функції та константи, див help(math)</div></div><div class="points" id="n-8"><span><a aria-label="Повернутися до примітки 8 в тексті" href="#ref-8">8</a></span><div>Чисельні методи: numpy (<a href="https://numpy.org/">https://numpy.org/</a>) і scipy (<a href="https://www.scipy.org/">https://www.scipy.org/</a>)</div></div><div class="points" id="n-9"><span><a aria-label="Повернутися до примітки 9 в тексті" href="#ref-9">9</a></span><div>Super Long Integers in Python (<a href="https://arpitbhayani.me/blogs/super-long-integers">https://arpitbhayani.me/blogs/super-long-integers</a>)</div></div><div class="points" id="n-10"><span><a aria-label="Повернутися до примітки 10 в тексті" href="#ref-10">10</a></span><div>Є також незмінюваний варіант множини — frozenset (<a href="https://docs.python.org/3/library/stdtypes.html?highlight=frozenset#frozenset">https://docs.python.org/3/library/stdtypes.html?highlight=frozenset#frozenset</a>)</div></div><div class="points" id="n-11"><span><a aria-label="Повернутися до примітки 11 в тексті" href="#ref-11">11</a></span><div>*args and **kwargs in Python (<a href="https://www.geeksforgeeks.org/args-kwargs-python/">https://www.geeksforgeeks.org/args-kwargs-python/</a>)</div></div><div class="points" id="n-12"><span><a aria-label="Повернутися до примітки 12 в тексті" href="#ref-12">12</a></span><div>pip — засіб встановлення пакетів Python. <a href="https://pip.pypa.io/">https://pip.pypa.io/</a></div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="00.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Вступ</b></a><a href="02.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Структура програми</a><a href="#section-2">Уведення/виведення даних у консольних програмах</a><a href="#section-3">Типи даних та стандартні контейнери</a><a href="#section-4">Основи роботи із файлами</a><a href="#section-5">Керувальні конструкції</a><a href="#section-6">Функції</a><a href="#section-7">Резюме</a><a href="#section-8">Питання для самоперевірки</a><a href="#section-9">Практичне завдання. Основи програмування мовою Python</a><a href="#section-10">Приклад програмної реалізації</a><a href="#section-11">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

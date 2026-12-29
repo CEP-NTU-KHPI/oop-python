@@ -1,0 +1,3 @@
+Registered login:
+Employee ID: 000123000777
+Employee name: Petro Petrenko

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 4. Відношення залежності, асоціації, агрегації та композиції · ООП мовою Python</title>
+<meta content="Тема 4. Відношення залежності, асоціації, агрегації та композиції. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/04.html" rel="canonical"/>
+
+
+
+<meta content="Тема 4. Відношення залежності, асоціації, агрегації та композиції · ООП мовою Python" property="og:title"/><meta content="Тема 4. Відношення залежності, асоціації, агрегації та композиції. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/04.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 4. Відношення залежності, асоціації, агрегації та композиції · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/04.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-04.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a aria-current="page" href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 4 з 10</div><h1>Відношення залежності, асоціації, агрегації та композиції</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Розглянемо, як один об’єкт користується іншим і як пов’язаний час існування цілого та його частин. Це допоможе вибрати між асоціацією, агрегацією та композицією.</p>
+<h2 class="section" id="section-1">Відношення між класами</h2>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.1. Типи відношень між класами" href="../assets/figures/fig-037.png"><img alt="Рис. 4.1. Типи відношень між класами" loading="lazy" src="../assets/figures/fig-037.png"/></a></div><figcaption>Рис. 4.1. Типи відношень між класами</figcaption></figure>
+<p>У реальному світі та у програмах об’єкти взаємодіють один із одним, наприклад:</p>
+<div class="points"><span>•</span><div>клієнт банку використовує кредитну картку для проведення платежів — класи Клієнт, Кредитна картка, Платіж;</div></div>
+<div class="points"><span>•</span><div>робоче місце програміста складається із ноутбука, сканера та принтера — класи Робоче місце, Ноутбук, Сканер, Принтер;</div></div>
+<div class="points"><span>•</span><div>автомобіль містить двигун певного типу — класи Автомобіль, Двигун.</div></div>
+<p>Є чотири основних типи відношень між класами (рис. 4.1):</p>
+<div class="points"><span>•</span><div>залежність (dependency);</div></div>
+<div class="points"><span>•</span><div>асоціація (association);</div></div>
+<div class="points"><span>•</span><div>узагальнення (generalization);</div></div>
+<div class="points"><span>•</span><div>реалізації (implementations).</div></div>
+<p>Предметом вивчення у даній темі є відношення залежності та асоціації.</p>
+<h2 class="section" id="section-2">Відношення залежності</h2>
+<p>Відношення залежності (dependency) вказує на те, що реалізація одного класу певним чином залежить від специфікації іншого класу.</p>
+<p>«use», «create», «send», «abstraction», «deploy»…</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.2. Типи відношень між класами" href="../assets/figures/fig-038.png"><img alt="Рис. 4.2. Типи відношень між класами" loading="lazy" src="../assets/figures/fig-038.png"/></a></div><figcaption>Рис. 4.2. Типи відношень між класами</figcaption></figure>
+<p>Відношення залежності (рис. 4.2), як правило, використовують на ранніх етапах дизайну програми, часто не вказують на діаграмах, тому що воно відповідає устрою класів, що взаємодіють.</p>
+<p>Розрізняють чотири основних типи залежності між класами<sup><a href="#n-44" id="ref-44">[44]</a></sup>:</p>
+<div class="points"><span>•</span><div>залежність (dependency);</div></div>
+<div class="points"><span>•</span><div>використання (usage: create, call, instantiate);</div></div>
+<div class="points"><span>•</span><div>абстракція (abstraction: trace, refine, realization);</div></div>
+<div class="points"><span>•</span><div>розгортання (deployment).</div></div>
+<p>Приклад 4.1. Програвач відео для відтворення відео використовує відеокодек (рис. 4.3). Можливі зміни інтерфейсу класу VideoCodec decode() можуть призвести до проблем роботи програми.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.3. Відношення залежності між класами" href="../assets/figures/fig-039.png"><img alt="Рис. 4.3. Відношення залежності між класами" loading="lazy" src="../assets/figures/fig-039.png"/></a></div><figcaption>Рис. 4.3. Відношення залежності між класами</figcaption></figure>
+<p>Відношення залежності, як найбільш загальний тип відношення між класами, при подальшому уточненні дизайну може приймати форму асоціації або інших типів відношень.</p>
+<p>З точки зору програмної реалізації відношення залежності може відображатися у виклик методів відповідних класів.</p>
+<h2 class="section" id="section-3">Відношення асоціації</h2>
+<p>Існує три типи відношення асоціації<sup><a href="#n-45" id="ref-45">[45]</a></sup> (рис. 4.4), серед яких асоціація є найслабкішим видом відношень між класами, а композиція — найсильнішим. Від типу відношення залежить те, наскільки класи зв’язані один із одним.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.4. Типи відношень асоціації між класами" href="../assets/figures/fig-040.png"><img alt="Рис. 4.4. Типи відношень асоціації між класами" loading="lazy" src="../assets/figures/fig-040.png"/></a></div><figcaption>Рис. 4.4. Типи відношень асоціації між класами</figcaption></figure>
+<p>Відношення асоціації (association) вказує на те, що між об’єктами є деякий логічний або фізичний зв’язок. Асоціація буває ненаправленою, однобічною та двобічною, бінарною або N-арною (об’єднувати три та більше класів).</p>
+<p>«use-a», «know-a»</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.5. Відношення асоціації між класами" href="../assets/figures/fig-041.png"><img alt="Рис. 4.5. Відношення асоціації між класами" loading="lazy" src="../assets/figures/fig-041.png"/></a></div><figcaption>Рис. 4.5. Відношення асоціації між класами</figcaption></figure>
+<p>Бінарна асоціація (рис. 4.5) є типом відношення між двома класами, які можуть бути як незалежними один від одного, так і частками один одного.</p>
+<p>Бінарну асоціацію характеризують за кількома ознаками.</p>
+<div class="points"><span>•</span><div>два класи якось пов’язані між собою, і ми поки не знаємо точно, в чому цей зв’язок виражено, але збираємося уточнити його в майбутньому;</div></div>
+<div class="points"><span>•</span><div>зазвичай це відношення використовуються на ранніх етапах дизайну, щоб показати, що залежність між класами існує;</div></div>
+<div class="points"><span>•</span><div>асоціація трансформується у агрегацію або композицію під час уточнення дизайну;</div></div>
+<div class="points"><span>•</span><div>відношення використання («use-a») примірників одного класу іншими є досить загальним. Один клас зазвичай залежить від інтерфейсу іншого класу (хоча ця залежність може бути і взаємною);</div></div>
+<div class="points"><span>•</span><div>Для виклику методу іншого об’єкта достатньо отримати посилання на час виконання операції. Якщо обидва об’єкти зберігають посилання один на одного, виникає цикл.</div></div>
+<div class="points"><span>•</span><div>з точки зору програмної реалізації, при видаленні об’єктів, що посилаються один на одного, механізму підрахунку посилань не працює, то їх видаленням займається збирач сміття;</div></div>
+<div class="points"><span>•</span><div>для асоціації на діаграмі ми можемо вказати:</div></div>
+<div class="points sub"><span>•</span><div>ім’я та напрямок читання зв’язку (рис. 4.6 а);</div></div>
+<div class="points sub"><span>•</span><div>напрямок зв’язку (рис. 4.6 б);</div></div>
+<div class="points sub"><span>•</span><div>кратність зв’язку (рис. 4.6 в);</div></div>
+<div class="points sub"><span>•</span><div>ролі (рис. 4.6 г).</div></div>
+<p>У зв’язку можуть брати участь три й більше класів. На UML-діаграмі таку асоціацію позначають ромбом, від якого до класів проведено лінії зв’язку (рис. 4.7).</p>
+<p>З точки зору практичної реалізації тернарна асоціація (три класи у відношенні) замінюється на бінарну асоціацію та клас-асоціацію (рис. 3.8<sup><a href="#n-46" id="ref-46">[46]</a></sup>), в який розміщують вказівники (посилання) на всі об’єкти, що приймають участь в асоціації.</p>
+<p>Клас-асоціація одночасно є класом та асоціацією, тобто його можна розглядати як клас із властивостями асоціації, або як асоціацію із властивостями класу.</p>
+<p>Клас-асоціація з’єднується із лінією зв’язку між основними класами за допомогою штрихової лінії. Перевагами такого підходу є те, що у класу-асоціації не буде двох однакових зав’язків.</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 4.6. Відношення асоціації між класами а" href="../assets/figures/fig-042.png"><img alt="Рис. 4.6. Відношення асоціації між класами а" loading="lazy" src="../assets/figures/fig-042.png"/>а</a><a aria-label="Збільшити. Рис. 4.6. Відношення асоціації між класами б" href="../assets/figures/fig-043.png"><img alt="Рис. 4.6. Відношення асоціації між класами б" loading="lazy" src="../assets/figures/fig-043.png"/>б</a><a aria-label="Збільшити. Рис. 4.6. Відношення асоціації між класами в" href="../assets/figures/fig-044.png"><img alt="Рис. 4.6. Відношення асоціації між класами в" loading="lazy" src="../assets/figures/fig-044.png"/>в</a><a aria-label="Збільшити. Рис. 4.6. Відношення асоціації між класами г" href="../assets/figures/fig-045.png"><img alt="Рис. 4.6. Відношення асоціації між класами г" loading="lazy" src="../assets/figures/fig-045.png"/>г</a></div><figcaption>Рис. 4.6. Відношення асоціації між класами</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.7. Відношення тернарної асоціації між класами" href="../assets/figures/fig-046.png"><img alt="Рис. 4.7. Відношення тернарної асоціації між класами" loading="lazy" src="../assets/figures/fig-046.png"/></a></div><figcaption>Рис. 4.7. Відношення тернарної асоціації між класами<sup><a href="#n-47" id="ref-47">[47]</a></sup></figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.8. Клас-асоціація Enrollment" href="../assets/figures/fig-047.png"><img alt="Рис. 4.8. Клас-асоціація Enrollment" loading="lazy" src="../assets/figures/fig-047.png"/></a></div><figcaption>Рис. 4.8. Клас-асоціація Enrollment</figcaption></figure>
+<p>Приклад 4.2. Менеджер використовує магнітну картку, щоб потрапити до офісу (рис. 4.9). Визначимо, як клас Manager використовує об’єкт класу SwipeCard.</p>
+<p>Між класами є залежність асоціації «use-a». Визначимо інтерфейс класу Manager, як такий що складається з двох дій — logon(набір дій, щоб увійти) та name(), що повертає дані володаря картки, а інтерфейс класу SwipeCard із методу swipe(), що містить набір дій із карткою.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.9. UML-діаграма асоціації між класами" href="../assets/figures/fig-048.png"><img alt="Рис. 4.9. UML-діаграма асоціації між класами" loading="lazy" src="../assets/figures/fig-048.png"/></a></div><figcaption>Рис. 4.9. UML-діаграма асоціації між класами</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/card.py">t04/card.py</a></span></header><pre tabindex="0"><code>class SwipeCard:
+    def __init__(self, card_id):
+        self.__card_id = card_id
+
+    def swipe(self):
+        return self.__card_id
+
+class Manager:
+    def __init__(self, name, surname):
+        self.__name = name
+        self.__surname = surname
+
+    def logon(self, card: SwipeCard):
+        print("Registered login:")
+        print(f"Employee ID: {card.swipe()}")
+        print(f"Employee name: {self.name()}")
+
+    def name(self):
+        return f"{self.__name} {self.__surname}"
+
+manager = Manager("Petro", "Petrenko")
+manager_card = SwipeCard("000123000777")
+manager.logon(manager_card)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/card.txt">t04/card.txt</a></span></header><pre tabindex="0"><code>Registered login:
+Employee ID: 000123000777
+Employee name: Petro Petrenko
+</code></pre></div>
+<p>Метод logon() дістає картку як аргумент і викликає card.swipe(). У цьому коді Manager залежить від SwipeCard. Якби менеджер зберігав посилання на свою картку між викликами, цей сталий зв’язок можна було б подати асоціацією.</p>
+<h2 class="section" id="section-4">Відношення агрегації</h2>
+<p>Агрегація — спеціальна форма асоціації для представлення відношення типу «частка-ціле» між класом-агрегатом (ціле) та його складовими. Складові (частки) існують незалежно від цілого.</p>
+<p>«has-a», «a-part-of»</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.10. UML-діаграма асоціації між класами" href="../assets/figures/fig-049.png"><img alt="Рис. 4.10. UML-діаграма асоціації між класами" loading="lazy" src="../assets/figures/fig-049.png"/></a></div><figcaption>Рис. 4.10. UML-діаграма асоціації між класами</figcaption></figure>
+<p>Відношення «has-a» між цілим та компонентом або «is-part-of» між компонентом та цілим є різним поглядом на агрегацію — відповідно зі сторони агрегатного класу та компоненту (рис. 4.10).</p>
+<p>З точки зору практичної реалізації агрегатний клас містить атрибути, що є відповідними типами (класами) компонентів.</p>
+<p>Якщо атрибут деякого класу є деяким класом<sup><a href="#n-48" id="ref-48">[48]</a></sup>, то такий атрибут може бути або екземпляром, або посиланням на екземпляр відповідного класу, що призводить до створення зв’язку між двома класами та надання одним об’єктом іншому своєї функціональності частково або повністю через відповідний інтерфейс.</p>
+<p>Агрегація надає можливість «зібрати» результуючий клас із екземплярів інших класів, які є незалежними по відношенню до класу-агрегату (рис. 4.10).</p>
+<p>У прикладі передамо об’єкти-компоненти конструктору агрегату. Збережемо також окремі посилання на них, щоб після видалення агрегату перевірити стан кожного компонента.</p>
+<p>Приклад 4.3. Визначити, чи доречно застосовувати агрегацію для відношення між класами Меблі (Furniture) та Кімната (Room).</p>
+<p>Кімната (Room), як правило, містить деякий набір меблів (Furniture). Меблі можна приносити, виносити, змінювати їх склад — це не яким чином не контролюється зі сторони агрегатного класу (рис. 4.11).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.11. UML-діаграма агрегації між класами" href="../assets/figures/fig-050.png"><img alt="Рис. 4.11. UML-діаграма агрегації між класами" loading="lazy" src="../assets/figures/fig-050.png"/></a></div><figcaption>Рис. 4.11. UML-діаграма агрегації між класами</figcaption></figure>
+<p>Приклад 4.4. Розробити діаграму класу Workstation, що описує робоче місце оператора комп’ютера.</p>
+<p>Комп’ютер є основним компонентом робочого місця. Дисплей, принтер, сканер, клавіатура є периферійними пристроями та можуть існувати окремо від комп’ютера та робочого місця. Зміна складу периферійних пристроїв чи заміна комп’ютера ноутбуком — все це ніяк не вплине на реалізацію основної функції — надати програмісту або розробнику обладнане робоче місце.</p>
+<p>Усі пристрої мають спільний інтерфейс (рис. 4.13). Через нього можна виконати такі операції.</p>
+<div class="points"><span>•</span><div>on() вмикання пристрою;</div></div>
+<div class="points"><span>•</span><div>off() вимикання пристрою;</div></div>
+<div class="points"><span>•</span><div>state() поточний стан (увімкнений/вимкнений);</div></div>
+<div class="points"><span>•</span><div>__init__() конструктор класу.</div></div>
+<p>Методи on() та off() змінюють значення атрибута state.</p>
+<p>Перевіримо, чи можна ввімкнути й вимкнути кожен пристрій. У прикладі стан пристрою задано рядком «On» або «Off». Замініть таке подання машиною станів<sup><a href="#n-49" id="ref-49">[49]</a></sup>.</p>
+<p>З урахуванням даних, представлених на рис. 4.12 та рис. 4.13, розробимо діаграму класу Workstation (рис. 4.14). Для спрощення приймемо, що інтерфейс класу Workstation відповідає інтерфейсу своїх компонентів. Посилання на компоненти передаються у агрегатний клас через конструктор та ініціалізують значення відповідних атрибутів.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.12. Діаграма класу Workstation" href="../assets/figures/fig-051.png"><img alt="Рис. 4.12. Діаграма класу Workstation" loading="lazy" src="../assets/figures/fig-051.png"/></a></div><figcaption>Рис. 4.12. Діаграма класу Workstation</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.13. Діаграма класу Computer" href="../assets/figures/fig-052.png"><img alt="Рис. 4.13. Діаграма класу Computer" loading="lazy" src="../assets/figures/fig-052.png"/></a></div><figcaption>Рис. 4.13. Діаграма класу Computer</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.14. Діаграма класу Workstation" href="../assets/figures/fig-053.png"><img alt="Рис. 4.14. Діаграма класу Workstation" loading="lazy" src="../assets/figures/fig-053.png"/></a></div><figcaption>Рис. 4.14. Діаграма класу Workstation</figcaption></figure>
+<p>Представлений далі приклад є спрощеною реалізацією, яку за необхідності можна розширити або уточнити, що включає код для класів Computer та Workstation, для всіх інших компонентів він є аналогічним до класу Computer:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/workstation.py">t04/workstation.py</a></span></header><pre tabindex="0"><code>class Computer:
+    def __init__(self):
+        self.__state = "Off"
+
+    def on(self):
+        self.__state = "On"
+
+    def off(self):
+        self.__state = "Off"
+
+    def state(self):
+        return f"{type(self).__name__} is '{self.__state}'."
+
+class Display(Computer):
+    pass
+
+class Keyboard(Computer):
+    pass
+
+class Printer(Computer):
+    pass
+
+class Scanner(Computer):
+    pass
+
+class Workstation:
+    def __init__(self, computer, display, keyboard, printer, scanner, seat_id):
+        self.__computer = computer
+        self.__display = display
+        self.__keyboard = keyboard
+        self.__printer = printer
+        self.__scanner = scanner
+        self.__seat_id = seat_id
+        self.__state = "Off"
+
+    def on(self):
+        self.__computer.on()
+        self.__display.on()
+        self.__keyboard.on()
+        self.__printer.on()
+        self.__scanner.on()
+        self.__state = "On"
+
+    def off(self):
+        self.__computer.off()
+        self.__display.off()
+        self.__keyboard.off()
+        self.__printer.off()
+        self.__scanner.off()
+        self.__state = "Off"
+
+    def state(self):
+        return self.__class__.__name__ +  " is "+ self.__state
+
+    def __del__(self):
+        self.off()
+        print(self.__class__.__name__ + " will be deleted.")
+</code></pre></div>
+<p>Програма для тестування складається із наступних етапів:</p>
+<div class="points"><span>•</span><div>інстанціювання екземплярів класів для кожного із компонентів;</div></div>
+<div class="points"><span>•</span><div>інстанціювання екземпляра класу Worksation;</div></div>
+<div class="points"><span>•</span><div>моделювання роботи, що складається із викликів методів on() та off() та контролю стану відповідних об’єктів;</div></div>
+<div class="points"><span>•</span><div>код агрегатного класу містить реалізацію спеціальної функції __del__(), що викликається при безпосередньому зверненню до функції del() або автоматично системою збирання сміття (python gc).</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/run_workstation.py">t04/run_workstation.py</a></span></header><div class="expected">Очікуваний результат — NameError після del ws.</div><pre tabindex="0"><code>from workstation import Computer, Display, Printer, Keyboard, Scanner, Workstation
+
+if __name__ == "__main__":
+    print("Крок 1. Створення об'єктів.")
+    computer = Computer()
+    display = Display()
+    printer = Printer()
+    keyboard = Keyboard()
+    scanner = Scanner()
+    print("Крок 2. Створення робочого місця.")
+    ws = Workstation(computer, display, keyboard,
+                     printer, scanner, seat_id="1-23-056")
+    print(ws.state())
+    print("Крок 3. Вмикання обладнання.")
+    ws.on()
+    print(computer.state())
+    print(display.state())
+    print(keyboard.state())
+    print(ws.state())
+    print("Крок 4. Вимикання обладнання.")
+    ws.off()
+    print(computer.state())
+    print(display.state())
+    print(keyboard.state())
+    print(ws.state())
+    print("Крок 5. Видалення робочого місця.")
+    del(ws)
+    print("Крок 6. Перевірка стану компонентів.")
+    print(computer.state())
+    print(keyboard.state())
+    print("Крок 7. Перевірка стану робочого місця.")
+    print(ws)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/workstation.txt">t04/workstation.txt</a></span></header><pre tabindex="0"><code>Крок 1. Створення об'єктів.
+Крок 2. Створення робочого місця.
+Workstation is Off
+Крок 3. Вмикання обладнання.
+Computer is 'On'.
+Display is 'On'.
+Keyboard is 'On'.
+Workstation is On
+Крок 4. Вимикання обладнання.
+Computer is 'Off'.
+Display is 'Off'.
+Keyboard is 'Off'.
+Workstation is Off
+Крок 5. Видалення робочого місця.
+Workstation will be deleted.
+Крок 6. Перевірка стану компонентів.
+Computer is 'Off'.
+Keyboard is 'Off'.
+Крок 7. Перевірка стану робочого місця.
+NameError: name 'ws' is not defined
+</code></pre></div>
+<p>Після del ws ім’я ws більше не визначене, тому останнє звернення до нього спричиняє NameError. Змінні computer та keyboard зберегли посилання на об’єкти. Їхні методи state() показують, що обладнання вимкнено. Час життя<sup><a href="#n-50" id="ref-50">[50]</a></sup> цих компонентів виявився довшим, ніж час життя робочого місця.</p>
+<p>Класи Display, Keyboard, Printer і Scanner успадковують поведінку Computer, щоб не повторювати визначення методів. У наступній темі розглянемо побудову ієрархій класів.</p>
+<h2 class="section" id="section-5">Відношення композиції</h2>
+<p>Композиція — це спеціальна форма асоціації, що використовується для представлення відношення типу «частка-ціле» між композитним класом та його складовими. Композитний клас повністю контролює життєвий цикл своїх складових (часток)</p>
+<p>«has-a», «a-part-of», «contains»</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.15. Відношення композиції між двома класами" href="../assets/figures/fig-054.png"><img alt="Рис. 4.15. Відношення композиції між двома класами" loading="lazy" src="../assets/figures/fig-054.png"/></a></div><figcaption>Рис. 4.15. Відношення композиції між двома класами</figcaption></figure>
+<p>Основні властивості композиції (рис. 4.15) :</p>
+<div class="points"><span>•</span><div>композиція є більш сильним типом зв’язку по відношенню до агрегації;</div></div>
+<div class="points"><span>•</span><div>композитний клас є цілим, частки є його невід’ємною частиною, вони створюються під час інстанціювання композитного класу та видаляються разом із ним;</div></div>
+<div class="points"><span>•</span><div>композицію у вигляді делегування рекомендують використовувати замість успадковування;</div></div>
+<div class="points"><span>•</span><div>композицію зручно використовувати для задач, коли можна об’єкт поділити на певну кількість незалежних складових (наприклад віконний інтерфейс операційної системи).</div></div>
+<p>Приклад 4.5. Розробити клас Ноутбук (Laptop).</p>
+<p>Мабуть важко уявити ситуацію, коли можна використовувати за призначенням складові ноутбука окремо від нього.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.16. Відношення композиції для класу Laptop" href="../assets/figures/fig-055.png"><img alt="Рис. 4.16. Відношення композиції для класу Laptop" loading="lazy" src="../assets/figures/fig-055.png"/></a></div><figcaption>Рис. 4.16. Відношення композиції для класу Laptop</figcaption></figure>
+<p>Щонайменше, це призводить до тимчасового неробочого стану і ноутбука, і компонента, тож вибираємо композицію для реалізації класу Laptop (рис. 4.16).</p>
+<p>Всі частки (компоненти) реалізовано аналогічно до попереднього прикладу із тим самим інтерфейсом.</p>
+<p>Клас Laptop містить приватні атрибути для пристроїв, які ініціалізуються під час створення об’єкта laptop (рис. 4.17), тобто усі атрибути-дані є відповідними екземплярами класів Display, Keyboard, MotherBoard, FingerScanner та HardDrive. Атрибути ініціалізуються у конструкторі, а не передаються як параметри у конструктор класу на відміну від прикладу для агрегації.</p>
+<p>Незважаючи на певну кількість компонентів, відношення композиції виникає між парами об’єктів, тобто композиція також відноситься до бінарних відношень.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.17. Діаграма класу Laptop" href="../assets/figures/fig-056.png"><img alt="Рис. 4.17. Діаграма класу Laptop" loading="lazy" src="../assets/figures/fig-056.png"/></a></div><figcaption>Рис. 4.17. Діаграма класу Laptop</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/laptop.py">t04/laptop.py</a></span></header><pre tabindex="0"><code>class Display:
+    def __init__(self):
+        self.__state = "Off"
+
+    def on(self):
+        self.__state = "On"
+
+    def off(self):
+        self.__state = "Off"
+
+    def state(self):
+        return self.__class__.__name__ + " is " + self.__state
+
+    def __del__(self):
+        print(self.__class__.__name__ + " will be deleted.")
+
+
+
+class Keyboard(Display):
+    pass
+
+class MotherBoard(Display):
+    pass
+
+class FingerScanner(Display):
+    pass
+
+class HardDrive(Display):
+    pass
+
+class Laptop:
+    def __init__(self):
+        # далі створюються відповідні об’єкти
+        self.__display = Display()
+        self.__keyboard = Keyboard()
+        self.__motherboard = MotherBoard()
+        self.__finger_scanner = FingerScanner()
+        self.__hard_drive = HardDrive()
+        self.__state = "Off"
+
+    def on(self):
+        self.__display.on()
+        self.__keyboard.on()
+        self.__motherboard.on()
+        self.__finger_scanner.on()
+        self.__hard_drive.on()
+        self.__state = "On"
+
+    def off(self):
+        self.__display.off()
+        self.__keyboard.off()
+        self.__motherboard.off()
+        self.__finger_scanner.off()
+        self.__hard_drive.off()
+        self.__state = "Off"
+
+    def state(self):
+        dis_state = f"{self.__display.state()}.\n"
+        kb_state = f"{self.__keyboard.state()}.\n"
+        mb_state = f"{self.__motherboard.state()}.\n"
+        fs_state = f"{self.__finger_scanner.state()}.\n"
+        hdd_state = f"{self.__hard_drive.state()}.\n"
+        laptop_state = self.__class__.__name__ + " is " + self.__state
+        return dis_state + kb_state + mb_state + fs_state +\
+           hdd_state + laptop_state
+
+    def __del__(self):
+        print(self.__class__.__name__ + " will be deleted.")
+</code></pre></div>
+<p>Програма для функціонального тестування коду:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/run_laptop.py">t04/run_laptop.py</a></span></header><div class="expected">Очікуваний результат — NameError після del laptop.</div><pre tabindex="0"><code>from laptop import Laptop
+
+if __name__ == "__main__":
+    print("Крок 1. Створення об'єктів.")
+    laptop = Laptop()
+    print(laptop.state())
+    print("Крок 2. Вмикання ноутбука.")
+    laptop.on()
+    print(laptop.state())
+    print("Крок 3. Вимикання ноутбука.")
+    laptop.off()
+    print(laptop.state())
+    print("Крок 4. Видалення об'єкта.")
+    del laptop
+    print(laptop.state())
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/laptop.txt">t04/laptop.txt</a></span></header><pre tabindex="0"><code>Крок 1. Створення об'єктів.
+Display is Off.
+Keyboard is Off.
+MotherBoard is Off.
+FingerScanner is Off.
+HardDrive is Off.
+Laptop is Off
+Крок 2. Вмикання ноутбука.
+Display is On.
+Keyboard is On.
+MotherBoard is On.
+FingerScanner is On.
+HardDrive is On.
+Laptop is On
+Крок 3. Вимикання ноутбука.
+Display is Off.
+Keyboard is Off.
+MotherBoard is Off.
+FingerScanner is Off.
+HardDrive is Off.
+Laptop is Off
+Крок 4. Видалення об'єкта.
+Laptop will be deleted.
+Display will be deleted.
+Keyboard will be deleted.
+MotherBoard will be deleted.
+FingerScanner will be deleted.
+HardDrive will be deleted.
+NameError: name 'laptop' is not defined. Did you mean: 'Laptop'?
+</code></pre></div>
+<p>Інструкція del laptop видаляє ім’я laptop. Спроба обчислити laptop.state() після цього спричиняє NameError. У цьому запуску CPython останнє посилання на ноутбук зникає, а разом із ним звільняються й посилання на його компоненти. Якби ми зберегли окреме посилання на дисплей, він міг би існувати й далі. Покладатися на конкретний час і порядок викликів __del__ у різних реалізаціях Python не слід.</p>
+<h2 class="section" id="section-6">Резюме</h2>
+<p>У даній темі розглянуто питання взаємодії між класами та вивчили чотири типи відношень:</p>
+<div class="points"><span>•</span><div>залежність, яка є найбільш загальним випадком відношень між класами;</div></div>
+<div class="points"><span>•</span><div>асоціацію, яка дозволяє певним чином визначити відношення між незалежними класами;</div></div>
+<div class="points"><span>•</span><div>агрегацію, яка дозволяє створити клас, що містить як атрибутів посилання на екземпляри інших класів. При цьому, екземпляри класів-частин мають незалежний від агрегатного класу життєвий цикл;</div></div>
+<div class="points"><span>•</span><div>композицію, яка є найбільш сильним типом зв’язку серед вивчених. Вона дозволяє створити композитний клас, атрибутами якого є екземпляри класів-часток. Композитний клас і його частки є цілим, тому життєвий цикл класів-часток і композитного класу співпадають.</div></div>
+<p>Навчились використовувати нотацію UML для вивчених типів відношень, навчились реалізації різних типів відношень мовою Python 3.</p>
+<h2 class="section" id="section-7">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Для чого використовують асоціацію між класами?</div></div>
+<div class="points"><span>2.</span><div>Асоціація має тенденції змінитися у інший тип зв’язку? Обґрунтуйте відповідь.</div></div>
+<div class="points"><span>3.</span><div>Які проблеми можуть виникнути у разі двічі спрямованої асоціації між двома класами?</div></div>
+<div class="points"><span>4.</span><div>Проаналізуйте приклади агрегації та композиції. Назвіть основні переваги використання агрегації та композиції.</div></div>
+<div class="points"><span>5.</span><div>Навіщо керувати життєвим циклом інших екземплярів класів? Які приклади із реального життя ви можете назвати.</div></div>
+<div class="points"><span>6.</span><div>Чи можна використовувати гібридний підхід та в одному класі змішувати агрегацію та композицію. Обґрунтуйте відповідь.</div></div>
+<div class="points"><span>7.</span><div>Назвіть основні властивості агрегації та особливості її реалізації.</div></div>
+<div class="points"><span>8.</span><div>Назвіть основні властивості композиції та особливості її реалізації.</div></div>
+<div class="points"><span>9.</span><div>Для чого використовують атрибути класу та атрибути окремого екземпляру?</div></div>
+<div class="points"><span>10.</span><div>Як відобразити вивчені типи відносин між класами на діаграмі класів.</div></div>
+<h2 class="lab" id="section-8">Практичне завдання. Агрегація та композиція</h2>
+<p>Побудуйте складений об’єкт і визначте, які з його частин можуть існувати самостійно.</p>
+<h2 class="section" id="section-9">Приклади програмної реалізації Агрегація</h2>
+<p>Приклад 4.6. У прикладі ми визначимо 2 класи — Меблі та Кімната (рис. 4.18).</p>
+<p>Як ми вже з’ясували раніше у цій темі для зв’язку цих класів використовується агрегація.</p>
+<p>У цьому прикладі визначимо «магічний» метод __str__()<sup><a href="#n-51" id="ref-51">[51]</a></sup>, що відповідає за представлення об’єкта у вигляді рядка символів, наприклад, при використанні команди print() та в інших подібних випадках.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.18. Діаграма класу Кімната з меблями" href="../assets/figures/fig-057.png"><img alt="Рис. 4.18. Діаграма класу Кімната з меблями" loading="lazy" src="../assets/figures/fig-057.png"/></a></div><figcaption>Рис. 4.18. Діаграма класу Кімната з меблями</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/room.py">t04/room.py</a><sup><a href="#n-52" id="ref-52">[52]</a></sup></span></header><pre tabindex="0"><code>class Furniture:
+    def __init__(self):
+        self.__parts = []
+    
+    def __str__(self):
+        return f"Меблі складаються із: {self.__parts}"
+    
+    def add_item(self, part):
+        self.__parts.extend([part])
+
+    def del_item(self, part):
+        if part in self.__parts:
+            del self.__parts[self.__parts.index(part)]
+
+class Room:
+    def __init__(self, furniture):
+        self.__furniture = furniture
+
+    def __str__(self):
+        return f"У кімнаті {self.__furniture}"
+
+furniture = Furniture()
+room = Room(furniture)
+print(room)
+furniture.add_item("chair")
+print(room)
+furniture.add_item("sofa")
+furniture.add_item("table")
+print(room)
+furniture.del_item("chair")
+print(room)
+del room
+print(furniture)
+</code></pre></div>
+<h2 class="section" id="section-10">Композиція</h2>
+<p>Приклад 4.7. У прикладі будемо збирати Літак (Airplane) (рис. 4.19)<sup><a href="#n-53" id="ref-53">[53]</a></sup>.</p>
+<p>Визначимо декілька класів, що описують складові літака. Зрозуміло, що всі ці частини невід’ємні від літака, тому можна вважати, що Літак керує їх життєвим циклом. Також відзначимо, що у класу Літак є атрибут type, позначений як статичний, тому він відноситься до рівня класу і належить одночасно всім екземплярам<sup><a href="#n-54" id="ref-54">[54]</a></sup>.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 4.19 — Композитний клас Літак" href="../assets/figures/fig-058.png"><img alt="Рис. 4.19 — Композитний клас Літак" loading="lazy" src="../assets/figures/fig-058.png"/></a></div><figcaption>Рис. 4.19 — Композитний клас Літак</figcaption></figure>
+<p>Метод із декоратором @classmethod дістає клас як перший аргумент cls і через нього може звернутися до атрибута класу. Метод із декоратором @staticmethod викликають без автоматичного передавання класу або екземпляра.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/airplane.py">t04/airplane.py</a></span></header><pre tabindex="0"><code>class Engine:
+    def __init__(self, _type):
+        self.__type = _type
+
+    def get_type(self):
+        return f"Двигун: {self.__type}"
+
+class Fuselage:
+    def __init__(self, _type, num_of_seats):
+        self.__type = _type
+        self.__seats = num_of_seats
+
+    def get_type(self):
+        return f"Фюзеляж: {self.__type} має {self.__seats} місць.\n"
+class Wing:
+    def __init__(self, _type, with_winglets):
+        self.__type = _type
+        self.__winglets = with_winglets
+
+    def get_type(self):
+        return f"Крило: {self.__type} із вінглетами {self.__winglets}.\n"
+
+
+class Chassis:
+    def __init__(self, num_of_wheels):
+        self.__num_of_wheels = num_of_wheels
+
+    def get_type(self):
+        return f"Шасі складається із {self.__num_of_wheels} коліс.\n"
+
+
+class TailPlane:
+    def __init__(self, _type):
+        self.__type = _type
+
+    def get_type(self):
+        return f"Кіль {self.__type}.\n"
+
+
+class AircraftFamily:
+    def __init__(self, family, model, generation):
+        self.__family = family
+        self.__model = model
+        self.__generation = generation
+
+    def get_type(self):
+        return f"{self.__family} {self.__model}-{self.__generation} "
+
+
+class Airplane:
+    type : str
+    def __init__(self, model: AircraftFamily, engine: Engine, num_of_engines: int, wing: Wing):
+        self.__model = model
+        self.__engine = engine
+        self.__num_of_engines = num_of_engines
+        self.__wing = wing
+        self.__chassis = Chassis(4)
+        self.__tail = TailPlane("Custom")
+        self.__fuselage = Fuselage("narrow-body", 160)
+
+    def get_type(self):
+        out = f"{self.__model.get_type()}:\n" + \
+            self.__engine.get_type() + f" у кількості {self.__num_of_engines} штук.\n" + \
+            self.__fuselage.get_type() + \
+            self.__wing.get_type() + \
+            self.__chassis.get_type() + \
+            self.__tail.get_type() + \
+            f"Тип літака {Airplane.type}"
+        return out
+
+    @classmethod
+    def airplane_type(cls):
+        return cls.type
+
+
+if __name__ == "__main__":
+    Airplane.type = "Jet"
+    plane = Airplane(AircraftFamily("Airbus", "320", "200"), Engine("P&amp;W-650A"), 2, Wing("Composite", False))
+    print(plane.get_type())
+    Airplane.type = "Propeller"
+    print(plane.get_type())
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t04/airplane.txt">t04/airplane.txt</a></span></header><pre tabindex="0"><code>Airbus 320-200 :
+Двигун: P&amp;W-650A у кількості 2 штук.
+Фюзеляж: narrow-body має 160 місць.
+Крило: Composite із вінглетами False.
+Шасі складається із 4 коліс.
+Кіль Custom.
+Тип літака Jet
+Airbus 320-200 :
+Двигун: P&amp;W-650A у кількості 2 штук.
+Фюзеляж: narrow-body має 160 місць.
+Крило: Composite із вінглетами False.
+Шасі складається із 4 коліс.
+Кіль Custom.
+Тип літака Propeller
+</code></pre></div>
+<p>Після присвоєння Airplane.type = 'Propeller' той самий об’єкт plane виводить інший тип літака. Обидва рази метод читає спільний атрибут Airplane.type. Для опису типу конкретного літака слід зберігати значення в екземплярі. Спільний атрибут класу доречний, наприклад, для лічильника створених екземплярів.</p>
+<h2 class="section" id="section-11">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Дайте відповіді на запитання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>розробіть клас, що відповідає варіанту,</div></div>
+<div class="points sub"><span>•</span><div>визначте та обґрунтуйте перелік атрибутів та методів (інтерфейс класу);</div></div>
+<div class="points sub"><span>•</span><div>відобразіть діаграму класу; приведіть програмний код та результати виконання. Дозволено використовувати різні види відносин між класами.</div></div>
+<div class="points sub"><span>•</span><div>напишіть модульний тест.</div></div>
+<p>Варіанти завдань:</p>
+<div class="points"><span>1.</span><div>Акваріум із рибками</div></div>
+<div class="points"><span>2.</span><div>Багатоповерховий будинок</div></div>
+<div class="points"><span>3.</span><div>Пересувна кав’ярня</div></div>
+<div class="points"><span>4.</span><div>Конструктор LEGO</div></div>
+<div class="points"><span>5.</span><div>Планшет (tablet)</div></div>
+<div class="points"><span>6.</span><div>Футбольний клуб</div></div>
+<div class="points"><span>7.</span><div>Виставка (технологій, продуктів)</div></div>
+<div class="points"><span>8.</span><div>Транспортний засіб</div></div>
+<div class="points"><span>9.</span><div>Космічний корабель</div></div>
+<div class="points"><span>10.</span><div>Баскетбольна команда</div></div>
+<div class="points"><span>11.</span><div>Кухонний комбайн</div></div>
+<div class="points"><span>12.</span><div>Меблевий гарнітур</div></div>
+<div class="points"><span>13.</span><div>Вентилятор</div></div>
+<div class="points"><span>14.</span><div>Зоряна галактика</div></div>
+<div class="points"><span>15.</span><div>Інтернет-магазин</div></div>
+<div class="points"><span>16.</span><div>Локальна комп’ютерна мережа (LAN)</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-44"><span><a aria-label="Повернутися до примітки 44 в тексті" href="#ref-44">44</a></span><div>Dependency in UML (<a href="https://www.uml-diagrams.org/dependency.html">https://www.uml-diagrams.org/dependency.html</a>)</div></div><div class="points" id="n-45"><span><a aria-label="Повернутися до примітки 45 в тексті" href="#ref-45">45</a></span><div>UML Association (<a href="https://www.uml-diagrams.org/association.html">https://www.uml-diagrams.org/association.html</a>)</div></div><div class="points" id="n-46"><span><a aria-label="Повернутися до примітки 46 в тексті" href="#ref-46">46</a></span><div>PlantUML in a nutshell (<a href="https://plantuml.com/class-diagram">https://plantuml.com/class-diagram</a>)</div></div><div class="points" id="n-47"><span><a aria-label="Повернутися до примітки 47 в тексті" href="#ref-47">47</a></span><div>Для цієї діаграми використано редактор diagrams.net. <a href="https://app.diagrams.net/">https://app.diagrams.net/</a></div></div><div class="points" id="n-48"><span><a aria-label="Повернутися до примітки 48 в тексті" href="#ref-48">48</a></span><div>За замовчуванням метакласом класів у Python є type.</div></div><div class="points" id="n-49"><span><a aria-label="Повернутися до примітки 49 в тексті" href="#ref-49">49</a></span><div>Приклад машини станів див. у практичному завданні до теми 3.</div></div><div class="points" id="n-50"><span><a aria-label="Повернутися до примітки 50 в тексті" href="#ref-50">50</a></span><div>Проміжок часу між створенням та видаленням об’єкта із пам’яті</div></div><div class="points" id="n-51"><span><a aria-label="Повернутися до примітки 51 в тексті" href="#ref-51">51</a></span><div>Ми також можемо використати аксесор — get_furniture() з тією ж метою</div></div><div class="points" id="n-52"><span><a aria-label="Повернутися до примітки 52 в тексті" href="#ref-52">52</a></span><div>Про форматовані рядки див. додаток Г.</div></div><div class="points" id="n-53"><span><a aria-label="Повернутися до примітки 53 в тексті" href="#ref-53">53</a></span><div>Це спрощена навчальна модель літака.</div></div><div class="points" id="n-54"><span><a aria-label="Повернутися до примітки 54 в тексті" href="#ref-54">54</a></span><div>Використовувати такі атрибути потрібно з обережністю, наприклад, Google не рекомендує їх використовувати зовсім</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="03.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Модульне тестування із використанням unittest</b></a><a href="05.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Успадковування</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Відношення між класами</a><a href="#section-2">Відношення залежності</a><a href="#section-3">Відношення асоціації</a><a href="#section-4">Відношення агрегації</a><a href="#section-5">Відношення композиції</a><a href="#section-6">Резюме</a><a href="#section-7">Питання для самоперевірки</a><a href="#section-8">Практичне завдання. Агрегація та композиція</a><a href="#section-9">Приклади програмної реалізації Агрегація</a><a href="#section-10">Композиція</a><a href="#section-11">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

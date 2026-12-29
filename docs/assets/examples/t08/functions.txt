@@ -1,0 +1,2 @@
+до декорування: <function do_work at 0x...>
+після: <function decorator_function.<locals>.inner at 0x...>

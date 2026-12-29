@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 5. Успадковування · ООП мовою Python</title>
+<meta content="Тема 5. Успадковування. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/05.html" rel="canonical"/>
+
+
+
+<meta content="Тема 5. Успадковування · ООП мовою Python" property="og:title"/><meta content="Тема 5. Успадковування. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/05.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 5. Успадковування · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/05.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-05.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a aria-current="page" href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 5 з 10</div><h1>Успадковування</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Простежимо, як Python шукає методи в ієрархії класів і як підкласи використовують та доповнюють реалізацію базового класу.</p>
+<h2 class="section" id="section-1">Надлишковий код у програмі</h2>
+<p>Приклад 5.1. Розглянемо приклад програми, в якому реалізовано 2 незалежні класи Doctor та Teacher:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/professions.py">t05/professions.py</a></span></header><pre tabindex="0"><code>class Teacher:
+
+    def teach(self):
+        print("Я навчаю.")
+
+    def run(self):
+        print("Я біжу.")
+
+    def walk(self):
+        print("Я йду.")
+
+class Doctor:
+
+    def treat(self):
+        print("Я лікую.")
+
+    def run(self):
+        print("Я біжу.")
+
+    def walk(self):
+        print("Я йду.")
+
+if __name__ == "__main__":
+    teacher = Teacher()
+    doctor = Doctor()
+    teacher.teach()
+    doctor.treat()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/professions.txt">t05/professions.txt</a></span></header><pre tabindex="0"><code>Я навчаю.
+Я лікую.
+</code></pre></div>
+<p>Зрозуміло, що Teacher не зможе лікувати, тому ми отримаємо виняткову ситуацію у разі спроби виклику методу treat() для нього (рис. 5.1).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.1. Виняткова ситуація при намаганні використати метод, що не існує" href="../assets/figures/fig-059.png"><img alt="Рис. 5.1. Виняткова ситуація при намаганні використати метод, що не існує" loading="lazy" src="../assets/figures/fig-059.png"/></a></div><figcaption>Рис. 5.1. Виняткова ситуація при намаганні використати метод, що не існує</figcaption></figure>
+<p>Уявімо, що нам потрібно додати кілька нових класів або розширити інтерфейс класів та додати кілька методів — run() та walk(). Код цих методів повторюється, тобто є надлишковим. Надлишковий код провокує помилки та збільшує час розробки щонайменше за рахунок необхідності додаткового тестування тих самих функцій у різних класах.</p>
+<p>У процедурному програмуванні надлишковий код оформлюється у вигляді окремих функцій (процедур) або модулів, а в ООП для цього існує механізм успадковування, що дозволяє побудувати ієрархію класів та винести загальний функціонал у базовий клас.</p>
+<h2 class="section" id="section-2">Ієрархія класів</h2>
+<p>Ієрархія<sup><a href="#n-55" id="ref-55">[55]</a></sup> — це розташування частин або елементів цілого в певному порядку від вищого до нижчого. Термін використовується для описання багатьох явищ, переважно у суспільно-політичних, але інколи і в точних науках.</p>
+<p>Під час розробки комп’ютерних програм за технологією ООП програміст має справу із ієрархіями класів (об’єктів). Правильно побудована ієрархія класів спрощує та прискорює написання програмного коду. Неправильна ієрархія призводить до надлишкового коду та інших непорозумінь.</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 5.2. Ієрархія класів а" href="../assets/figures/fig-060.png"><img alt="Рис. 5.2. Ієрархія класів а" loading="lazy" src="../assets/figures/fig-060.png"/>а</a><a aria-label="Збільшити. Рис. 5.2. Ієрархія класів б" href="../assets/figures/fig-061.png"><img alt="Рис. 5.2. Ієрархія класів б" loading="lazy" src="../assets/figures/fig-061.png"/>б</a></div><figcaption>Рис. 5.2. Ієрархія класів</figcaption></figure>
+<p>Успадковування — механізм ООП, що дозволяє створювати новий підклас (дочірній клас) на основі вже існуючого базового (батьківського) класу.</p>
+<p>На рис. 5.2 представлено вигляд UML-діаграми для успадковування (рис. 5.2 а), на якій визначено, що клас Собака (Dog) відноситься до класу Тварина (Animal) (рис. 5.2 б).</p>
+<p>Основні характеристики успадковування:</p>
+<div class="points"><span>•</span><div>підклас успадковує атрибути й методи базового класу;</div></div>
+<div class="points"><span>•</span><div>між підкласом та базовим класом встановлюється зв’язок «is-a» («є»);</div></div>
+<div class="points"><span>•</span><div>підклас має доступ до публічних і захищених методів і атрибутів базового класу;</div></div>
+<div class="points"><span>•</span><div>підклас може додавати дані й методи, розширювати або спеціалізувати поведінку базового класу, перевизначаючи його методи.</div></div>
+<p>Базовий клас є основою ієрархії успадковування. Базовий клас реалізує загальний інтерфейс для всієї ієрархії. Підклас — це клас, утворений в результаті успадковування від базового класу. Ієрархія успадковування — відношення між базовим класом і його підкласами.</p>
+<p>Приклад 5.2. Змінимо приклад 5.1, додавши клас Людина (Person), в який винесемо методи walk() та run(), а класи Doctor() та Teacher() успадкуємо від нього.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/person.py">t05/person.py</a></span></header><pre tabindex="0"><code>class Person:
+
+    def run(self):
+        print("Я біжу.")
+
+    def walk(self):
+        print("Я йду.")
+
+class Teacher(Person):
+
+    def teach(self):
+        print("Я навчаю.")
+
+class Doctor(Person):
+
+    def treat(self):
+        print("Я лікую.")
+
+if __name__ == "__main__":
+    teacher = Teacher()
+    doctor = Doctor()
+    doctor.run()
+    doctor.walk()
+    teacher.run()
+    teacher.walk()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/person.txt">t05/person.txt</a></span></header><pre tabindex="0"><code>Я біжу.
+Я йду.
+Я біжу.
+Я йду.
+</code></pre></div>
+<p>У результаті отримали таку ж саму поведінку підкласів, але без необхідності визначати загальні методи у кожному з них.</p>
+<p>Спільний інтерфейс класів Teacher і Doctor містить методи walk() і run(). Обидва підкласи успадковують їх від Person. Кожний підклас може перевизначити ці методи й розширити інтерфейс власними операціями.</p>
+<p>Які труднощі виникають, коли підклас порушує вимоги до поведінки базового класу? Пригадаймо принцип відкритості й закритості (OCP) та принцип підстановки Лісков (LSP) з теми 2. Якщо для кожного підкласу доводиться окремо перевіряти тип об’єкта й добирати спосіб його оброблення, з появою нового підкласу часто доводиться змінювати й код клієнта.</p>
+<p>Розглянемо це на прикладі квадратів і прямокутників. Чи завжди квадрат може замінити прямокутник у програмі, яка змінює ширину й висоту незалежно?</p>
+<h2 class="section" id="section-3">Принцип підстановки Барбари Лісков (LSP)</h2>
+<p>Розглянемо детальніше принцип підстановки Барбари Лісков, який використовують для аналізу правильності побудови ієрархії успадковування. Далі представлено декілька формальних та неформальних формулювань, що пояснюють цей принцип:</p>
+<div class="points"><span>•</span><div>Нехай властивість q(x) виконується для об’єктів x типу T. Якщо S є підтипом T, то властивість q(y) має виконуватися й для об’єктів y типу S<sup><a href="#n-56" id="ref-56">[56]</a></sup>.</div></div>
+<div class="points"><span>•</span><div>функції, які використовують вказівники або посилання на базовий тип, повинні мати можливість використовувати підтипи базового типу, не знаючи про це. (R. Martin)<sup><a href="#n-57" id="ref-57">[57]</a></sup>;</div></div>
+<div class="points"><span>•</span><div>підклас не повинен вимагати від коду, що його викликає, більше ніж вимагав базовий клас. І повинен надавати цьому коду не менше ніж надавав базовий клас. (A. Alexandrescu та H. Sutter)<sup><a href="#n-58" id="ref-58">[58]</a></sup>.</div></div>
+<p>Розглянемо функцію, у якій програміст намагається врахувати відмінності в поведінці підкласів. Така функція може мати дві особливості:</p>
+<div class="points"><span>•</span><div>перевіряє, чи можна привести вказівник на базовий клас до вказівника на певний підклас (dynamic_cast&lt;SubClass*&gt; у C++), отже, залежить від цього підкласу;</div></div>
+<div class="points"><span>•</span><div>потребує нової гілки для кожного нового підкласу, що суперечить принципу відкритості й закритості (OCP).</div></div>
+<p>У програмуванні за контрактом принцип підстановки встановлює такі вимоги до підтипу:</p>
+<div class="points"><span>•</span><div>передумови не можуть бути посилені в підтипі;</div></div>
+<div class="points"><span>•</span><div>післяумови не можуть бути послаблені в підтипі;</div></div>
+<div class="points"><span>•</span><div>інваріанти базового типу повинні виконуватись у підтипі;</div></div>
+<div class="points"><span>•</span><div>методи підтипу мають зберігати обмеження на послідовність змін стану, які встановлює базовий тип. Наприклад, якщо координати точки за умовою сталі, підтип не може надавати метод для їх зміни.</div></div>
+<p>Розглянемо проблему успадковування класів Квадрат-Прямокутник з точки зору відповідності LSP.</p>
+<p>З математичної точки зору Квадрат є Прямокутником із однаковими сторонами.</p>
+<p>Чи можна замінити об’єкт прямокутника квадратом, якщо клієнт розраховує на незалежну зміну висоти й ширини прямокутника?</p>
+<p>Приклад 5.3. Проблема «Square IS-A Rectangle». Визначимо клас Square як підклас Rectangle. Запустіть програму зі звичайною перевіркою assert, без параметра -O.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/square.py">t05/square.py</a></span></header><div class="expected">Очікуваний результат — AssertionError під час перевірки розмірів квадрата.</div><pre tabindex="0"><code># Очікуємо AssertionError під час перевірки квадрата.
+class Rectangle:
+    def __init__(self, height, width):
+        self._height = height
+        self._width = width
+
+    def get_height(self):
+        return self._height
+
+    def set_height(self, val):
+        self._height = val
+
+    def get_width(self):
+        return self._width
+
+    def set_width(self, val):
+        self._width = val
+
+    def area(self):
+        return self._height * self._width
+
+class Square(Rectangle):
+    def __init__(self, size):
+        super().__init__(size, size)
+
+    def set_height(self, val):
+        self._height = self._width = val
+
+    def set_width(self, val):
+        self._width = self._height = val
+
+
+def process(r: Rectangle):
+    w = r.get_width()
+    r.set_height(10)
+    assert (w * 10) == r.area(), "Площі не дорівнюють одна одній."
+
+if __name__ == "__main__":
+    r = Rectangle(5, 5)
+    process(r)
+    s = Square (5)
+    process(s)
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.3. Результат виконання" href="../assets/figures/fig-062.png"><img alt="Рис. 5.3. Результат виконання" loading="lazy" src="../assets/figures/fig-062.png"/></a></div><figcaption>Рис. 5.3. Результат виконання</figcaption></figure>
+<p>Функція process() запам’ятовує ширину прямокутника й задає висоту 10. Для прямокутника ширина залишається рівною 5, тому площа становить 50. У квадраті метод set_height() змінює обидві сторони. Площа дорівнює 100, і перевірка завершується винятком AssertionError.</p>
+<p>Додамо до process() окрему перевірку для квадрата. Вона враховує зміну ширини, але тепер функція залежить від конкретного підкласу. Поява іншого підкласу з подібними особливостями змусить нас знову переглянути код.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/process.py">t05/process.py</a></span></header><pre tabindex="0"><code>from square import Rectangle, Square
+
+def process(r: Rectangle):
+    w = r.get_width()
+    r.set_height(10)
+    if isinstance(r, Square):
+        assert(r.get_width() * r.get_width()) == r.area(), "Площі не дорівнюють одна одній."
+    else:
+        assert (w * 10) == r.area(), "Площі не дорівнюють одна одній."
+</code></pre></div>
+<p>Якщо програма обчислює тільки площу фігур, винесемо в базовий клас Shape метод area(). Класи Square і Rectangle успадковуватимуть його безпосередньо від Shape й визначатимуть власні способи обчислення площі.</p>
+<p>Метод area() класу Shape генерує виняток NotImplementedError. За такої реалізації можна створити екземпляр Shape, але для обчислення площі кожний підклас має перевизначити метод.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/shapes.py">t05/shapes.py</a></span></header><pre tabindex="0"><code>class Shape:
+    def area(self):
+        raise NotImplementedError
+
+class Rectangle(Shape):
+    def __init__(self, height, width):
+        self.height = height
+        self.width = width
+
+    def area(self):
+        return self.height * self.width
+
+class Square(Shape):
+    def __init__(self, size):
+        self.size = size
+
+    def area(self):
+        return self.size ** 2
+</code></pre></div>
+<p>Принцип підстановки (LSP)<sup><a href="#n-59" id="ref-59">[59]</a></sup> вимагає, щоб заміна об’єкта базового типу об’єктом підтипу зберігала всі властивості, на які має право покладатися клієнт базового типу.</p>
+<h2 class="section" id="section-4">Практичні аспекти реалізації успадковування</h2>
+<p>У C++ розрізняють три способи успадковування<sup><a href="#n-60" id="ref-60">[60]</a></sup>:</p>
+<div class="points"><span>•</span><div>відкрите (public);</div></div>
+<div class="points"><span>•</span><div>закрите (private);</div></div>
+<div class="points"><span>•</span><div>захищене (protected).</div></div>
+<p>За кількістю базових класів розрізняють:</p>
+<div class="points"><span>•</span><div>одиночне успадковування (один базовий клас);</div></div>
+<div class="points"><span>•</span><div>множинне успадковування (два і більше базових класів).</div></div>
+<p>У багаторівневій ієрархії Python створює один екземпляр дочірнього класу. Методи різних класів можуть ініціалізувати атрибути цього самого екземпляра. Зі збільшенням кількості рівнів складніше простежити, який метод встановлює значення кожного атрибута.</p>
+<p>У Python підклас успадковує інтерфейс і реалізацію методів базового класу. В оголошенні підкласу спосіб доступу до базового класу не зазначають.</p>
+<p>Інтерфейс — це «договір», який зобов’язується виконати клас, що реалізує його. Інтерфейс — тип даних, так як він задає тільки зовнішню поведінку об’єктів. Внутрішню структуру і реалізацію заданої інтерфейсом поведінки забезпечує клас, який реалізує інтерфейс.</p>
+<p>Python належить до мов програмування, що підтримують одиночне та множинне успадковування.</p>
+<p>Базовий клас може оголосити метод абстрактним. Тоді реалізацію, потрібну для створення екземпляра, має надати один із підкласів.</p>
+<p>У Python клас із метакласом ABCMeta, у якому залишилися абстрактні методи, не можна інстанціювати. Абстрактний метод може містити код, який підклас викликає за допомогою super().</p>
+<p>У деяких мовах для опису інтерфейсу<sup><a href="#n-61" id="ref-61">[61]</a></sup> або протоколу<sup><a href="#n-62" id="ref-62">[62]</a></sup> є окремі засоби. Наприклад, у Java клас може реалізувати кілька інтерфейсів. У Python набір потрібних операцій можна описати за допомогою абстрактного базового класу або протоколу.</p>
+<p>Коли об’єкт використовує інший об’єкт як складову частину, розглянемо композицію<sup><a href="#n-63" id="ref-63">[63]</a></sup>. Наприклад, клас Student може містити об’єкт Person і звертатися до його методів.</p>
+<p>Основною перевагою успадковування в ООП є зменшення обсягу дублювання програмного коду.</p>
+<p>Делегування<sup><a href="#n-64" id="ref-64">[64]</a></sup> полягає в тому, що об’єкт передає виконання операції іншому об’єктові. У разі композиції таким виконавцем може бути об’єкт, що входить до складу першого.</p>
+<p>У методі класу Python виклик super()<sup><a href="#n-65" id="ref-65">[65]</a></sup> дає змогу продовжити пошук атрибута за цим класом у порядку пошуку методів. Виклик super().__init__(...)<sup><a href="#n-66" id="ref-66">[66]</a></sup> можна виконати до або після ініціалізації власних атрибутів. Якщо обидва методи записують значення в той самий атрибут, збережеться останнє значення.</p>
+<h2 class="section" id="section-5">Особливості побудови ієрархій успадковування у Python</h2>
+<p>Ієрархія успадковування використовується тільки для структур де можна встановити зв’язок «is-a». Звісно, ми можемо створити ієрархію класів що не знаходяться у відношенні «is-a», Python, як й інші мови програмування, не в змозі нам заборонити це зробити, але, це буде логічною помилкою дизайну та може призвести до непередбачуваної поведінки у будь-якому класі такої ієрархії.</p>
+<p>Ієрархія виникає під час визначення класів. Створення й видалення окремого екземпляра не змінює зв’язків між класами.</p>
+<p>Використання екземпляра похідного класу там, де очікують об’єкт базового типу, у статично типізованих мовах називають висхідним приведенням (upcasting). Коли метод базового класу викликає self.sleep(), може виконуватися реалізація з підкласу.</p>
+<p>У Python можна перевірити належність об’єкта до класу або його підкласів за допомогою isinstance(). Для виклику доступного методу об’єкта окремого приведення типу не потрібно.</p>
+<p>Визначення методу для виконання починається з класу об’єкта, що викликав метод, та йде угору за ієрархією до тих пір поки реалізацію методу не буде знайдено.</p>
+<p>Приклад 5.4. Пошук методів в ієрархії класів. Класи A і C визначають метод print(). З’ясуємо, яку реалізацію успадковують B і D.</p>
+<p>Питання. Що буде коли на різних рівнях ієрархії — у прикладі класи A та C, — будуть визначені методи із однаковими іменами та параметрами (однаковою сигнатурою)?</p>
+<p>Для класу C буде використовуватися метод print(), визначений в ньому, для класу D ланцюжок пошуку буде наступним: D→B→A.</p>
+<p>Заміщення методу (method overriding<sup><a href="#n-67" id="ref-67">[67]</a></sup>) в об’єктно-орієнтованій мові програмування дозволяє підкласу забезпечити специфічну реалізацію методу, що вже реалізований у базовому класі. Заміщення можливе для методів з однаковою сигнатурою в підкласі і базовому класі.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.4. Ієрархія класів" href="../assets/figures/fig-063.png"><img alt="Рис. 5.4. Ієрархія класів" loading="lazy" src="../assets/figures/fig-063.png"/></a></div><figcaption>Рис. 5.4. Ієрархія класів</figcaption></figure>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/lookup.py">t05/lookup.py</a></span></header><pre tabindex="0"><code>class A:
+    def print(self):
+        print(f"called from {type(self).__name__} class A, method print()")
+
+class B(A): ...
+
+class C(B):
+    def print(self):
+        print(f"called from {type(self).__name__} class C, method print()")
+
+class D(B): ...
+
+if __name__ == "__main__":
+    c = C()
+    c.print()
+    d = D()
+    d.print()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/lookup.txt">t05/lookup.txt</a></span></header><pre tabindex="0"><code>called from C class C, method print()
+called from D class A, method print()
+</code></pre></div>
+<p>Якщо об’єкт не має потрібного методу, під час пошуку атрибута виникає AttributeError (рис. 5.4а). Якщо кількість аргументів не відповідає сигнатурі методу, під час виклику виникає TypeError (рис. 5.5).</p>
+<p>Якщо підклас визначив власний метод __init__(), він має подбати й про ініціалізацію успадкованої частини об’єкта. Розглянемо, як передати потрібні аргументи далі за допомогою super().</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.4а. Спроба викликати відсутній метод" href="../assets/figures/fig-064.png"><img alt="Рис. 5.4а. Спроба викликати відсутній метод" loading="lazy" src="../assets/figures/fig-064.png"/></a></div><figcaption>Рис. 5.4а. Спроба викликати відсутній метод</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.5. Виняток у разі невідповідності сигнатури методу" href="../assets/figures/fig-065.png"><img alt="Рис. 5.5. Виняток у разі невідповідності сигнатури методу" loading="lazy" src="../assets/figures/fig-065.png"/></a></div><figcaption>Рис. 5.5. Виняток у разі невідповідності сигнатури методу</figcaption></figure>
+<p>Приклад 5.5. Розглянемо трирівневу ієрархію, всі класи в якій мають конструктори із параметрами. Задача — забезпечити правильну ініціалізацію атрибутів всіх класів в ієрархії.</p>
+<p>Перший варіант реалізації — передача параметрів за допомогою *args — списком неіменованих аргументів:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/args.py">t05/args.py</a></span></header><pre tabindex="0"><code>class A:
+    def __init__(self, a1, a2):
+        self.__vars = [a1, a2]
+
+    def __str__(self) -&gt; str:
+        return f"A: {self.__vars} "
+
+class B(A):
+    def __init__(self, b1, b2, *args):
+        self.__dic = {'key1': b1, 'key2': b2}
+        super().__init__(*args)
+
+    def __str__(self) -&gt; str:
+        return super().__str__() + f"B: {self.__dic} "
+
+class C(B):
+    def __init__(self, c, *args):
+        self.__c = c
+        super().__init__(*args)
+
+    def __str__(self) -&gt; str:
+        return super().__str__() + f"C: {self.__c} "
+
+if __name__ == "__main__":
+    c = C(1, 2, 3, 4, 5)
+    print(c)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/args.txt">t05/args.txt</a></span></header><pre tabindex="0"><code>A: [4, 5] B: {'key1': 2, 'key2': 3} C: 1
+</code></pre></div>
+<p>Основний недолік такої реалізації в тому, що потрібно пам’ятати (знати) порядок виклику конструкторів базових класів.</p>
+<p>Другий варіант реалізації — передача параметрів за допомогою **kwargs — списком іменованих аргументів:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/kwargs.py">t05/kwargs.py</a></span></header><pre tabindex="0"><code>class A:
+    def __init__(self, a1, a2):
+        self.__vars = [a1, a2]
+
+    def __str__(self) -&gt; str:
+        return f"A: {self.__vars} "
+
+class B(A):
+    def __init__(self, b1, b2, **kwargs):
+        self.__dic = {'key1': b1, 'key2': b2}
+        super().__init__(**kwargs)
+
+    def __str__(self) -&gt; str:
+        return super().__str__() + f"B: {self.__dic} "
+
+class C(B):
+    def __init__(self, c, **kwargs):
+        self.__c = c
+        super().__init__(**kwargs)
+
+    def __str__(self) -&gt; str:
+        return super().__str__() + f"C: {self.__c} "
+
+if __name__ == "__main__":
+    c = C(a1=1, b1=2, c=3, a2=4, b2=5)
+    print(c)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/kwargs.txt">t05/kwargs.txt</a></span></header><pre tabindex="0"><code>A: [1, 4] B: {'key1': 2, 'key2': 5} C: 3
+</code></pre></div>
+<p>Другий підхід є більш наочним та дозволяє передавати аргументи у будь-якому порядку. Можливо комбінувати обидва підходи, але для великих ієрархій це навряд чи є гарною практикою.</p>
+<p>Рекомендуємо виконати цей приклад у режимі налагодження, для кращого розуміння механізмів передачі параметрів.</p>
+<p>Зауважимо декілька ключових моментів представленої програми:</p>
+<div class="points"><span>•</span><div>для розглянутих прикладів ми можемо створити екземпляри для будь-якого із класів A, B та C;</div></div>
+<div class="points"><span>•</span><div>під час створення ієрархії класів потрібно продумати структуру таким чином, щоб вона не потребувала великої кількості параметрів для ініціалізації класів, якщо це не так, можливо успадковування є не найкращим вибором для конкретної задачі;</div></div>
+<div class="points"><span>•</span><div>список ініціалізації (параметри, що передаються класу при створенні екземпляра), як правило буде різним для класів, що знаходяться на різних рівнях ієрархії;</div></div>
+<div class="points"><span>•</span><div>якщо під час виклику пропустити обов’язковий аргумент, ініціалізація екземпляра завершиться винятком TypeError (рис. 5.6).</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.6. Недостатньо аргументів для ініціалізації класів у ієрархії" href="../assets/figures/fig-066.png"><img alt="Рис. 5.6. Недостатньо аргументів для ініціалізації класів у ієрархії" loading="lazy" src="../assets/figures/fig-066.png"/></a></div><figcaption>Рис. 5.6. Недостатньо аргументів для ініціалізації класів у ієрархії</figcaption></figure>
+<h2 class="section" id="section-6">Параметр «self» та ієрархія успадковування</h2>
+<p>Параметр self<sup><a href="#n-68" id="ref-68">[68]</a></sup> посилається на екземпляр, для якого викликали метод. Яким буде значення self, коли підклас успадковує метод без змін?</p>
+<p>Приклад 5.6. Визначити чому дорівнює self у об’єктах ієрархії класів.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/day.py">t05/day.py</a></span></header><pre tabindex="0"><code>class Person:
+
+    def wake_up(self):
+        print(f"{self} is waking up.")
+
+    def walk(self):
+        print(f"{self} is walking.")
+
+    def sleep(self):
+        print(f"{self} is sleeping.")
+
+    def work_day(self):
+        self.wake_up()
+        self.walk()
+        if hasattr(self, "study"): self.study()
+        self.sleep()
+
+    def __str__(self):
+        return f"{self.__class__.__name__}"
+
+class Student(Person):
+
+    def study(self):
+        print(f"{self} is studying.")
+
+    def sleep(self):
+        print(f"{self} is preparing for exams.")
+
+if __name__ == "__main__":
+    person = Person()
+    student = Student()
+    person.work_day()
+    print("="*30)
+    student.work_day()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/day.txt">t05/day.txt</a></span></header><pre tabindex="0"><code>Person is waking up.
+Person is walking.
+Person is sleeping.
+==============================
+Student is waking up.
+Student is walking.
+Student is studying.
+Student is preparing for exams.
+</code></pre></div>
+<p>У першому виклику work_day() параметр self посилається на екземпляр Person, у другому — на екземпляр Student. Успадкований метод work_day() в обох випадках працює з тим самим об’єктом, для якого його викликали.</p>
+<p>На рис. 5.7 і 5.8 видно, які реалізації методів викликає work_day() для екземплярів Person і Student.</p>
+<p>Клас Student розширює інтерфейс Person методом study() і перевизначає метод sleep(). Успадкований метод work_day() перевіряє наявність study() за допомогою hasattr()<sup><a href="#n-69" id="ref-69">[69]</a></sup>. Тому для студента після прогулянки програма виводить повідомлення про навчання.</p>
+<p>Якщо підклас присвоїть значення атрибуту екземпляра, з яким уже працює базовий клас, обидва методи бачитимуть нове значення. Перш ніж повторно використати ім’я атрибута, з’ясуйте, який зміст воно має в базовому класі.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.7. Параметр self є екземпляром класу Person" href="../assets/figures/fig-067.png"><img alt="Рис. 5.7. Параметр self є екземпляром класу Person" loading="lazy" src="../assets/figures/fig-067.png"/></a></div><figcaption>Рис. 5.7. Параметр self є екземпляром класу Person</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.8. Параметр self є екземпляром Student" href="../assets/figures/fig-068.png"><img alt="Рис. 5.8. Параметр self є екземпляром Student" loading="lazy" src="../assets/figures/fig-068.png"/></a></div><figcaption>Рис. 5.8. Параметр self є екземпляром Student</figcaption></figure>
+<h2 class="section" id="section-7">Область дії змінних, декоратор @property, методи класу та статичні методи</h2>
+<p>При використанні ієрархії успадковування є деякі особливості роботи із змінними, що є атрибутами класу.</p>
+<p>Всі атрибути, задекоровані @property, успадковуються аналогічно простим атрибутам та можуть бути заміщеними у підкласах.</p>
+<p>Приклад 5.7. Розглянемо атрибут класу з незмінним значенням типу int. До інших незмінних типів належать float, complex, str, tuple, frozenset і bytes.</p>
+<div class="points"><span>•</span><div>спочатку f.var і g.var мають значення 100. Атрибут var є тільки у словнику класу Foo;</div></div>
+<div class="points"><span>•</span><div>після присвоєння Bar.var = 300 у словнику класу Bar з’являється власний атрибут var. Тепер g.var дорівнює 300, а f.var зберігає значення 100;</div></div>
+<div class="points"><span>•</span><div>присвоєння g.var = 100 створює атрибут екземпляра g. Тепер g.var дорівнює 100, а Bar.var залишається рівним 300. Щоб простежити зміни, виводимо значення за ключем «var» зі словників класів і словники обох екземплярів.</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/attribute.py">t05/attribute.py</a></span></header><pre tabindex="0"><code>class Foo:
+    var = 100
+
+class Bar(Foo): pass
+
+if __name__ == "__main__":
+    f = Foo()
+    g = Bar()
+    print(f.var, g.var)
+    print(Foo.__dict__.get("var"))
+    print(Bar.__dict__.get("var"))
+    print(f.__dict__, g.__dict__)
+    # автоматично додається новий атрибут класу
+    Bar.var = 300
+    print(f.var, g.var)
+    print(Foo.__dict__.get("var"))
+    print(Bar.__dict__.get("var"))
+    print(f.__dict__, g.__dict__)
+    # автоматично додається новий атрибут екземпляру
+    g.var = 100
+    print(f.var, g.var)
+    print(Foo.__dict__.get("var"))
+    print(Bar.__dict__.get("var"))
+    print(f.__dict__, g.__dict__)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/attribute.txt">t05/attribute.txt</a></span></header><pre tabindex="0"><code>100 100
+100
+None
+{} {}
+100 300
+100
+300
+{} {}
+100 100
+100
+300
+{} {'var': 100}
+</code></pre></div>
+<p>Приклад 5.8. Спільний список. Метод add_var() додає елемент до списку, доступного через Foo.var і Bar.var. Після виклику b.add_var("Bar") обидва класи й екземпляр b посилаються на той самий змінений список.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/shared.py">t05/shared.py</a></span></header><pre tabindex="0"><code>class Foo:
+    var = ['Foo'] # атрибут класу
+
+    @classmethod
+    def add_var(cls, val):
+        cls.var.append(val)
+
+class Bar(Foo): pass
+
+if __name__ == "__main__":
+    print(Foo.var)
+    b = Bar()
+    b.add_var("Bar")
+    print(Foo.var)
+    print(Bar.var)
+    print(b.var)
+    print(Foo.__dict__.get("var"))
+    print(Bar.__dict__.get("var"))
+    print(b.__dict__)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/shared.txt">t05/shared.txt</a></span></header><pre tabindex="0"><code>['Foo']
+['Foo', 'Bar']
+['Foo', 'Bar']
+['Foo', 'Bar']
+['Foo', 'Bar']
+None
+{}
+</code></pre></div>
+<p>Приклад 5.9. Метод класу show() одержує клас Bar через параметр cls. Статичний метод help() викликають через той самий екземпляр. Ім’я Foo у тілі методу явно вказує, до якого класу він звертається.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/methods.py">t05/methods.py</a></span></header><pre tabindex="0"><code>class Foo:
+    class_variable = 1
+
+    @classmethod
+    def show(cls):
+        print("@classmethod receives the class:")
+
+        print (f"{cls.__name__}: {cls.class_variable}")
+
+    @staticmethod
+    def help():
+        print("@staticmethod refers explicitly to Foo:")
+
+        print (f"{Foo.__name__}: {Foo.class_variable}")
+
+class Bar(Foo): pass
+
+if __name__ == "__main__":
+    b = Bar()
+    b.show()
+    b.help()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/methods.txt">t05/methods.txt</a></span></header><pre tabindex="0"><code>@classmethod receives the class:
+Bar: 1
+@staticmethod refers explicitly to Foo:
+Foo: 1
+</code></pre></div>
+<h2 class="section" id="section-8">Делегування (композиція) чи успадковування?</h2>
+<p>Об’єкт може передати іншому об’єктові частину роботи. Такий спосіб взаємодії називають делегуванням<sup><a href="#n-70" id="ref-70">[70]</a></sup>. Обгортка керує вкладеним об’єктом<sup><a href="#n-71" id="ref-71">[71]</a></sup> і передає йому виклики окремих методів<sup><a href="#n-72" id="ref-72">[72]</a></sup>.</p>
+<p>З технічної точки зору реалізація делегування базується на можливостях Python керувати доступом до атрибутів класів за допомогою спеціальних методів (табл. 5.1).</p>
+<p>Приклад 5.10. Делегування. Об’єкт student класу Student зберігає посилання на екземпляр Person. Для обчислення рейтингу він викликає self.person.rate(). Середній бал дорівнює 78. За шкалою з прикладу йому відповідає оцінка C. Звернення до last_name() і first_name() метод __getattr__() переспрямовує до вкладеного об’єкта. Для цього прикладу ім’я та прізвище записуємо через пробіл, а список балів має бути непорожнім.</p>
+<div class="wide" tabindex="0"><table><caption>Таблиця 5.1. Методи керування атрибутами класу</caption><tr><th>Виклик або метод</th><th>Дія</th></tr><tr><td>getattr(obj, name)</td><td>Читає атрибут із заданим ім’ям. Наприклад, getattr(obj, "x") відповідає obj.x.</td></tr><tr><td>__getattr__(self, name)</td><td>Викликається, якщо звичайний пошук атрибута завершується винятком AttributeError.</td></tr><tr><td>__getattribute__(self, name)</td><td>Керує читанням атрибутів екземпляра, зокрема пошуком методів.</td></tr><tr><td>setattr(obj, name, val)</td><td>Присвоює значення атрибуту із заданим ім’ям.</td></tr><tr><td>__setattr__(self, name, value)</td><td>Визначає поведінку під час присвоєння значення атрибуту.</td></tr><tr><td>hasattr(obj, name)</td><td>Повертає False, якщо під час читання атрибута виникає AttributeError. Інші винятки поширюються далі.</td></tr><tr><td>__delattr__(self, name)</td><td>Керує видаленням атрибута.</td></tr></table></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/student.py">t05/student.py</a></span></header><pre tabindex="0"><code>class Person():
+    def __init__(self, name: str, rate: list):
+        self._name = name
+        self._rate = rate
+
+    def __str__(self):
+        return f'[Person: {self._name}, {self.rate()}]'
+
+    def first_name(self):
+        return self._name.split()[0]
+
+    def last_name(self):
+        return self._name.split()[1]
+
+    def rate(self):
+        return sum(self._rate) / len(self._rate)
+
+class Student():
+    def __init__(self, name: str, ranks: list):
+        self.person = Person(name, ranks)
+
+    def convert(self, val: int):
+        rates = {
+            'FX': range(0, 35), 'F': range(35, 60),
+            'E': range(60, 65), 'D': range(65, 75),
+            'C': range(75, 80), 'B': range(80, 90),
+            'A': range(90, 101)
+        }
+        return next((k for k, v in rates.items() if val in v), None)
+
+    def rate(self):
+        # делегування обчислення рейтингу
+        return self.convert(int(self.person.rate()))
+
+    def __getattr__(self, attr: str):
+        #  делегування інших методів, які відсутні у власному класі
+        return getattr(self.person, attr)
+
+    def __str__(self):
+        return str(self.person)
+
+if __name__ == '__main__':
+    student = Student('Petro Petrenko', [65, 80, 75, 72, 98])
+    print(f"{student.last_name()} {student.first_name()}: {student.rate()}")
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/student.txt">t05/student.txt</a></span></header><pre tabindex="0"><code>Petrenko Petro: C
+</code></pre></div>
+<p>Представлений приклад нескладно реалізувати й за допомогою успадковування класу Student від класу Person. Делегування може використовуватися як альтернатива множинному успадковуванню у мовах, де такий механізм заборонено, наприклад, Java та C#.</p>
+<h2 class="section" id="section-9">Резюме</h2>
+<p>У темі було розглянуто один із базових механізмів ООП — успадковування, а також особливості його реалізації у Python 3. Правильно побудована ієрархія класів дозволяє прискорити процес розробки, зменшити обсяг надлишкового (дубльованого) коду:</p>
+<div class="points"><span>•</span><div>спільні методи виносять у базовий клас, щоб зміни в їхній реалізації вносити в одному місці;</div></div>
+<div class="points"><span>•</span><div>якщо перевизначений метод підкласу порушує вимоги до методу базового класу, клієнт може одержати хибний результат. Це порушення принципу підстановки Лісков (LSP).</div></div>
+<p>В темі розглянуто складові ієрархії успадковування — базові класи та підкласи, питання створення ієрархії та ініціалізації екземплярів класів, технічні питання, пов’язані із особливостями мови програмування Python 3.</p>
+<p>Початкове підкреслення в імені атрибута вказує на його внутрішнє призначення. Для імені __state у класі Person інтерпретатор утворює ім’я _Person__state. Тому однойменний запис у класі Student позначатиме інший атрибут — _Student__state.</p>
+<p>Декоратор @classmethod визначає метод класу, а @staticmethod — статичний метод<sup><a href="#n-73" id="ref-73">[73]</a></sup>. Статичний метод не одержує екземпляр автоматично. За потреби його можна передати явно як звичайний аргумент.</p>
+<p>Атрибут класу зручно використовувати для спільних даних. Якщо значенням є список, то додавання елемента до нього буде помітне всім екземплярам, які звертаються до цього самого списку.</p>
+<h2 class="section" id="section-10">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Який тип зв’язку між класами реалізує успадковування?</div></div>
+<div class="points"><span>2.</span><div>Назвіть основні проблеми, що можуть виникнути при побудові ієрархії класів.</div></div>
+<div class="points"><span>3.</span><div>Які проблеми можуть виникнути у разі двобічної асоціації між двома класами?</div></div>
+<div class="points"><span>4.</span><div>Чому інколи звичні нам ієрархії класів є такими, що порушують принципи об’єктно-орієнтованого дизайну (на прикладі коло-еліпс)?</div></div>
+<div class="points"><span>5.</span><div>До чого призводить неправильне використання успадковування.</div></div>
+<div class="points"><span>6.</span><div>Назвіть основні положення принципу підстановки Барбари Лісков. Яких недоліків дизайну він дозволяє уникнути?</div></div>
+<div class="points"><span>7.</span><div>Для чого використовують абстрактні базові класи?</div></div>
+<div class="points"><span>8.</span><div>Для чого використовують інтерфейси, чим їх можна замінити?</div></div>
+<div class="points"><span>9.</span><div>Що таке відкрите успадковування?</div></div>
+<div class="points"><span>10.</span><div>Які типи успадковування ви знаєте? Які з них реалізовані у Python?</div></div>
+<h2 class="lab" id="section-11">Практичне завдання. Використання успадковування для створення прикладної програми</h2>
+<p>Побудуйте ієрархію класів для моделі професій. Визначте, яку поведінку успадкують усі класи, а які методи доведеться перевизначити.</p>
+<h2 class="section" id="section-12">Приклад програмної реалізації</h2>
+<p>Розглянемо ієрархію професій/занять людини. Основною мотивацією використання успадковування є те, що незалежно від професії або роду занять людина залишається людиною, тому тут є явний тип зв’язку «is-a» або «є» — студент є людиною, робітник є людиною й т. п., відповідно водій є робітником, який є людиною, менеджер є робітником, який є людиною, стажер також є робітником, який є людиною (рис. 5.9).</p>
+<p>Набір атрибутів та методів класу визначається в першу чергу предметною галуззю та може значно відрізнятися в різних ієрархіях.</p>
+<p>Виберемо атрибути, які потрібні для опису кожної особи.</p>
+<div class="points"><span>•</span><div>name — ім’я;</div></div>
+<div class="points"><span>•</span><div>birth — дата народження;</div></div>
+<div class="points"><span>•</span><div>id_card — номер паспорту або ID-картки;</div></div>
+<div class="points"><span>•</span><div>id_code — код платника податків.</div></div>
+<p>Ці атрибути є характерними для людини незалежно від професії, тому виносимо їх в базовий клас (Person) та робимо їх закритими.</p>
+<p>Відповідно визначаємо набір атрибутів для дочірніх класів:</p>
+<p>Student:</p>
+<div class="points"><span>•</span><div>group — номер/назва групи;</div></div>
+<div class="points"><span>•</span><div>rating — рейтинг (середній бал);</div></div>
+<div class="points"><span>•</span><div>record_book — ідентифікатор залікової книжки.</div></div>
+<p>Employee:</p>
+<div class="points"><span>•</span><div>pass_card — ідентифікатор пропуску.</div></div>
+<p>Driver:</p>
+<div class="points"><span>•</span><div>category — категорія прав.</div></div>
+<p>Manager:</p>
+<div class="points"><span>•</span><div>department — ідентифікатор відділу/підрозділу.</div></div>
+<p>Trainee:</p>
+<div class="points"><span>•</span><div>position — професія/вакансія;</div></div>
+<div class="points"><span>•</span><div>term — термін навчання.</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 5.9. Ієрархія класів (перша ітерація)" href="../assets/figures/fig-069.png"><img alt="Рис. 5.9. Ієрархія класів (перша ітерація)" loading="lazy" src="../assets/figures/fig-069.png"/></a></div><figcaption>Рис. 5.9. Ієрархія класів (перша ітерація)</figcaption></figure>
+<p>Бачимо, що у дочірніх класах ми не повторюємо атрибути, які вже визначені у базових класах. Визначимо набір операцій (методів), що будуть визначати поведінку та створимо діаграму класів (рис. 5.9)<sup><a href="#n-74" id="ref-74">[74]</a></sup>. За допомогою діаграми класів простежується ієрархічний зв’язок між усіма класами ієрархії.</p>
+<p>Нижче наведено каркас програми із доданими селекторами та модифікаторами у базовий клас. Після доопрацювання програми (див. завдання) у вас має бути можливість створити об’єкти кожного із класів та отримати необхідну інформацію про стан об’єкта.</p>
+<p>Для ініціалізації успадкованих атрибутів у підкласах викликаємо super().__init__(...).</p>
+<p>У реальних програмах об’єкти можуть знаходитися у чітко визначених станах<sup><a href="#n-75" id="ref-75">[75]</a></sup>, як правило, всі ці стани реалізуються за допомогою машин станів, побудованих на основі скінчених автоматів. Вони не тільки визначають дозволені стани, але й перевіряють послідовність переходів із одного стану в інший.</p>
+<p>Словник<sup><a href="#n-76" id="ref-76">[76]</a></sup> ставить у відповідність кожному стану повідомлення про нього. Зверніть увагу на результат другого виклику manager.what_do_you_do(). Після manager.run() програма знову повідомляє про роботу. З’ясуйте, у яких класах визначено методи run() і what_do_you_do() та до яких атрибутів вони звертаються.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t05/states.py">t05/states.py</a></span></header><pre tabindex="0"><code>class Person():
+    def __init__(self, name, birth, id_card, id_code):
+        self.__name = name
+        self.__birth_date = birth
+        self.__id_card = id_card
+        self.__id_code = id_code
+        self.__states = {
+            'walk': "I'm walking",
+            'sleep': 'I\'m sleeping',
+            'run': 'I\'m running' }
+        self.__state = None
+
+    def date_of_birth(self):
+        return self.__birth_date
+
+    def name(self):
+        return f"My name is {self.__name}"
+
+    def id_card(self):
+        return f"Number of ID card is {self.__id_card}"
+
+    def id_code(self):
+        return f"ID code is {self.__id_code}"
+
+    def walk(self):
+        self.__state = 'walk'
+
+    def sleep(self):
+        self.__state = 'sleep'
+
+    def run(self):
+        self.__state = 'run'
+
+    def what_do_you_do(self):
+        return self.__states[self.__state]
+
+class Student(Person):
+    def __init__(self, name, birth, id_card, id_code, group, rating, record_book):
+        self.__group = group
+        self.__rating = rating
+        self.__record_book = record_book
+        super().__init__(name, birth, id_card, id_code)
+        self.__states = {
+            'study': 'I\'m learning Python.'
+        }
+        self.__state = None
+
+    def study(self):
+        self.__state = 'study'
+
+    def what_do_you_do(self):
+        return self.__states[self.__state]
+
+class Employee(Person):
+    def __init__(self,  name, birth, id_card, id_code, pass_card):
+        self.__pass = pass_card
+        super().__init__(name, birth, id_card, id_code)
+        self.__states = {
+            'work': 'I\'m working'
+        }
+        self.__state = None
+
+    def work(self):
+        self.__state = 'work'
+
+    def what_do_you_do(self):
+        return self.__states[self.__state]
+
+class Manager(Employee):
+    def __init__(self,  name, birth, id_card, id_code, pass_card, department):
+        self.__dep =  department
+        super().__init__(name, birth, id_card, id_code, pass_card)
+        self.__states = {
+            'work': 'I\'m managing'
+        }
+        self.__state = None
+
+    def work(self):
+        self.__state = 'work'
+
+    def what_do_you_do(self):
+        return self.__states[self.__state]
+
+class Driver(Employee):
+    def __init__(self,  name, birth, id_card, id_code, pass_card, category):
+        self.__cat =  category
+        super().__init__(name, birth, id_card, id_code, pass_card)
+        self.__states = {
+            'work': 'I\'m driving'
+        }
+        self.__state = None
+
+    def work(self):
+        self.__state = 'work'
+
+    def what_do_you_do(self):
+        return self.__states[self.__state]
+
+class Trainee(Employee):
+    def __init__(self, name, birth, id_card, id_code, pass_card, position, term):
+        self.__pos = position
+        self.__term = term
+        super().__init__(name, birth, id_card, id_code, pass_card)
+        self.__states = {
+            'work': 'I\'m training',
+            'study': 'I\'m learning Python.'
+        }
+        self.__state = None
+
+    def work(self):
+        self.__state = 'work'
+
+    def study(self):
+        self.__state = 'study'
+
+    def what_do_you_do(self):
+        return self.__states[self.__state]
+
+manager = Manager('Ivanov', '10/10/2000', 'MK234567', '123456789', '101', 'R&amp;D')
+manager.work()
+print(manager.what_do_you_do())
+manager.run()
+# Після run() знову побачимо повідомлення про роботу. Чому?
+print(manager.what_do_you_do())
+</code></pre></div>
+<h2 class="section" id="section-13">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Надайте письмову відповідь на питання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Доопрацюйте програму із прикладу.</div></div>
+<div class="points sub"><span>•</span><div>забезпечте правильну відповідь методу what_do_you_do() після кожної дії об’єкта. Перевірте також, що відбувається до першої дії;</div></div>
+<div class="points sub"><span>•</span><div>додати необхідні селектори та модифікатори до дочірніх класів. Потрібно визначити тільки необхідні типи аксесорів.</div></div>
+<div class="points sub"><span>•</span><div>додати метод info(), який буде друкувати всю необхідну інформацію про об’єкт з урахуванням ієрархії. Заборонено використовувати метод __str__(). Метод побудувати з використанням делегування.</div></div>
+<div class="points"><span>4)</span><div>Що ви змінили у програмі й чому? Які зміни в будові класів ви пропонуєте?</div></div>
+<div class="points"><span>5)</span><div>Які труднощі виникають у багаторівневій ієрархії? Які параметри потрібні методам __init__() на нижніх рівнях?</div></div>
+<div class="points"><span>6)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>розробіть клас, що відповідає варіанту,</div></div>
+<div class="points sub"><span>•</span><div>визначте та обґрунтуйте перелік атрибутів та методів (інтерфейс класу);</div></div>
+<div class="points sub"><span>•</span><div>відобразіть діаграму класу; приведіть програмний код та результати виконання. Дозволено використовувати різні види відносин між класами.</div></div>
+<div class="points sub"><span>•</span><div>напишіть модульний тест.</div></div>
+<p>Варіанти завдань:</p>
+<div class="points"><span>1.</span><div>Локальна комп’ютерна мережа (LAN)</div></div>
+<div class="points"><span>2.</span><div>Баскетбольна команда</div></div>
+<div class="points"><span>3.</span><div>Кухонний комбайн</div></div>
+<div class="points"><span>4.</span><div>Багатоповерховий будинок</div></div>
+<div class="points"><span>5.</span><div>Пересувна кав’ярня</div></div>
+<div class="points"><span>6.</span><div>Меблевий гарнітур</div></div>
+<div class="points"><span>7.</span><div>Вентилятор</div></div>
+<div class="points"><span>8.</span><div>Конструктор LEGO</div></div>
+<div class="points"><span>9.</span><div>Космічний корабель</div></div>
+<div class="points"><span>10.</span><div>Інтернет-магазин</div></div>
+<div class="points"><span>11.</span><div>Зоряна галактика</div></div>
+<div class="points"><span>12.</span><div>Акваріум із рибками</div></div>
+<div class="points"><span>13.</span><div>Планшет (tablet)</div></div>
+<div class="points"><span>14.</span><div>Футбольний клуб</div></div>
+<div class="points"><span>15.</span><div>Виставка (технологій, продуктів)</div></div>
+<div class="points"><span>16.</span><div>Транспортний засіб</div></div>
+<div class="points"><span>7)</span><div>Виконайте завдання за своїм варіантом за допомогою делегування. Порівняйте програми й поясніть відмінності.</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-55"><span><a aria-label="Повернутися до примітки 55 в тексті" href="#ref-55">55</a></span><div>Ієрархія (<a href="https://uk.wikipedia.org/wiki/Ієрархія">https://uk.wikipedia.org/wiki/Ієрархія</a> )</div></div><div class="points" id="n-56"><span><a aria-label="Повернутися до примітки 56 в тексті" href="#ref-56">56</a></span><div>B. Liskov «Data abstraction and hierarchy», 1987.</div></div><div class="points" id="n-57"><span><a aria-label="Повернутися до примітки 57 в тексті" href="#ref-57">57</a></span><div>R. C. Martin. Clean Architecture. Prentice Hall, 2017.</div></div><div class="points" id="n-58"><span><a aria-label="Повернутися до примітки 58 в тексті" href="#ref-58">58</a></span><div>H. Sutter, A. Alexandrescu. C++ Coding Standards. Addison-Wesley, 2004.</div></div><div class="points" id="n-59"><span><a aria-label="Повернутися до примітки 59 в тексті" href="#ref-59">59</a></span><div>Ми маємо на увазі одиночне успадкування</div></div><div class="points" id="n-60"><span><a aria-label="Повернутися до примітки 60 в тексті" href="#ref-60">60</a></span><div>Захищене (успадкування реалізації) та приватне (успадкування реалізації) успадкування підтримується деякими мовами програмування, наприклад С++, та можуть бути замінені композицією</div></div><div class="points" id="n-61"><span><a aria-label="Повернутися до примітки 61 в тексті" href="#ref-61">61</a></span><div>Java, C#, PHP, D — interface, Swift - protocol, Objective-C - @protocol, @interface</div></div><div class="points" id="n-62"><span><a aria-label="Повернутися до примітки 62 в тексті" href="#ref-62">62</a></span><div>Наприклад у Java з версії Java 8 дозволена реалізація методів та статичні методи у інтерфейсі, аналогічно змінювалася мова C#</div></div><div class="points" id="n-63"><span><a aria-label="Повернутися до примітки 63 в тексті" href="#ref-63">63</a></span><div>Існують навіть рекомендації повної заміни успадкування композицією, але це не завжди є виправданим</div></div><div class="points" id="n-64"><span><a aria-label="Повернутися до примітки 64 в тексті" href="#ref-64">64</a></span><div>Відповідний приклад буде розглянуто наприкінці теми</div></div><div class="points" id="n-65"><span><a aria-label="Повернутися до примітки 65 в тексті" href="#ref-65">65</a></span><div>Цей метод є зверненням до екземпляру найближчого базового класу.</div></div><div class="points" id="n-66"><span><a aria-label="Повернутися до примітки 66 в тексті" href="#ref-66">66</a></span><div>Це є прикладом порушення принципів інкапсуляції, тому рекомендуються робити ВСІ атрибути закритими</div></div><div class="points" id="n-67"><span><a aria-label="Повернутися до примітки 67 в тексті" href="#ref-67">67</a></span><div>У деяких мовах програмування існує також приховування методу (method hiding) для функцій із однаковими іменами але різними сигнатурами</div></div><div class="points" id="n-68"><span><a aria-label="Повернутися до примітки 68 в тексті" href="#ref-68">68</a></span><div>С++, Java, JavaScript для цього використовують this</div></div><div class="points" id="n-69"><span><a aria-label="Повернутися до примітки 69 в тексті" href="#ref-69">69</a></span><div>Ця перевірка потрібна для ілюстрації пошуку методів. У прикладній програмі доцільно визначити спільний інтерфейс.</div></div><div class="points" id="n-70"><span><a aria-label="Повернутися до примітки 70 в тексті" href="#ref-70">70</a></span><div>Delegates (<a href="https://rosettacode.org/wiki/Delegates">https://rosettacode.org/wiki/Delegates</a> )</div></div><div class="points" id="n-71"><span><a aria-label="Повернутися до примітки 71 в тексті" href="#ref-71">71</a></span><div>Delegation Pattern in Python (<a href="https://perso.limsi.fr/pointal/python:delegator">https://perso.limsi.fr/pointal/python:delegator</a>)</div></div><div class="points" id="n-72"><span><a aria-label="Повернутися до примітки 72 в тексті" href="#ref-72">72</a></span><div>Method delegation in Python (<a href="https://www.michaelcho.me/article/method-delegation-in-python">https://www.michaelcho.me/article/method-delegation-in-python</a>)</div></div><div class="points" id="n-73"><span><a aria-label="Повернутися до примітки 73 в тексті" href="#ref-73">73</a></span><div>Декоратор може повернути той самий об’єкт або замінити його іншим.</div></div><div class="points" id="n-74"><span><a aria-label="Повернутися до примітки 74 в тексті" href="#ref-74">74</a></span><div>Селектори й модифікатори додамо до остаточної діаграми та до коду за потреби.</div></div><div class="points" id="n-75"><span><a aria-label="Повернутися до примітки 75 в тексті" href="#ref-75">75</a></span><div>Звісно якщо ми не говоримо про різні форми штучного інтелекту</div></div><div class="points" id="n-76"><span><a aria-label="Повернутися до примітки 76 в тексті" href="#ref-76">76</a></span><div>Насправді її важко назвати машиною станів у класичному розумінні</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="04.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a><a href="06.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Поліморфізм</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Надлишковий код у програмі</a><a href="#section-2">Ієрархія класів</a><a href="#section-3">Принцип підстановки Барбари Лісков (LSP)</a><a href="#section-4">Практичні аспекти реалізації успадковування</a><a href="#section-5">Особливості побудови ієрархій успадковування у Python</a><a href="#section-6">Параметр «self» та ієрархія успадковування</a><a href="#section-7">Область дії змінних, декоратор @property, методи класу та статичні методи</a><a href="#section-8">Делегування (композиція) чи успадковування?</a><a href="#section-9">Резюме</a><a href="#section-10">Питання для самоперевірки</a><a href="#section-11">Практичне завдання. Використання успадковування для створення прикладної програми</a><a href="#section-12">Приклад програмної реалізації</a><a href="#section-13">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

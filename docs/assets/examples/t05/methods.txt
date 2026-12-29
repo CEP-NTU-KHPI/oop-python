@@ -1,0 +1,4 @@
+@classmethod receives the class:
+Bar: 1
+@staticmethod refers explicitly to Foo:
+Foo: 1

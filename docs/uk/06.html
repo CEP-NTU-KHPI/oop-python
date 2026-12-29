@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 6. Поліморфізм · ООП мовою Python</title>
+<meta content="Тема 6. Поліморфізм. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/06.html" rel="canonical"/>
+
+
+
+<meta content="Тема 6. Поліморфізм · ООП мовою Python" property="og:title"/><meta content="Тема 6. Поліморфізм. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/06.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 6. Поліморфізм · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/06.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-06.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a aria-current="page" href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 6 з 10</div><h1>Поліморфізм</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Як однією функцією опрацювати об’єкти різних типів? З’ясуємо, які операції має підтримувати кожен із них і в який момент виявляється несумісність типів.</p>
+<h2 class="section" id="section-1">Типізація у мовах програмування</h2>
+<p>Типізація визначає, які значення можна використовувати в певному контексті та які операції над ними допустимі.</p>
+<p>Розглянемо окремо, як у програмі задають типи, коли їх перевіряють і які перетворення виконуються автоматично.</p>
+<p>Ці ознаки характеризують різні властивості системи типів:</p>
+<div class="points"><span>•</span><div>сильною типізацією<sup><a href="#n-77" id="ref-77">[77]</a></sup> зазвичай називають суворі обмеження на неявні перетворення між несумісними типами. Наприклад, у Python вираз 123 + "567" викликає TypeError;</div></div>
+<div class="points"><span>•</span><div>слабкою типізацією часто називають можливість виконувати такі перетворення автоматично. У JavaScript вираз 123 + "567" дає рядок "123567";</div></div>
+<div class="points"><span>•</span><div>явне зазначення типу — програміст записує тип в оголошенні, наприклад int num = 10 у C++;</div></div>
+<div class="points"><span>•</span><div>виведення типу — компілятор визначає тип за виразом, наприклад auto num = 10 у C++;</div></div>
+<div class="points"><span>•</span><div>статична типізація — відповідність операцій типам перевіряють до виконання програми;</div></div>
+<div class="points"><span>•</span><div>динамічна типізація — допустимість операції для конкретних об’єктів перевіряють під час виконання програми.</div></div>
+<p>Одна мова може поєднувати кілька засобів. У C++ програміст може вказати тип змінної або доручити компілятору вивести його. В обох випадках перевірка залишається статичною. У Python до імені можна додати анотацію типу для статичного аналізатора. Саме оголошення анотації не змінює поведінку операцій під час виконання.</p>
+<p>Розглянемо більш детально деякі із наведених характеристик.</p>
+<p>Розглянемо особливості статичної типізації на прикладі C++.</p>
+<div class="points"><span>•</span><div>тип змінної можна зазначити явно або вивести з початкового значення;</div></div>
+<div class="points"><span>•</span><div>під час присвоєння нового значення оголошений тип змінної зберігається;</div></div>
+<div class="points"><span>•</span><div>під час компіляції перевіряється, чи допустима операція для заданих типів.</div></div>
+<p>Основні переваги:</p>
+<div class="points"><span>•</span><div>виявлення несумісних типів аргументів ще до запуску програми;</div></div>
+<div class="points"><span>•</span><div>можливість оптимізувати код, коли компілятор має відомості про типи операндів;</div></div>
+<div class="points"><span>•</span><div>можливість використання статичних аналізаторів коду на етапі розробки.</div></div>
+<p>Як працює динамічна типізація, видно на прикладі Python (рис. 6.1).</p>
+<div class="points"><span>•</span><div>у Python тип змінної під час присвоєння вказувати не потрібно;</div></div>
+<div class="points"><span>•</span><div>кожний об’єкт має свій тип, від якого залежить виконання операцій;</div></div>
+<div class="points"><span>•</span><div>те саме ім’я в різні моменти виконання програми може посилатися на об’єкти різних типів.</div></div>
+<p>Основні переваги:</p>
+<div class="points"><span>•</span><div>простота створення універсальних колекцій;</div></div>
+<div class="points"><span>•</span><div>можливість застосувати один алгоритм сортування до послідовностей елементів різних типів, для яких визначено потрібне порівняння;</div></div>
+<div class="points"><span>•</span><div>можливість випробувати функцію на об’єктах нового класу без попереднього оголошення спільної ієрархії.</div></div>
+<p>Качина типізація (duck typing)<sup><a href="#n-78" id="ref-78">[78]</a></sup>. Вибір операції ґрунтується на доступних об’єктові методах і атрибутах. Наприклад, якщо функція викликає animal.swim_quack(), їй можна передати будь-який об’єкт, що підтримує такий виклик.</p>
+<p>Якщо потрібного методу в об’єкта немає, у Python під час звернення до нього виникне виняток AttributeError<sup><a href="#n-79" id="ref-79">[79]</a></sup>. Частину таких помилок можна знайти до запуску за допомогою анотацій типів і статичного аналізатора.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 6.1. Сильна динамічна типізація у Python" href="../assets/figures/fig-070.png"><img alt="Рис. 6.1. Сильна динамічна типізація у Python" loading="lazy" src="../assets/figures/fig-070.png"/></a></div><figcaption>Рис. 6.1. Сильна динамічна типізація у Python</figcaption></figure>
+<p>Приклад 6.1. Передамо функції duck_testing() по черзі качку, робота-качку й рибу. З’ясуємо, який із трьох викликів завершиться винятком. Після повідомлень програми наведено останній рядок діагностики.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/duck.py">t06/duck.py</a></span></header><div class="expected">Очікуваний результат — AttributeError під час виклику методу, якого немає в об’єкта.</div><pre tabindex="0"><code>class Duck:
+    def swim_quack(self):
+        print("Я качка, я можу плавати та крякати.")
+
+class RoboticDuck:
+    def swim_quack(self):
+        print("Я робот-качка, я можу плавати та крякати.")
+
+class Fish:
+    def swim(self):
+        print("Я риба, я можу плавати, але не можу крякати.")
+
+def duck_testing(animal):
+    animal.swim_quack()
+
+if __name__ == '__main__':
+    duck_testing(Duck())
+    duck_testing(RoboticDuck())
+    # Очікуємо AttributeError: у Fish немає методу swim_quack().
+    duck_testing(Fish())
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/duck.txt">t06/duck.txt</a></span></header><pre tabindex="0"><code>Я качка, я можу плавати та крякати.
+Я робот-качка, я можу плавати та крякати.
+AttributeError: 'Fish' object has no attribute 'swim_quack'
+</code></pre></div>
+<p>Сучасні мови із статичною типізацією, наприклад C++, також мають достатньо можливостей для написання коду без прив’язки до конкретного типу, це т. зв. узагальнене програмування на основі використання шаблонів.</p>
+<p>Приклад 6.2. Пошук індексу першого входження елемента у колекцію<sup><a href="#n-80" id="ref-80">[80]</a></sup> мовами Python і C++. Якщо елемента немає, обидві функції повертають -1.</p>
+<div class="points"><span>•</span><div>Python:</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/find.py">t06/find.py</a></span></header><pre tabindex="0"><code>def find(required_element, items):
+    for (index, element) in enumerate(items):
+        if element == required_element:
+            return index
+    return (-1)
+</code></pre></div>
+<div class="points"><span>•</span><div>C++:</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/find.cpp">t06/find.cpp</a></span></header><pre tabindex="0"><code>#include &lt;vector&gt;
+#include &lt;cstddef&gt;
+
+template &lt;class T&gt;
+std::ptrdiff_t find(const T&amp; required_element, const std::vector&lt;T&gt;&amp; array) {
+    for (std::size_t i = 0; i &lt; array.size(); ++i)
+        if (required_element == array[i])
+            return static_cast&lt;std::ptrdiff_t&gt;(i);
+    return -1;
+}
+</code></pre></div>
+<h2 class="section" id="section-2">Поліморфізм</h2>
+<p>Поліморфізм у мовах програмування є здатністю функції правильно обробляти дані різних типів.</p>
+<p>За спеціалізованого поліморфізму (ad hoc) вибір реалізації залежить від типів аргументів.</p>
+<p>Наприклад, у C++ можна визначити кілька функцій з однаковим ім’ям і різними типами параметрів. Компілятор вибирає перевантажену функцію за аргументами виклику з урахуванням допустимих перетворень типів.</p>
+<p>Універсальний поліморфізм може бути двох типів — параметричний поліморфізм та поліморфізм підтипів.</p>
+<p>За параметричного поліморфізму<sup><a href="#n-81" id="ref-81">[81]</a></sup> один алгоритм застосовують до різних типів даних. Наприклад, у шаблоні функції пошуку тип елемента вектора задає параметр T.</p>
+<p>Поліморфізм підтипів<sup><a href="#n-82" id="ref-82">[82]</a></sup> дає змогу передавати функції об’єкти різних підтипів там, де вона очікує об’єкт базового типу.</p>
+<p>Сформулюємо основні ознаки поліморфізму підтипів.</p>
+<div class="points"><span>•</span><div>у контексті ООП поліморфізм підтипів є здатністю екземплярів дочірнього класу виконувати роль об’єктів батьківського класу, завдяки чому екземпляри дочірнього класу можна використовувати там, де використовуються екземпляри батьківського класу;</div></div>
+<div class="points"><span>•</span><div>спільні властивості об’єктів (набір методів та інколи атрибутів) розміщують в окремому класі або інтерфейсі;</div></div>
+<div class="points"><span>•</span><div>усі підтипи підтримують операції, які становлять спільний інтерфейс. Кожний підтип може мати й додаткові методи;</div></div>
+<div class="points"><span>•</span><div>реалізації методу можуть відрізнятися, але кожна має задовольняти вимоги базового типу. Наприклад, метод обчислення площі для круга й прямокутника застосовує різні формули. Обидва результати мають виражати площу у квадратних одиницях.</div></div>
+<p>Залежно від того, коли вибирають реалізацію операції, розрізняють:</p>
+<div class="points"><span>•</span><div>статичний поліморфізм<sup><a href="#n-83" id="ref-83">[83]</a></sup> — реалізацію вибирають до виконання програми. Прикладом є вибір перевантаженої функції компілятором C++;</div></div>
+<div class="points"><span>•</span><div>динамічний поліморфізм — реалізацію вибирають під час виконання. Наприклад, у Python виклик obj.get_area() залежить від об’єкта, на який у цей момент посилається ім’я obj.</div></div>
+<h2 class="section" id="section-3">Параметричний поліморфізм і качина типізація</h2>
+<p>Алгоритм пошуку з прикладу 6.2 працює з елементами різних типів. Для порівняння елементів йому потрібна операція перевірки рівності. У наступних прикладах простежимо, як у Python можна задати вимоги до об’єктів через виклики їхніх методів.</p>
+<p>Приклад 6.3. Програма працює з геометричними фігурами (рис. 6.2). Розробимо функцію, яка повертає площу переданої їй фігури.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 6.2. Діаграма класів" href="../assets/figures/fig-071.png"><img alt="Рис. 6.2. Діаграма класів" loading="lazy" src="../assets/figures/fig-071.png"/></a></div><figcaption>Рис. 6.2. Діаграма класів</figcaption></figure>
+<p>Визначимо класи Rectangle, Circle і Square. Зверніть увагу на імена методів, що обчислюють площу.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/figures.py">t06/figures.py</a></span></header><pre tabindex="0"><code>from math import pi
+class Rectangle:
+    def __init__(self, w, h):
+        self.__width = w
+        self.__height = h
+
+    def get_rectangle_area(self):
+        return self.__width * self.__height
+
+class Circle:
+    def __init__(self, r):
+        self.__radius = r
+
+    def get_circle_area(self):
+        return pi * self.__radius ** 2
+
+class Square:
+    def __init__(self, a):
+        self.__a = a
+
+    def get_area(self):
+        return self.__a ** 2
+</code></pre></div>
+<p>Збережемо класи у файлі figures.py, а потім обчислимо площі квадрата зі сторонами 5 і 5, заданого як Rectangle, і круга радіуса 2.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/areas.py">t06/areas.py</a></span></header><pre tabindex="0"><code>from figures import Rectangle, Circle
+
+if __name__ == '__main__':
+    rect1 = Rectangle(5,5)
+    circ1 = Circle(2)
+
+    print(rect1.get_rectangle_area())
+    print(circ1.get_circle_area())
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/areas.txt">t06/areas.txt</a></span></header><pre tabindex="0"><code>25
+12.566370614359172
+</code></pre></div>
+<p>Розглянемо декілька варіантів реалізації функції get_area(), яка працює з обома типами даних.</p>
+<p>Перший варіант. Будемо визначати клас об’єкта та застосовувати відповідну функцію:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/dispatch.py">t06/dispatch.py</a></span></header><pre tabindex="0"><code>from figures import Rectangle, Circle, Square
+
+def get_area(obj):
+    if isinstance(obj, Rectangle):
+        return obj.get_rectangle_area()
+    else:
+        return obj.get_circle_area()
+
+if __name__ == '__main__':
+    rect1 = Rectangle(5,5)
+    circ1 = Circle(2)
+
+    print(get_area(rect1))
+    print(get_area(circ1))
+</code></pre></div>
+<p>Для прямокутника й круга функція повертає правильні значення. Що станеться, якщо передати їй квадрат?</p>
+<div class="points"><span>•</span><div>гілка else охоплює всі об’єкти, які не належать до Rectangle. Для квадрата функція спробує викликати get_circle_area() і отримає AttributeError;</div></div>
+<div class="points"><span>•</span><div>з появою нового способу обчислення площі доведеться доповнювати функцію ще однією перевіркою типу.</div></div>
+<p>Другий варіант. Дамо методам обчислення площі прямокутника, круга й квадрата однакове ім’я get_area(). Збережемо також однаковий спосіб їх виклику.</p>
+<p>Це можна зробити з огляду на те, що функція get_area() у кожному класі виконує ту саму роботу — обчислює площу фігури.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/uniform.py">t06/uniform.py</a></span></header><pre tabindex="0"><code>from math import pi
+class Rectangle:
+    def __init__(self, w, h):
+        self.__width = w
+        self.__height = h
+
+    def get_area(self):
+        return self.__width * self.__height
+
+class Circle:
+    def __init__(self, r):
+        self.__radius = r
+
+    def get_area(self):
+        return pi * self.__radius ** 2
+
+class Square:
+    def __init__(self, a):
+        self.__a = a
+
+    def get_area(self):
+        return self.__a ** 2
+</code></pre></div>
+<p>Збережемо ці класи у файлі uniform.py. Тепер функція get_area() викликає однойменний метод переданого об’єкта.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/area.py">t06/area.py</a></span></header><pre tabindex="0"><code>from uniform import Rectangle, Circle, Square
+
+def get_area(obj):
+    return obj.get_area()
+
+if __name__ == '__main__':
+    rect1 = Rectangle(5,5)
+    circ1 = Circle(2)
+    sq1 = Square(7)
+    print(get_area(rect1))
+    print(get_area(circ1))
+    print(get_area(sq1))
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/area.txt">t06/area.txt</a></span></header><pre tabindex="0"><code>25
+12.566370614359172
+49
+</code></pre></div>
+<p>Висновки до нового коду:</p>
+<div class="points"><span>•</span><div>функції для визначення площі мають однакові сигнатури;</div></div>
+<div class="points"><span>•</span><div>визначати клас об’єкта за допомогою isinstance() не потрібно;</div></div>
+<div class="points"><span>•</span><div>для кожного об’єкта Python знаходить відповідну реалізацію get_area(). Так само у прикладі 6.1 мали справу з качиною типізацією;</div></div>
+<div class="points"><span>•</span><div>фігури можна зберігати в одному списку й у циклі виводити площу кожної з них за допомогою print(obj.get_area());</div></div>
+<div class="points"><span>•</span><div>поліморфізм застосовується і до методів типу __str__().</div></div>
+<p>У цьому прикладі спільною вимогою<sup><a href="#n-84" id="ref-84">[84]</a></sup> до всіх фігур є можливість обчислити площу викликом get_area(). Для додавання іншої фігури досить визначити в її класі такий метод.</p>
+<p>Приклад 6.4. Розробити фрагмент програми керування автомобілем (рис. 6.3). Реалізуємо функції start() та drive():</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/cars.py">t06/cars.py</a></span></header><pre tabindex="0"><code>class FuelCar():
+    def start(self):
+        print("FuelCar is starting...")
+
+class ElectricCar():
+    def start(self):
+        print("ElectricCar is starting...")
+
+class HybridCar(ElectricCar):
+    def start(self):
+        print("HybridCar is starting...")
+
+if __name__ == '__main__':
+    cars = [FuelCar(), ElectricCar(), HybridCar()]
+    for car in cars:
+        car.start()
+</code></pre></div>
+<p>Збережемо класи у файлі cars.py. Функція drive() викликає метод start() переданого автомобіля:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/drive.py">t06/drive.py</a></span></header><pre tabindex="0"><code>from cars import HybridCar
+
+def drive(car):
+    car.start()
+
+car = HybridCar()
+drive(car)
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 6.3. Качина типізація на прикладі автомобілів" href="../assets/figures/fig-072.png"><img alt="Рис. 6.3. Качина типізація на прикладі автомобілів" loading="lazy" src="../assets/figures/fig-072.png"/></a></div><figcaption>Рис. 6.3. Качина типізація на прикладі автомобілів</figcaption></figure>
+<h2 class="section" id="section-4">Поліморфізм підтипів</h2>
+<p>Надалі ми розглянемо деякі особливості застосування поліморфізму підтипів на прикладі програм на Python та C#, для того, щоб сформувати уявлення про загальні підходи до використання ієрархії успадковування як основи для поліморфізму підтипів.</p>
+<p>Абстрактний базовий клас визначає спільні операції підтипів. Він може містити абстрактні методи й готові реалізації, які успадковують підкласи.</p>
+<p>Якщо функція очікує об’єкт базового класу, їй можна передати екземпляр будь-якого його підкласу за умови дотримання принципу підстановки.</p>
+<p>Приклад 6.5. Поліморфізм підтипів у Python та C# для ієрархії на рис. 6.4.</p>
+<p>Визначимо базовий абстрактний тип Car із абстрактною функцією start(), реалізація якої є обов’язком дочірніх класів. Зазначимо, що неможливо інстанціювати екземпляр класу Car.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 6.4. Ієрархія успадковування для автомобілів" href="../assets/figures/fig-073.png"><img alt="Рис. 6.4. Ієрархія успадковування для автомобілів" loading="lazy" src="../assets/figures/fig-073.png"/></a></div><figcaption>Рис. 6.4. Ієрархія успадковування для автомобілів</figcaption></figure>
+<p>Відповідно до рис. 6.4 ієрархія буде включати також класи FuelCar, ElectricCar, HybridCar. Зрозуміло, що для початку руху мають відбутися різні процеси у цих автомобілях, але для зовнішнього клієнта (водія) всі вони виглядають однаково. Всі члени ієрархії уміють реалізовувати деяку функцію start(), призначену для ініціалізації процесу руху автомобіля. Водій знає, що він повинен викликати цю функцію і його не цікавить конкретна специфіка реалізації цього функціоналу.</p>
+<p>Розглянемо дві реалізації поліморфізму підтипів. У Python викличемо start() для кожного елемента списку автомобілів. У C# для тих самих дій використаємо масив типу Car[].</p>
+<p>У Python визначимо клас Car на основі ABC з модуля abc. Декоратор @abstractmethod позначає метод start() як абстрактний. Спроба створити екземпляр Car призведе до винятку TypeError.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/abstract.py">t06/abstract.py</a></span></header><pre tabindex="0"><code>from abc import ABC, abstractmethod
+class Car(ABC):
+    @abstractmethod
+    def start(self):
+        """abstract method"""
+
+
+class FuelCar(Car):
+    def start(self):
+        print("FuelCar is starting...")
+
+class ElectricCar(Car):
+    def start(self):
+        print("ElectricCar is starting...")
+
+class HybridCar(ElectricCar):
+    def start(self):
+        print("HybridCar is starting...")
+
+
+# реалізація поліморфізму
+cars = [FuelCar(), ElectricCar(), HybridCar()]
+for car in cars:
+    car.start()
+</code></pre></div>
+<p>Приклад мовою C#<sup><a href="#n-85" id="ref-85">[85]</a></sup>:</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t06/Cars.cs">t06/Cars.cs</a></span></header><pre tabindex="0"><code>using System;
+namespace Theme6
+{
+    abstract class Car { public abstract void Start(); }
+
+    class ElectricCar : Car {
+        public override void Start() { Console.WriteLine("ElectricCar is starting..."); }
+    }
+
+    class HybridCar : ElectricCar
+    {
+        public override void Start() { Console.WriteLine("HybridCar is starting..."); }
+    }
+
+    class FuelCar : Car {
+        public override void Start() { Console.WriteLine("FuelCar is starting..."); } }
+    class Program {
+        static void Main(string[] args) {
+            // створюємо масив автомобілів
+            Car[] cars = { new FuelCar(), new ElectricCar(), new HybridCar() };
+            // тут реалізовано поліморфізм підтипів,
+            // використовується посилання
+            // на базовий абстрактний тип Car
+            foreach (Car car in cars) {
+                car.Start();
+            }
+        }
+    }
+}
+</code></pre></div>
+<p>У програмі мовою C# змінна циклу має тип Car. Під час виконання виклику car.Start() вибір реалізації залежить від того, на який саме автомобіль посилається ця змінна.</p>
+<p>Обидві програми виводять три однакові повідомлення в тому самому порядку. Перевірте, яке повідомлення виведе програма, якщо вилучити перевизначення методу запуску з класу HybridCar.</p>
+<h2 class="section" id="section-5">Резюме</h2>
+<p>У темі вивчили питання типізації у мовах програмування та один із базових принципів ООП — поліморфізм. Поліморфізм спрощує написання та супроводження коду. Поліморфізм буває статичним та динамічним, при цьому для нього є принциповим наявність конкретної функції, а не приналежність до деякого класу.</p>
+<p>Поліморфізм можна реалізувати без спільного базового класу. У Python прикладом є качина типізація, а у C++ — шаблон функції пошуку.</p>
+<p>Успадковування класів дає змогу реалізувати поліморфізм підтипів.</p>
+<p>Поліморфізм та динамічна типізація Python:</p>
+<div class="points"><span>•</span><div>спільний абстрактний базовий клас потрібний, коли хочемо вимагати реалізації певних методів у конкретних підкласах;</div></div>
+<div class="points"><span>•</span><div>метод, викликаний через екземпляр, можна перевизначити в підкласі без спеціального оголошення в базовому класі;</div></div>
+<div class="points"><span>•</span><div>функція може працювати з об’єктами різних класів, якщо вони підтримують потрібні їй операції.</div></div>
+<p>Поліморфізм підтипів у C#:</p>
+<div class="points"><span>•</span><div>спільний інтерфейс можна визначити в базовому класі;</div></div>
+<div class="points"><span>•</span><div>метод базового класу оголошують з модифікатором virtual або abstract, а його перевизначення в підкласі — з модифікатором override;</div></div>
+<div class="points"><span>•</span><div>змінна базового типу може посилатися на екземпляр підкласу;</div></div>
+<div class="points"><span>•</span><div>інтерфейси (C#, Java) також дозволяють досягнути поліморфної поведінки;</div></div>
+<div class="points"><span>•</span><div>під час виклику віртуального методу реалізацію вибирають за фактичним типом об’єкта.</div></div>
+<h2 class="section" id="section-6">Контрольні питання</h2>
+<div class="points"><span>1.</span><div>Дайте визначення поліморфізму.</div></div>
+<div class="points"><span>2.</span><div>Які переваги використання поліморфізму ви можете назвати? Наведіть приклад (не із лекції та практичної роботи).</div></div>
+<div class="points"><span>3.</span><div>Чим перевантаження функцій відрізняється від параметричного поліморфізму?</div></div>
+<div class="points"><span>4.</span><div>Чим відрізняються поліморфізм підтипів та параметричний поліморфізм?</div></div>
+<div class="points"><span>5.</span><div>Дайте визначення абстрактного класу та абстрактного методу.</div></div>
+<div class="points"><span>6.</span><div>Для якого типу поліморфізму використовують ієрархію успадковування?</div></div>
+<div class="points"><span>7.</span><div>Як реалізувати поліморфізм підтипів у Python? Обґрунтуйте відповідь.</div></div>
+<div class="points"><span>8.</span><div>Що називають статичною типізацією? Наведіть приклад перевірки, яку компілятор виконує до запуску програми.</div></div>
+<div class="points"><span>9.</span><div>Що називають динамічною типізацією? Коли в Python виявиться несумісність типів операндів?</div></div>
+<div class="points"><span>10.</span><div>Переваги та недоліки качиної типізації.</div></div>
+<h2 class="lab" id="section-7">Практичне завдання. Використання поліморфізму для створення прикладної програми</h2>
+<p>Реалізуйте операцію, яку програма зможе виконувати для об’єктів різних класів.</p>
+<h2 class="section" id="section-8">Приклад програмної реалізації</h2>
+<p>Розгляньте реалізації з прикладів 6.2 і 6.3.</p>
+<p>Для свого варіанта визначте спільну операцію щонайменше для трьох класів. Наприклад, кожна фігура має метод обчислення площі з однаковою сигнатурою. Розробіть функцію, що викликає цей метод для переданого об’єкта. Якщо потрібного методу немає, функція має повернути None.</p>
+<h2 class="section" id="section-9">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Надайте письмову відповідь на питання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>розробіть щонайменше три класи за своїм варіантом;</div></div>
+<div class="points sub"><span>•</span><div>визначте та обґрунтуйте перелік атрибутів та методів (інтерфейс класу);</div></div>
+<div class="points sub"><span>•</span><div>побудуйте діаграму класів, наведіть програмний код і результати виконання. Обґрунтуйте вибір зв’язків між класами;</div></div>
+<div class="points sub"><span>•</span><div>розробіть модульні тести. Перевірте також виклик функції для об’єкта, у якого потрібного методу немає.</div></div>
+<p>Варіанти завдань:</p>
+<div class="points"><span>1.</span><div>Функція обчислення площі поверхні для програми тривимірного моделювання.</div></div>
+<div class="points"><span>2.</span><div>Функція обчислення площі двовимірної фігури для програми двовимірного моделювання.</div></div>
+<div class="points"><span>3.</span><div>Функція обчислення заробітної плати для комерційної фірми.</div></div>
+<div class="points"><span>4.</span><div>Функція обчислення раціону харчування для тварин у зоопарку.</div></div>
+<div class="points"><span>5.</span><div>Функція, що повертає колір та смак фруктів.</div></div>
+<div class="points"><span>6.</span><div>Функція, що керує рухом персонажів у комп’ютерній грі.</div></div>
+<div class="points"><span>7.</span><div>Функція, що застосовує правильний тип озброєння у комп’ютерній грі.</div></div>
+<div class="points"><span>8.</span><div>Функція для вибору типу ходу у шахах.</div></div>
+<div class="points"><span>9.</span><div>Функція керування транспортним засобом.</div></div>
+<div class="points"><span>10.</span><div>Функція, що повертає тип двигуна та його об’єм для транспортного засобу.</div></div>
+<div class="points"><span>11.</span><div>Функція, що повертає тип переміщення для різних типів тварин (тих, що літають, бігають, повзають тощо).</div></div>
+<div class="points"><span>12.</span><div>Функція, що повертає рід занять для робітників та студентів університету, для студентів також номер групи.</div></div>
+<div class="points"><span>13.</span><div>Функція для перетворення систем координат із декартової в інші (мінімум три).</div></div>
+<div class="points"><span>14.</span><div>Функція, що повертає координати центру плоскої фігури.</div></div>
+<div class="points"><span>15.</span><div>Функція, що повертає параметри орбіти для різних типів об’єктів Сонячної системи.</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-77"><span><a aria-label="Повернутися до примітки 77 в тексті" href="#ref-77">77</a></span><div>Список мов звісно є набагато більшим, тут наведено деякі</div></div><div class="points" id="n-78"><span><a aria-label="Повернутися до примітки 78 в тексті" href="#ref-78">78</a></span><div>If it walks like a duck and it quacks like a duck, then it must be a duck</div></div><div class="points" id="n-79"><span><a aria-label="Повернутися до примітки 79 в тексті" href="#ref-79">79</a></span><div>Деякі типи помилок можна виявити за допомогою аналізаторів коду на кшталт pylint</div></div><div class="points" id="n-80"><span><a aria-label="Повернутися до примітки 80 в тексті" href="#ref-80">80</a></span><div>У C++17 для розкладання пари «індекс і значення» можна використати структуроване зв’язування. Саму послідовність пар потрібно сформувати окремо.</div></div><div class="points" id="n-81"><span><a aria-label="Повернутися до примітки 81 в тексті" href="#ref-81">81</a></span><div>Про різні варіанти типізації у мовах програмування ми поговоримо пізніше у цій темі</div></div><div class="points" id="n-82"><span><a aria-label="Повернутися до примітки 82 в тексті" href="#ref-82">82</a></span><div>Також можливе використання інтерфейсів Java та C#</div></div><div class="points" id="n-83"><span><a aria-label="Повернутися до примітки 83 в тексті" href="#ref-83">83</a></span><div>Докладніше див. шаблонні функції та класи C++, generic у C#.</div></div><div class="points" id="n-84"><span><a aria-label="Повернутися до примітки 84 в тексті" href="#ref-84">84</a></span><div>Під час виклику звичайного методу через екземпляр Python шукає атрибут з урахуванням фактичного класу об’єкта.</div></div><div class="points" id="n-85"><span><a aria-label="Повернутися до примітки 85 в тексті" href="#ref-85">85</a></span><div>Як правило у програмах на C# в подібних випадках використовують інтерфейси</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="05.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Успадковування</b></a><a href="07.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Множинне успадковування</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Типізація у мовах програмування</a><a href="#section-2">Поліморфізм</a><a href="#section-3">Параметричний поліморфізм і качина типізація</a><a href="#section-4">Поліморфізм підтипів</a><a href="#section-5">Резюме</a><a href="#section-6">Контрольні питання</a><a href="#section-7">Практичне завдання. Використання поліморфізму для створення прикладної програми</a><a href="#section-8">Приклад програмної реалізації</a><a href="#section-9">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

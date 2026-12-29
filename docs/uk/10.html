@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 10. Метакласи та декоратори · ООП мовою Python</title>
+<meta content="Тема 10. Метакласи та декоратори. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/10.html" rel="canonical"/>
+
+
+
+<meta content="Тема 10. Метакласи та декоратори · ООП мовою Python" property="og:title"/><meta content="Тема 10. Метакласи та декоратори. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/10.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 10. Метакласи та декоратори · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/10.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-10.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a aria-current="page" href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 10 з 10</div><h1>Метакласи та декоратори</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Мета — з’ясувати, як програма може створювати класи та змінювати їхні методи під час виконання.</p>
+<h2 class="section" id="section-1">Метапрограмування</h2>
+<p>Генератори програм, компілятори, макроси генерують код.</p>
+<p>Метапрограмування — технологія створення програм, які генерують програми або змінюють програми і себе під час виконання.</p>
+<p>Якщо кільком класам потрібно додати однакові перевірки, ці перевірки можна описати один раз і застосувати під час створення кожного класу.</p>
+<p>Ервін Унру (Erwin Unruh) продемонстрував обчислення простих чисел за допомогою шаблонів C++. Числа можна було прочитати в діагностичних повідомленнях компілятора (рис. 10.1).<sup><a href="#n-102" id="ref-102">[102]</a></sup></p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 10.1. Результат роботи першої метапрограми, що генерувала прості числа за допомогою компілятора C++" href="../assets/figures/fig-116.png"><img alt="Рис. 10.1. Результат роботи першої метапрограми, що генерувала прості числа за допомогою компілятора C++" loading="lazy" src="../assets/figures/fig-116.png"/></a></div><figcaption>Рис. 10.1. Результат роботи першої метапрограми, що генерувала прості числа за допомогою компілятора C++</figcaption></figure>
+<p>На цьому прикладі можна простежити, як під час підстановки параметрів шаблону компілятор обчислює значення, які зазвичай одержуємо під час виконання програми.</p>
+<p>Система шаблонів C++ є достатньо потужним інструментом, а розширена підтримка constexpr у C++14 та вище дозволяє використовувати достатньо складні обчислення на етапі компіляції.</p>
+<p>Підтримка можливостей метапрограмування на рівні мови програмування є також у Common Lisp, Ruby, Lua, Python, Smaltalk, Julia та ін., багато із яких підтримують концепцію метакласів.</p>
+<h2 class="section" id="section-2">Класи та метакласи у Python</h2>
+<p>Реалізація класів у Python має свої особливості (рис. 10.2), а саме:</p>
+<div class="points"><span>•</span><div>класи в Python — це об’єкти, як і функції;</div></div>
+<div class="points"><span>•</span><div>після виконання тіла класу інтерпретатор створює клас і зв’язує з ним ім’я;</div></div>
+<p>класи — це, як правило, об’єкти з типом type;</p>
+<div class="points"><span>•</span><div>цей об’єкт (клас) сам може створювати об’єкти (екземпляри), тому він і є класом;</div></div>
+<p>об’єкти класу можна викликати, тобто в них є метод __call__;</p>
+<div class="points"><span>•</span><div>але йому властива поведінка об’єкта:</div></div>
+<div class="points sub"><span>•</span><div>його можна присвоїти змінній;</div></div>
+<div class="points sub"><span>•</span><div>присвоєння іншому імені зберігає посилання на той самий клас;</div></div>
+<div class="points sub"><span>•</span><div>можна додати до нього атрибут-дані або атрибут-метод;</div></div>
+<div class="points sub"><span>•</span><div>його можна передати функції як аргумент;</div></div>
+<div class="points"><span>•</span><div>класи можна створювати «на льоту» в процесі виконання програми (генерувати), що дозволяє змінити поведінку класу за рахунок декорування методів класу.</div></div>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 10.2. Реалізація класів у Python (1)" href="../assets/figures/fig-117.png"><img alt="Рис. 10.2. Реалізація класів у Python (1)" loading="lazy" src="../assets/figures/fig-117.png"/></a><a aria-label="Збільшити. Рис. 10.2. Реалізація класів у Python (2)" href="../assets/figures/fig-118.png"><img alt="Рис. 10.2. Реалізація класів у Python (2)" loading="lazy" src="../assets/figures/fig-118.png"/></a></div><figcaption>Рис. 10.2. Реалізація класів у Python</figcaption></figure>
+<p>Приклад 10.1. Створення класів «на льоту».</p>
+<p>Створимо клас Example функцією type(), передавши ім’я класу, кортеж базових класів і словник атрибутів.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/dynamic.py">t10/dynamic.py</a></span></header><pre tabindex="0"><code>Example = type("Example", (object,), {"value": 10})
+print(Example().value)
+</code></pre></div>
+<p>Клас Example успадковує від object і є екземпляром type (рис. 10.3). Перевірте обидва твердження за допомогою Example.__bases__ і type(Example).</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 10.3. Генерація класів (1)" href="../assets/figures/fig-119.png"><img alt="Рис. 10.3. Генерація класів (1)" loading="lazy" src="../assets/figures/fig-119.png"/></a><a aria-label="Збільшити. Рис. 10.3. Генерація класів (2)" href="../assets/figures/fig-120.png"><img alt="Рис. 10.3. Генерація класів (2)" loading="lazy" src="../assets/figures/fig-120.png"/></a></div><figcaption>Рис. 10.3. Генерація класів</figcaption></figure>
+<p>Метаклас визначає, як створюється клас. Для зміни окремого етапу досить перевизначити відповідний метод.</p>
+<p>Метаклас можна зазначити в заголовку класу за допомогою параметра metaclass. Python враховує також метакласи базових класів. Для класу без явного метакласу й без базових класів використовується type.</p>
+<p>Метаклас отримує ім’я класу, кортеж базових класів і простір імен, у якому виконувалося тіло класу.</p>
+<p>Приклад 10.2. Реалізація метакласу FooType. Для метакласів існує спеціальна форма конструкторів класу, які приймають 3 аргументи — ім’я класу, базові класи (кортеж bases) та задані атрибути (словник attr).</p>
+<p>Для Foo і Bar задамо метод foo(). Виклик FooType() без аргументів створить клас з іменем Undefined. Оскільки словник його атрибутів порожній, виклик fb.foo() спричинить AttributeError.</p>
+<p>Метаклас — фабрика класів із заданими властивостями. Метаклас успадковується від type.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/factory.py">t10/factory.py</a></span></header><div class="expected">Очікуваний результат — AttributeError за відсутності методу foo.</div><pre tabindex="0"><code># Приклад завершується винятком.
+class FooType(type):
+    def __new__(cls, name="Undefined", bases=(), attr=None):
+        print (f"Allocating resources for class: {name}.")
+        return super().__new__(cls, name, bases, {} if attr is None else attr)
+
+    def __init__(cls, name="Undefined", bases=(), attr=None):
+        print (f"Configuring class: {name}")
+        super().__init__(name, bases, {} if attr is None else attr)
+
+if __name__ == "__main__":
+    # створення нових класів
+    Foo = FooType('Foo',(),{'foo':lambda self:'In foo()'})
+    Bar = FooType('Bar',(),{'foo':lambda self:'In bar()'})
+    FooBar = FooType()
+    # створення об'єктів
+    f = Foo()
+    b = Bar()
+    fb = FooBar()
+    # робота із об'єктами
+    print(f.foo())
+    print(b.foo())
+    print(fb.foo())
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/factory.txt">t10/factory.txt</a></span></header><pre tabindex="0"><code>Allocating resources for class: Foo.
+Configuring class: Foo
+Allocating resources for class: Bar.
+Configuring class: Bar
+Allocating resources for class: Undefined.
+Configuring class: Undefined
+In foo()
+In bar()
+AttributeError: 'Undefined' object has no attribute 'foo'
+</code></pre></div>
+<p>Метаклас FooType створює класи з різними наборами атрибутів (рис. 10.4). Ім’я FooBar посилається на клас Undefined. Зіставте виведені повідомлення з викликами __new__() та __init__().</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 10.4. Метаклас FooType" href="../assets/figures/fig-121.png"><img alt="Рис. 10.4. Метаклас FooType" loading="lazy" src="../assets/figures/fig-121.png"/></a></div><figcaption>Рис. 10.4. Метаклас FooType</figcaption></figure>
+<p>Під час створення Foo у словник атрибутів записано лямбда-функцію з ключем "foo". Порівняємо її результат із результатом звичайної функції foo (рис. 10.5).<sup><a href="#n-103" id="ref-103">[103]</a></sup></p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/equivalent.py">t10/equivalent.py</a></span></header><pre tabindex="0"><code>namespace = {"foo": lambda self: "In foo()"}
+
+def foo(self):
+    return "In foo()"
+
+assert namespace["foo"](None) == foo(None)
+</code></pre></div>
+<p class="authors">Рис. 10.5. Лямбда-функція foo() та її еквівалент</p>
+<p>Приклад 10.3. Налаштування «магічних методів» метакласу.</p>
+<p>Простежимо за викликами чотирьох спеціальних методів метакласу — __prepare__(), __new__(), __init__() і __call__().</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/hooks.py">t10/hooks.py</a></span></header><pre tabindex="0"><code>class MetaClass(type):
+    def __new__(mcs, name, bases, attrs, **extra_kwargs):
+        print(f"{mcs} ==&gt; {name}.__new__()")
+        return super().__new__(mcs, name, bases, attrs)
+
+    def __init__(cls, name, bases, attrs, **extra_kwargs):
+        print(f"{cls} ==&gt; {name}.__init__()")
+        super().__init__(name, bases, attrs)
+
+    @classmethod
+    def __prepare__(mcs, cls, bases, **extra_kwargs):
+        print(f"{mcs} ==&gt; {cls}.__prepare__()")
+        return super().__prepare__(cls, bases, **extra_kwargs)
+
+    def __call__(cls, *args, **kwargs):
+        print(f"{cls}.__call__()")
+        return super().__call__(*args, **kwargs)
+</code></pre></div>
+<p>Збережіть MetaClass у файлі hooks.py поруч із user.py. Перед викликом User(name="NewUser") визначимо ініціалізатор, який приймає ім’я користувача.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/user.py">t10/user.py</a></span></header><pre tabindex="0"><code>from hooks import MetaClass
+
+class User(metaclass=MetaClass):
+    def __init__(self, name):
+        self.name = name
+
+if __name__ == "__main__":
+    print(40*"x")
+    print(MetaClass)
+    print(40*"=")
+    print(User)
+    print(40*"*")
+    user = User(name="NewUser")
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/user.txt">t10/user.txt</a></span></header><pre tabindex="0"><code>&lt;class 'hooks.MetaClass'&gt; ==&gt; User.__prepare__()
+&lt;class 'hooks.MetaClass'&gt; ==&gt; User.__new__()
+&lt;class '__main__.User'&gt; ==&gt; User.__init__()
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+&lt;class 'hooks.MetaClass'&gt;
+========================================
+&lt;class '__main__.User'&gt;
+****************************************
+&lt;class '__main__.User'&gt;.__call__()
+</code></pre></div>
+<p>Під час виконання інструкції class User спершу викликається __prepare__(). Після виконання тіла класу спрацьовують __new__() та __init__() метакласу. Під час виклику User(name="NewUser") виконується MetaClass.__call__(), який передає аргументи далі для створення екземпляра User.</p>
+<p>Магічний метод __prepare__() використовують для виконання підготовчої роботи перед створенням нового класу, наприклад, створення словника із атрибутами класу.</p>
+<p>Приклад 10.4. Використання __prepare__().</p>
+<p>Запишемо імена атрибутів у тому порядку, у якому вони з’явилися в просторі імен класу. Звичайний dict зберігає порядок додавання ключів починаючи з Python 3.7. Тут скористаємося OrderedDict, щоб простежити роботу __prepare__().<sup><a href="#n-104" id="ref-104">[104]</a></sup></p>
+<p>Разом з іменами методів до кортежу потрапляють службові імена. Їхній склад залежить від версії Python. Наведений результат одержано у CPython 3.14.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/ordered.py">t10/ordered.py</a></span></header><pre tabindex="0"><code>import collections
+class OrderedMetaClass(type):
+    @classmethod
+    def __prepare__(cls, name, bases, **kwds):
+        return collections.OrderedDict()
+
+    def __new__(cls, name, bases, namespace, **kwds):
+        result = type.__new__(cls,name,bases,dict(namespace))
+        result.members = tuple(namespace)
+        return result
+
+class Foo(metaclass=OrderedMetaClass):
+    def one(self): pass
+    def two(self): pass
+    def three(self): pass
+    def four(self): pass
+
+if __name__ == "__main__":
+    print(Foo.members)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/ordered.txt">t10/ordered.txt</a></span></header><pre tabindex="0"><code>('__module__', '__qualname__', '__firstlineno__', 'one', 'two', 'three', 'four', '__static_attributes__', '__classdictcell__')
+</code></pre></div>
+<h2 class="section" id="section-3">Декоратори функцій (частина 2)</h2>
+<p>Як було показано у темі «Тема 8. Перевантаження операторів. Декоратори», декоратори дозволяють змінити поведінку функції, додаючи до неї певний корисний функціонал. Декоратором може бути як функція так і клас.</p>
+<p>Приклад 10.5. Клас-функтор.<sup><a href="#n-105" id="ref-105">[105]</a></sup></p>
+<p>Якщо клас визначає метод __call__(), його екземпляри можна викликати, як функції.<sup><a href="#n-106" id="ref-106">[106]</a></sup></p>
+<p>Після визначення функтор може використовуватися як звичайна функція, додатково ми можемо використовувати й інші можливості класів, такі як зберігання стану.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/functor.py">t10/functor.py</a></span></header><pre tabindex="0"><code>class Functor:
+    # визначення методу __call__
+    def __call__(self, msg: str) -&gt; None:
+        print(msg)
+
+if __name__ == "__main__":
+    functor = Functor()
+    # використання функтора
+    functor("Hello, World!")
+    functor("Houston, we have a problem.")
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/functor.txt">t10/functor.txt</a></span></header><pre tabindex="0"><code>Hello, World!
+Houston, we have a problem.
+</code></pre></div>
+<p>Розглянемо приклад класу, що використовується як декоратор функції. За аналогією із звичайними функціями-декораторами помістимо виклик функції, що декорується, у функцію-wrapper — __call__().</p>
+<p>Приклад 10.6. Клас-декоратор — це функтор, який у методі __call__() викликає функцію, яку потрібно задекорувати. Якщо потрібно зберегти атрибути оригінальної функції, то можна використати functools.update_wrapper().</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/decor.py">t10/decor.py</a></span></header><pre tabindex="0"><code>from functools import update_wrapper
+class decor():
+
+    def __init__(self, func):
+        self.func = func
+        # для збереження атрибутів функції, що декорується
+        update_wrapper(self, func)
+
+    def __call__(self):
+        print(f"Before a '{self.func.__name__}' function call.")
+        self.func()
+        print(f"After a '{self.func.__name__}' function call.")
+
+@decor
+def foo():
+    print(f"inside 'foo'")
+
+if __name__ == "__main__":
+    foo()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/decor.txt">t10/decor.txt</a></span></header><pre tabindex="0"><code>Before a 'foo' function call.
+inside 'foo'
+After a 'foo' function call.
+</code></pre></div>
+<p>Приклад 10.7. Варіант використання класу-декоратора для організації вкладених декораторів (див. приклад 8.9).</p>
+<p>Для кожного декоратора знадобиться окремий екземпляр. Кожен із них зберігає в self.func посилання на об’єкт, який він огортає.<sup><a href="#n-107" id="ref-107">[107]</a></sup></p>
+<p>Клас decorator має абстрактний метод call(). Створити екземпляр похідного класу можна після реалізації цього методу.</p>
+<p>Ім’я foo тепер посилається на зв’язаний метод call зовнішнього декоратора. Тому вираз foo.__name__ повертає рядок "call". У попередньому прикладі update_wrapper() копіював ім’я початкової функції до обгортки.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/markup.py">t10/markup.py</a></span></header><pre tabindex="0"><code>from abc import ABCMeta, abstractmethod
+
+class decorator(metaclass=ABCMeta):
+
+    def __init__(self):
+        self.func = None
+
+    def __call__(self, func):
+        self.func = func
+        return self.call
+
+    @abstractmethod
+    def call(self, *args, **kwargs):
+        return self.func(*args, **kwargs)
+
+
+class bold(decorator):
+    def call(self):
+        return f"&lt;b&gt;{self.func()}&lt;/b&gt;"
+
+class italic(decorator):
+    def call(self):
+        return f"&lt;i&gt;{self.func()}&lt;/i&gt;"
+
+@bold()
+@italic()
+def foo():
+    return f"'{foo.__name__}'"
+
+if __name__ == "__main__":
+    print(foo())
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/markup.txt">t10/markup.txt</a></span></header><pre tabindex="0"><code>&lt;b&gt;&lt;i&gt;'call'&lt;/i&gt;&lt;/b&gt;
+</code></pre></div>
+<p>Приклад 10.8. Декоратор із параметрами (фабрика декораторів) на основі функцій.</p>
+<p>Дещо складніший варіант використання декораторів, що дозволяє передавати параметри декоратора та параметри функції, що декорується.</p>
+<p>Можна створити посилання на декоратор у вигляді decorator_10 = decorator(10) і надалі використовувати його.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/arguments.py">t10/arguments.py</a></span></header><pre tabindex="0"><code>from functools import wraps
+
+def decorator(n=5):
+    '''Приймає аргумент та передає його далі'''
+    def _decorator(func):
+        '''Приймає функцію'''
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            '''Приймає аргументи функції'''
+            print(f"Do something with arg 'n={n}'")
+            print(f"Do something before function call.")
+            res =  func(*args, **kwargs)
+            print(f"Do something after function call.")
+            return res
+        return wrapper
+    return _decorator
+
+@decorator()
+def foo(a, b):
+    print(f"==&gt; function '{foo.__name__}' called...")
+    return a + b
+
+@decorator(10)
+def bar(a, b):
+    print(f"==&gt; function '{bar.__name__}' called...")
+    return a + b
+
+if __name__ == "__main__":
+    print(foo(5,10))
+    print(bar(5,10))
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/arguments.txt">t10/arguments.txt</a></span></header><pre tabindex="0"><code>Do something with arg 'n=5'
+Do something before function call.
+==&gt; function 'foo' called...
+Do something after function call.
+15
+Do something with arg 'n=10'
+Do something before function call.
+==&gt; function 'bar' called...
+Do something after function call.
+15
+</code></pre></div>
+<p>Приклад 10.9. Декоратор із параметрами (фабрика декораторів), що може викликатися без параметрів (@decorator).</p>
+<p>У даному випадку для передачі параметрів декоратору, потрібно вказати ім’я відповідного параметра (@decorator(n=10)).</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/optional.py">t10/optional.py</a></span></header><pre tabindex="0"><code>from functools import wraps
+
+def decorator(_func=None, *, n=5):
+    '''Приймає аргумент та передає його далі'''
+    def _decorator(func):
+        '''Приймає функцію'''
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            '''Приймає аргументи функції'''
+            print(f"Do something with arg 'n={n}'")
+            print(f"Do something before function call.")
+            res =  func(*args, **kwargs)
+            print(f"Do something after function call.")
+            return res
+        return wrapper
+    return _decorator if _func is None else _decorator(_func)
+
+@decorator
+def foo(a, b):
+    print(f"==&gt; function '{foo.__name__}' called...")
+    return a + b
+
+@decorator(n=10)
+def bar(a, b):
+    print(f"==&gt; function '{bar.__name__}' called...")
+    return a + b
+
+if __name__ == "__main__":
+    print(foo(5,10))
+    print(bar(5,10))
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/optional.txt">t10/optional.txt</a></span></header><pre tabindex="0"><code>Do something with arg 'n=5'
+Do something before function call.
+==&gt; function 'foo' called...
+Do something after function call.
+15
+Do something with arg 'n=10'
+Do something before function call.
+==&gt; function 'bar' called...
+Do something after function call.
+15
+</code></pre></div>
+<p>Приклад 10.10. Декоратор із параметрами (фабрика декораторів) на основі використання класу-декоратора.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/configurable.py">t10/configurable.py</a></span></header><pre tabindex="0"><code>from functools import wraps
+
+class decorator:
+
+    def __init__(self, param=5) -&gt; None:
+        self.n = param
+
+    def __call__(self, func):
+        print(f"Using of the decorator parameter 'param={self.n}'")
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            print(f"Prepare to function call.")
+            rez = func(*args, **kwargs)
+            print(f"After function call.")
+            return rez
+        return wrapper
+
+@decorator()
+def foo(a, b):
+    print(f"==&gt; function '{foo.__name__}' called...")
+    return a + b
+
+if __name__ == "__main__":
+    print(foo(3,4))
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/configurable.txt">t10/configurable.txt</a></span></header><pre tabindex="0"><code>Using of the decorator parameter 'param=5'
+Prepare to function call.
+==&gt; function 'foo' called...
+After function call.
+7
+</code></pre></div>
+<h2 class="section" id="section-4">Декоратори класів та методів класів</h2>
+<p>Все що було розглянуто вище є застосовним також й до методів класів. Існують два шляхи використання декораторів із класами:</p>
+<div class="points"><span>•</span><div>декорування конкретного методу класу;</div></div>
+<div class="points"><span>•</span><div>декорування всього класу, що дозволяє застосувати декоратор до кожного методу класу.</div></div>
+<p>У наведеному фрагменті спочатку застосовується decorator до звичайної функції. Потім classmethod перетворює результат на метод класу. Для статичного методу на місці @classmethod записують @staticmethod.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/method.py">t10/method.py</a></span></header><pre tabindex="0"><code>from functools import wraps
+
+def decorator(func):
+    @wraps(func)
+    def wrapper(*args):
+        return func(*args)
+    return wrapper
+
+class Example:
+    @classmethod
+    @decorator
+    def method(cls, *args):
+        return cls.__name__, args
+
+print(Example.method(1, 2))
+</code></pre></div>
+<p>Декоратор отримує створений клас і може змінити його атрибути або повернути інший об’єкт. У прикладі 10.11 він повертає похідний клас. Початковий клас залишається в ієрархії успадкування.</p>
+<p>Один декоратор можна застосувати до кількох класів, якщо вони мають потрібні йому атрибути.</p>
+<p>Декоратори класів корисні в тих випадках, коли потрібно потрапити в клас і масово впливати на його методи і атрибути.</p>
+<p>Приклад 10.11. Декоратор класу, що розширює функціональність класу.</p>
+<p>У прикладі представлено базовий алгоритм побудови такого декоратора:</p>
+<div class="points"><span>•</span><div>створення функції-декоратора (decorator), що приймає клас як аргумент;</div></div>
+<div class="points"><span>•</span><div>створюємо похідний клас Wrapper із додатковим методом add();</div></div>
+<div class="points"><span>•</span><div>повертаємо Wrapper. Після декорування ім’я Operations посилається на цей клас. Адреса екземпляра у виведенні залежить від запуску.</div></div>
+<p>Звернемо увагу на той факт, що це дуже простий приклад і ми не перевіряли атрибути класу, який декорували.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/operations.py">t10/operations.py</a></span></header><pre tabindex="0"><code>def decorator(cls):
+    class Wrapper(cls):
+
+        def add(self, a, b):
+            return a + b
+    return Wrapper
+
+@decorator
+class Operations:
+
+    def mul(self, a, b):
+        return a * b
+
+if __name__ == '__main__':
+    op = Operations()
+    print(op.mul(4, 4))
+    print(op.add(4, 4))
+    print(op)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/operations.txt">t10/operations.txt</a></span></header><pre tabindex="0"><code>16
+8
+&lt;__main__.decorator.&lt;locals&gt;.Wrapper object at 0x...&gt;
+</code></pre></div>
+<p>Приклад 10.12. Декоратор класу, що додає нову функціональність у існуючі методи.</p>
+<p>Ми будемо використовувати той самий шаблон, але він буде дещо складнішим за рахунок того що нам потрібно отримати доступ до атрибутів класу, що можуть бути використані як функція.</p>
+<p>Зважаючи на те, що ми будемо працювати із внутрішньою структурою класів, у цьому і наступних прикладах будемо використовувати деякі із спеціальних функцій:</p>
+<div class="points"><span>•</span><div>type(obj) — визначення типу;</div></div>
+<div class="points"><span>•</span><div>hasattr(obj, name) — наявність атрибуту;</div></div>
+<div class="points"><span>•</span><div>isinstance(obj, type) — перевірка на приналежність до заданого типу;</div></div>
+<div class="points"><span>•</span><div>getattr(obj, name) — отримати атрибут;</div></div>
+<div class="points"><span>•</span><div>setattr(obj, name) — встановити атрибут;</div></div>
+<div class="points"><span>•</span><div>delattr(obj, name) — видалити атрибут;</div></div>
+<div class="points"><span>•</span><div>__getattr__(self, name) — викликається, якщо звичайний пошук атрибута завершився винятком AttributeError;</div></div>
+<div class="points"><span>•</span><div>__getattribute__(self, name) — викликається під час явного звернення до атрибута екземпляра;</div></div>
+<div class="points"><span>•</span><div>__setattr__(self, name, value) — обробляє присвоєння значення атрибуту;</div></div>
+<div class="points"><span>•</span><div>__delattr__(self, name) — видалити атрибут;</div></div>
+<div class="points"><span>•</span><div>__set_name__(self, owner, name) — повідомляє об’єкт у просторі імен класу, якому класу він належить і під яким іменем його записано;</div></div>
+<div class="points"><span>•</span><div>dir(obj) — повертає впорядкований список імен атрибутів. Словник атрибутів екземпляра, якщо він існує, можна отримати за допомогою vars(obj).</div></div>
+<p>Використання групи get/set методів може призводити до нескінченних рекурсивних викликів і аварійного зупинення програми.</p>
+<p>Скопіюйте timer.py з додатка Е в каталог, де зберігаєте proxy.py. Метод __enter__() таймера запускає відлік, а __exit__() зупиняє його.</p>
+<p>Функція timefunc обгортає виклик функції блоком with. Виміряний час виводимо в секундах.</p>
+<p>Метод __getattribute__() спершу шукає атрибут самої обгортки за допомогою super(). Якщо пошук завершується винятком AttributeError, звертаємося до вкладеного об’єкта. Вимірюємо час виконання зв’язаних методів екземпляра й класу.</p>
+<p>Звернення до статичного методу повертає функцію. Тому для staticmethod_add програма не виведе часу виконання. Щоб охопити й цей випадок, можна перевірити, чи є отриманий об’єкт екземпляром types.FunctionType.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/proxy.py">t10/proxy.py</a></span></header><pre tabindex="0"><code>import time
+from functools import wraps
+# Скопіюйте timer.py з додатка Е до каталогу програми.
+from timer import Timer
+
+def timefunc(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        with Timer() as timer:
+            result = fn(*args, **kwargs)
+        print(f"Executing of {fn.__name__} took {timer.elapsed} seconds." )
+        return result
+    return wrapper
+
+def elapsed_time(cls):
+    class ElapsedTime:
+        def __new__(cls, *args, **kwargs):
+            print(f"{cls.__name__} called.")
+            return super().__new__(cls)
+
+        def __init__(self, *args, **kwargs):
+            self._obj = cls(*args, **kwargs)
+
+        def __getattribute__(self, attribute):
+            # prevent recursion calls
+            try:
+                attr = super().__getattribute__(attribute)
+            except AttributeError:
+                pass
+            else:
+                return attr
+            # decorate bound methods
+            attr = getattr(self._obj, attribute)
+            if isinstance(attr, type(self.__init__)):
+                print(f"debug: {attr} will be decorated.")
+                return timefunc(attr)
+            else:
+                return attr
+
+    return ElapsedTime
+
+@elapsed_time
+class Calc():
+    @classmethod
+    def classmethod_add(cls, a, b):
+        time.sleep(1/5.)
+        res = a + b
+        return res
+
+    @staticmethod
+    def staticmethod_add(a, b):
+        time.sleep(1/3.)
+        res = a + b
+        return res
+
+    def instance_add(self, a, b):
+        time.sleep(2/3)
+        res = a + b
+        return res
+if __name__ == "__main__":
+    add = Calc()
+    add.instance_add(2, 3)
+    add.classmethod_add(2, 3)
+    add.staticmethod_add(2,3)
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/proxy.txt">t10/proxy.txt</a></span></header><pre tabindex="0"><code>ElapsedTime called.
+debug: &lt;bound method Calc.instance_add of &lt;__main__.Calc object at 0x...&gt;&gt; will be decorated.
+Executing of instance_add took ... seconds.
+debug: &lt;bound method Calc.classmethod_add of &lt;class '__main__.Calc'&gt;&gt; will be decorated.
+Executing of classmethod_add took ... seconds.
+</code></pre></div>
+<p>Збережіть proxy.py та timer.py поруч із наступними прикладами. Розглянемо, як змінити методи безпосередньо у класі.</p>
+<div class="points"><span>•</span><div>прочитати атрибути класу;</div></div>
+<div class="points"><span>•</span><div>визначити, які атрибути є функціями, перевіривши їх за допомогою isinstance(member, types.FunctionType);</div></div>
+<div class="points"><span>•</span><div>визначити належність до методів класу чи статичних методів;</div></div>
+<div class="points"><span>•</span><div>замінити вибрані атрибути обгортками. Для classmethod та staticmethod спершу декоруємо функцію з атрибута __func__, потім відновлюємо дескриптор початкового типу.</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/class_decorator.py">t10/class_decorator.py</a></span></header><pre tabindex="0"><code>import types
+from proxy import timefunc as method_decorator
+
+def class_decorator(cls):
+    for name, member in vars(cls).items():
+        if isinstance(member, (types.FunctionType)):
+            setattr(cls, name, method_decorator(member))
+        if isinstance(member, (classmethod, staticmethod)):
+            decorated = type(member)(method_decorator(member.__func__))
+            setattr(cls, name, decorated)
+    return cls
+</code></pre></div>
+<h2 class="section" id="section-5">Метаклас як декоратор методів</h2>
+<p>Дві основні задачі, що вирішують за допомогою метакласів, — генерування класів із заданим набором атрибутів та декорування методів класу.</p>
+<p>Приклад 10.13. Метаклас як декоратор методів. Імпортуємо timefunc із proxy.py. Метаклас Timed обгортає звичайні методи, методи класу та статичні методи до створення класу Calc.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t10/timed.py">t10/timed.py</a></span></header><pre tabindex="0"><code>import time
+import types
+from proxy import timefunc
+
+class Timed(type):
+    def __new__(cls, name, bases, attr):
+        print(name)
+        for key, value in attr.items():
+            # instance methods
+            if type(value) in [types.FunctionType]:
+                attr[key] = timefunc(value)
+            # class and static methods
+            if type(value) in (staticmethod, classmethod):
+                attr[key] = type(value)(timefunc(value.__func__))
+        return super().__new__(cls, name, bases, attr)
+
+class Calc(metaclass=Timed):
+    @classmethod
+    def classmethod_add(cls, a, b):
+        time.sleep(1/5.)
+        res = a + b
+        return res
+
+    @staticmethod
+    def staticmethod_add(a, b):
+        time.sleep(1/3.)
+        res = a + b
+        return res
+
+    def instance_add(self, a, b):
+        time.sleep(2/3)
+        res = a + b
+        return res
+if __name__ == "__main__":
+    add = Calc()
+    add.instance_add(2, 3)
+    add.classmethod_add(2, 3)
+    add.staticmethod_add(2,3)
+</code></pre></div>
+<p>Порівняйте результати обох запусків. У прикладі 10.13 отримаємо час виконання всіх трьох методів. Змінна key містить ім’я окремого атрибута, тому до type.__new__() передаємо початкове ім’я класу Calc.</p>
+<p>Клас object є екземпляром type, а type успадковує від object (рис. 10.6). Це можна перевірити виразами type(object) is type та type.__base__ is object.</p>
+<figure><div class="images multi"><a aria-label="Збільшити. Рис. 10.6. Зв’язок між type та object (1)" href="../assets/figures/fig-122.png"><img alt="Рис. 10.6. Зв’язок між type та object (1)" loading="lazy" src="../assets/figures/fig-122.png"/></a><a aria-label="Збільшити. Рис. 10.6. Зв’язок між type та object (2)" href="../assets/figures/fig-123.png"><img alt="Рис. 10.6. Зв’язок між type та object (2)" loading="lazy" src="../assets/figures/fig-123.png"/></a></div><figcaption>Рис. 10.6. Зв’язок між type та object</figcaption></figure>
+<h2 class="section" id="section-6">Резюме</h2>
+<p>Метакласи генерують класи із заданими характеристиками «на льоту» і їх використовують для побудови ієрархій. Метакласи дозволяють визначити __new__(), __init__(), __call__(), __prepare__().</p>
+<p>Для ілюстрації можливостей метакласів та декораторів наведено приклади практичної реалізації різних можливостей зі створення та зміни класів.</p>
+<p>У модулі abc визначено метаклас ABCMeta. Він дає змогу оголошувати абстрактні базові класи й перевіряти, чи реалізовано абстрактні методи до створення екземпляра.</p>
+<p>Якщо задачу можна вирішити за допомогою декораторів класів, то потрібно віддати перевагу декораторам.</p>
+<h2 class="section" id="section-7">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Як використовують метакласи в Python?</div></div>
+<div class="points"><span>2.</span><div>Поясніть яким чином пов’язані type та object?</div></div>
+<div class="points"><span>3.</span><div>Як за допомогою type створити метаклас?</div></div>
+<div class="points"><span>4.</span><div>Напишіть функцію, що створює метакласи.</div></div>
+<div class="points"><span>5.</span><div>Які вбудовані методи використовують для роботи із метакласом?</div></div>
+<div class="points"><span>6.</span><div>Що таке декоратор функції?</div></div>
+<div class="points"><span>7.</span><div>Чи можна за допомогою метакласів додавати нові методи?</div></div>
+<div class="points"><span>8.</span><div>Чи можна за допомогою метакласів декорувати методи?</div></div>
+<div class="points"><span>9.</span><div>Що таке декоратор класу?</div></div>
+<div class="points"><span>10.</span><div>Наведіть порівняльну характеристику метакласів та декораторів класу (3-4 пункти).</div></div>
+<h2 class="lab" id="section-8">Практичне завдання. Декоратори та метакласи</h2>
+<p>Реалізуйте завдання за допомогою декоратора або метакласу. Простежте, у який момент виконується доданий код.</p>
+<h2 class="section" id="section-9">Приклад програмної реалізації</h2>
+<p>Скористайтеся прикладами 10.1–10.13.</p>
+<h2 class="section" id="section-10">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Надайте письмову відповідь на питання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>розробіть клас, що відповідає варіанту,</div></div>
+<div class="points sub"><span>•</span><div>визначте та обґрунтуйте перелік атрибутів та методів (інтерфейс класу);</div></div>
+<div class="points sub"><span>•</span><div>відобразіть діаграму класу; приведіть програмний код та результати виконання. Дозволено використовувати різні види відносин між класами;</div></div>
+<div class="points sub"><span>•</span><div>напишіть модульний тест.</div></div>
+<p>Виберіть один із класів, розроблених за індивідуальними завданнями тем 5–7. За допомогою метакласу додайте одну з можливостей.</p>
+<div class="points sub"><span>•</span><div>функцію вимірювання часу виконання методів;</div></div>
+<div class="points sub"><span>•</span><div>методи, які виводять значення всіх атрибутів класу;</div></div>
+<div class="points sub"><span>•</span><div>реєстрацію викликів методів у журналі.</div></div>
+<div class="points"><span>4)</span><div>Реалізуйте вибрану зміну за допомогою декоратора класу. Порівняйте результати.</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-102"><span><a aria-label="Повернутися до примітки 102 в тексті" href="#ref-102">102</a></span><div>E. Unruh, Prime number computation, ANSI X3J16-94-0075/ISO WG21-462.</div></div><div class="points" id="n-103"><span><a aria-label="Повернутися до примітки 103 в тексті" href="#ref-103">103</a></span><div>Лямбда-вирази у Python. <a href="https://docs.python.org/3.14/reference/expressions.html#lambda">https://docs.python.org/3.14/reference/expressions.html#lambda</a></div></div><div class="points" id="n-104"><span><a aria-label="Повернутися до примітки 104 в тексті" href="#ref-104">104</a></span><div>Починаючи з Python 3.7, збереження порядку додавання елементів до dict гарантує специфікація мови.</div></div><div class="points" id="n-105"><span><a aria-label="Повернутися до примітки 105 в тексті" href="#ref-105">105</a></span><div>Функтор — функціональний об’єкт</div></div><div class="points" id="n-106"><span><a aria-label="Повернутися до примітки 106 в тексті" href="#ref-106">106</a></span><div>У С++ для цього перевантажують operator() класу-функтора</div></div><div class="points" id="n-107"><span><a aria-label="Повернутися до примітки 107 в тексті" href="#ref-107">107</a></span><div>How to make function decorators and chain them together? (<a href="https://stackoverflow.com/questions/739654/how-to-make-function-decorators-and-chain-them-together/739665#739665">https://stackoverflow.com/questions/739654/how-to-make-function-decorators-and-chain-them-together/739665#739665</a>)</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="09.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Виняткові ситуації</b></a><a href="11.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Додатки</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Метапрограмування</a><a href="#section-2">Класи та метакласи у Python</a><a href="#section-3">Декоратори функцій (частина 2)</a><a href="#section-4">Декоратори класів та методів класів</a><a href="#section-5">Метаклас як декоратор методів</a><a href="#section-6">Резюме</a><a href="#section-7">Питання для самоперевірки</a><a href="#section-8">Практичне завдання. Декоратори та метакласи</a><a href="#section-9">Приклад програмної реалізації</a><a href="#section-10">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>

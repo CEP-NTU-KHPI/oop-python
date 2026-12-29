@@ -1,0 +1,9 @@
+<class 'hooks.MetaClass'> ==> User.__prepare__()
+<class 'hooks.MetaClass'> ==> User.__new__()
+<class '__main__.User'> ==> User.__init__()
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+<class 'hooks.MetaClass'>
+========================================
+<class '__main__.User'>
+****************************************
+<class '__main__.User'>.__call__()

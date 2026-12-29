@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head>
+<meta charset="utf-8"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Тема 9. Виняткові ситуації · ООП мовою Python</title>
+<meta content="Тема 9. Виняткові ситуації. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." name="description"/>
+<link href="https://cep-ntu-khpi.github.io/oop-python/uk/09.html" rel="canonical"/>
+
+
+
+<meta content="Тема 9. Виняткові ситуації · ООП мовою Python" property="og:title"/><meta content="Тема 9. Виняткові ситуації. Об’єктно-орієнтоване програмування мовою Python. О. В. Мнушка, В. М. Савченко, О. Б. Маций. Навчальний посібник українською мовою." property="og:description"/>
+<meta content="article" property="og:type"/><meta content="https://cep-ntu-khpi.github.io/oop-python/uk/09.html" property="og:url"/>
+<meta content="https://cep-ntu-khpi.github.io/oop-python/assets/front.jpg" property="og:image"/><meta content="uk_UA" property="og:locale"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#f6f9ff" name="theme-color"/>
+<link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+
+<script defer="" src="../assets/main.js"></script>
+<link href="../assets/qr.css" rel="stylesheet"/>
+<script defer="" src="../assets/qr.js"></script>
+<link href="../assets/book.css" rel="stylesheet"/><script defer="" src="../assets/book.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Chapter", "name": "Тема 9. Виняткові ситуації · ООП мовою Python", "inLanguage": "uk", "url": "https://cep-ntu-khpi.github.io/oop-python/uk/09.html", "author": [{"@type": "Person", "name": "О. В. Мнушка"}, {"@type": "Person", "name": "В. М. Савченко"}, {"@type": "Person", "name": "О. Б. Маций"}], "isPartOf": {"@type": "Book", "name": "Об’єктно-орієнтоване програмування мовою Python", "url": "https://cep-ntu-khpi.github.io/oop-python/"}}</script></head><body class="reading" id="top">
+<a class="skip" href="#main">До змісту сторінки</a>
+<header class="mast"><div class="wrap head"><a aria-label="Кафедра КІП НТУ «ХПІ» · На головну" class="brand" href="https://cep-ntu-khpi.github.io/"><img alt="CEP" height="34" src="../assets/cep.svg" width="88"/><span>Кафедра КІП<small>НТУ «ХПІ»</small></span></a> <a class="crumb" href="../index.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"></path></svg> Зміст посібника</a>
+
+<a aria-label="Завантажити PDF" class="btn secondary quickPDF" download="" href="../pdf/oop-python-uk.pdf"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg> PDF</a>
+<a aria-label="QR-код і посилання · Відкрити на телефоні" class="qr-launch" href="../assets/qr/oop-python-09.svg" title="QR-код і посилання · Відкрити на телефоні"><svg aria-hidden="true" fill="currentColor" height="22" viewBox="0 0 24 24" width="22"><path d="M1 1h9v9H1zM3 3v5h5V3zM14 1h9v9h-9zM16 3v5h5V3zM1 14h9v9H1zM3 16v5h5v-5z" fill-rule="evenodd"></path><path d="M4.5 4.5h2v2h-2zM17.5 4.5h2v2h-2zM4.5 17.5h2v2h-2zM13 13h4v2h-2v3h-2zM19 13h4v5h-2v-3h-2zM17 17h2v4h-2zM13 20h2v3h-2zM19 21h2v-2h2v4h-4z"></path></svg><span>Відкрити на телефоні</span></a>
+</div></header><div class="layout"><aside class="sidebar"><details open=""><summary><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"></path></svg> Зміст посібника<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 4v16m-7-7 7 7 7-7"></path></svg></summary>
+<nav aria-label="Зміст посібника"><ol class="chapters"><li><a href="00.html"><span>↳</span><b>Вступ</b></a></li>
+<li><a href="01.html"><span>01</span><b>Основи програмування мовою Python</b></a></li>
+<li><a href="02.html"><span>02</span><b>Принципи об’єктно-орієнтованого програмування та дизайну</b></a></li>
+<li><a href="03.html"><span>03</span><b>Модульне тестування із використанням unittest</b></a></li>
+<li><a href="04.html"><span>04</span><b>Відношення залежності, асоціації, агрегації та композиції</b></a></li>
+<li><a href="05.html"><span>05</span><b>Успадковування</b></a></li>
+<li><a href="06.html"><span>06</span><b>Поліморфізм</b></a></li>
+<li><a href="07.html"><span>07</span><b>Множинне успадковування</b></a></li>
+<li><a href="08.html"><span>08</span><b>Перевантаження операторів. Декоратори</b></a></li>
+<li><a aria-current="page" href="09.html"><span>09</span><b>Виняткові ситуації</b></a></li>
+<li><a href="10.html"><span>10</span><b>Метакласи та декоратори</b></a></li>
+<li><a href="11.html"><span>↳</span><b>Додатки</b></a></li>
+<li><a href="12.html"><span>↳</span><b>Список літератури</b></a></li>
+</ol></nav></details></aside>
+<main id="main"><article><div class="kicker"><a href="../index.html">ООП мовою Python</a> / Тема 9 з 10</div><h1>Виняткові ситуації</h1><div class="prose"><div class="chapterLinks"><a download="" href="../assets/examples.zip">Усі приклади ZIP</a><a download="" href="../pdf/oop-python-uk.pdf">Завантажити PDF</a></div><p>Розглянемо, де виникає виняток і як інтерпретатор шукає його обробник. Визначимо власний клас винятку й перевіримо, які дані він передає програмі.</p>
+<h2 class="section" id="section-1">Стек викликів у Python</h2>
+<p>У програмі розрізняють синтаксичні помилки, помилки під час виконання та логічні помилки. Перед виконанням модуля Python перевіряє його синтаксис. Наприклад, пропущену двокрапку після умови if буде виявлено й тоді, коли умова хибна.</p>
+<p>Якщо під час виконання програми не вдалося відкрити файл або виконати ділення, інтерпретатор може повідомити про це за допомогою винятку (exception). Логічна помилка може дати хибний результат і без винятку.</p>
+<p>У разі винятку Python шукає відповідний обробник у поточній функції. Якщо такого обробника немає, пошук продовжується у функції, яка її викликала, і далі за стеком викликів (рис. 9.1).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.1. Спрощена схема кадру стека. Конкретне розміщення даних залежить від реалізації" href="../assets/figures/fig-104.png"><img alt="Рис. 9.1. Спрощена схема кадру стека. Конкретне розміщення даних залежить від реалізації" loading="lazy" src="../assets/figures/fig-104.png"/></a></div><figcaption>Рис. 9.1. Спрощена схема кадру стека. Конкретне розміщення даних залежить від реалізації</figcaption></figure>
+<p>Стек викликів організовано за принципом LIFO (last in, first out). Кожному активному виклику функції відповідає кадр. Він дає змогу встановити, яку інструкцію виконувала функція й які значення мали її локальні змінні.</p>
+<p>Основні проблеми використання стека обумовлені різними форматами стекових кадрів, залежністю від архітектури та можливою оптимізацією коду транслятором (компілятором).</p>
+<p>Це в першу чергу стосується програм, в яких використовуються модулі на різних мовах програмування. Для програм, що компілюються у бінарний формат, компілятор залежно від налаштувань здійснює багаторівневі оптимізації, що також ускладнює роботу механізмів обробки виняткових ситуацій.</p>
+<p>Розкручування стека відбувається у зворотному порядку викликів функцій. Виходячи з блока try, інтерпретатор виконує пов’язаний із ним блок finally.</p>
+<p>За записом про виняток (traceback) можна відтворити послідовність викликів, що призвели до помилки. У Python обробники винятків записують у блоках except.</p>
+<p>Способи побудови механізму розкрутки стека:</p>
+<div class="points"><span>•</span><div>у контексті процесу, що виконується:</div></div>
+<div class="points sub"><span>•</span><div>stacktrace (backtrace);</div></div>
+<div class="points sub"><span>•</span><div>exception handling;</div></div>
+<div class="points sub"><span>•</span><div>crash report;</div></div>
+<div class="points"><span>•</span><div>для іншого процесу, що виконується:</div></div>
+<div class="points sub"><span>•</span><div>debugger;</div></div>
+<div class="points sub"><span>•</span><div>profiler;</div></div>
+<div class="points"><span>•</span><div>для процесу, що вже завершено (postmortem):</div></div>
+<div class="points sub"><span>•</span><div>debugger + core dump.</div></div>
+<p>CPython виконує байт-код, використовуючи стек для проміжних значень виразів. У давніших версіях CPython для обробки винятків використовували також стек блоків. Починаючи з CPython 3.11, діапазони інструкцій та адреси обробників записано в таблиці винятків.<sup><a href="#n-99" id="ref-99">[99]</a></sup><sup><a href="#n-100" id="ref-100">[100]</a></sup></p>
+<p>У наведеному переліку засобів діагностики враховано також програми, які вже завершили роботу. Тепер розглянемо оброблення винятків у програмі, яка виконується.</p>
+<p>Приклад 9.1. Загальна структура обробки виняткової ситуації:</p>
+<div class="points"><span>•</span><div>У блоці try розміщуємо код, під час виконання якого може виникнути виняток.</div></div>
+<div class="points"><span>•</span><div>Обробники except перевіряються в порядку запису. Виконується перший, тип якого відповідає винятку або є базовим класом його типу.</div></div>
+<div class="points"><span>•</span><div>Блок else виконується, якщо блок try завершився без винятку й керування не було передано інструкцією return, break або continue.</div></div>
+<div class="points"><span>•</span><div>Блок finally виконується під час виходу з конструкції try, зокрема й тоді, коли виняток передається далі.</div></div>
+<div class="points"><span>•</span><div>Інструкція raise без аргументів повторно породжує активний виняток. У цьому прикладі після finally отримаємо RuntimeWarning (рис. 9.2).</div></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/raise_again.py">t09/raise_again.py</a></span></header><div class="expected">Очікуваний результат — повторно піднятий RuntimeWarning.</div><pre tabindex="0"><code>try:
+    print("try: генеруємо виняток.")
+    raise RuntimeWarning
+except Exception as err:
+    print("except: перший обробник – ", err.__class__)
+    print("except: повторне підняття винятку.")
+    raise
+else:
+    print("else: винятків не було.")
+finally:
+    print("finally: цей блок виконається завжди")
+</code></pre></div>
+<p>Перехоплюйте той виняток, для якого передбачено обробку. У прикладі Exception перехоплює й RuntimeWarning. Блок else пропускаємо, а після finally бачимо повідомлення про необроблений виняток.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.2. Виняток у програмі під час налагодження" href="../assets/figures/fig-105.png"><img alt="Рис. 9.2. Виняток у програмі під час налагодження" loading="lazy" src="../assets/figures/fig-105.png"/></a></div><figcaption>Рис. 9.2. Виняток у програмі під час налагодження</figcaption></figure>
+<p>Приклад 9.2. За допомогою dis порівняємо байт-код оброблення винятків у різних версіях CPython.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/bytecode.py">t09/bytecode.py</a></span></header><pre tabindex="0"><code>import dis
+def func():
+    a = "in function...)"
+    try:
+        a = "in try..."
+    except (RuntimeError, ArithmeticError):
+        a = "in runtime exception..."
+    finally:
+        a = "in finally..."
+
+dis.dis(func)
+</code></pre></div>
+<p>За допомогою модуля dis ми можемо представити байт-код, організацію блоків try/except та переходів між блоками у придатному для читання вигляді (рис. 9.3).</p>
+<p>На рис. 9.3 подано байт-код попередньої версії CPython. У ній інтерпретатор зберігав відомості про активні обробники в стеку блоків.</p>
+<p>Числа ліворуч позначають рядки вихідної програми. Символи &gt;&gt; указують на інструкції, до яких можливий перехід. Праворуч наведено назви операцій, їхні аргументи й пояснення.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.3. Байт-код програми" href="../assets/figures/fig-106.png"><img alt="Рис. 9.3. Байт-код програми" loading="lazy" src="../assets/figures/fig-106.png"/></a></div><figcaption>Рис. 9.3. Байт-код програми</figcaption></figure>
+<p>Запустіть bytecode.py і порівняйте виведення з рис. 9.3. У CPython 3.14 наприкінці знайдете таблицю ExceptionTable. Її записи пов’язують діапазони інструкцій з обробниками.</p>
+<p>Розглянемо позначення на рис. 9.3.</p>
+<p>Аргументи SETUP_FINALLY на рисунку вказують адреси 44 і 16. Ці числа стосуються саме наведеної версії байт-коду.</p>
+<p>За адресою 16 починається перевірка типу винятку. Обробник підходить для RuntimeError, ArithmeticError та їхніх підкласів.</p>
+<p>За адресою 44 розташовано код finally. Він виконується також у разі, коли жоден обробник except не підійшов. У нашій функції звичайне присвоєння рядка не спричиняє жодного з указаних винятків.</p>
+<h2 class="section" id="section-2">Стандартні класи винятків</h2>
+<p>Коренем ієрархії винятків є BaseException (рис. 9.4). Більшість прикладних винятків успадковують від Exception. Обробник except Exception не перехоплює SystemExit, KeyboardInterrupt і GeneratorExit.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.4. Класи винятків Python 3.8" href="../assets/figures/fig-107.png"><img alt="Рис. 9.4. Класи винятків Python 3.8" loading="lazy" src="../assets/figures/fig-107.png"/></a></div><figcaption>Рис. 9.4. Класи винятків Python 3.8</figcaption></figure>
+<h2 class="section" id="section-3">Шаблони обробки виняткових ситуацій</h2>
+<p>Розрізняють декілька шаблонів:</p>
+<div class="points"><span>•</span><div>шаблон №1 — код, що виконується, розміщується у блоці try. У разі винятку виконується блок операторів except (рис. 9.5);</div></div>
+<div class="points"><span>•</span><div>Шаблон №2 — блок else містить дії після нормального завершення try (рис. 9.6).</div></div>
+<div class="points"><span>•</span><div>шаблон №3 — додається блок finally, що виконується завжди. Цей блок може бути і в Шаблоні №1 (рис. 9.7);</div></div>
+<div class="points"><span>•</span><div>шаблон №4 — генерація винятку, що є одним із вбудованих або користувальницьким класом виняткових ситуацій (рис. 9.8);</div></div>
+<p>Як було вказано вище, рекомендовано перехоплювати конкретний тип винятків, а не клас Exception, що дає змогу правильно інтерпретувати місце та тип виняткової ситуації.</p>
+<p>У блоці try залишайте операції, для яких призначено обробники. Якщо одним обробником FileNotFoundError охопити відкриття кількох файлів, то доведеться додатково з’ясовувати, який саме файл не знайдено. Окремі блоки try дають змогу розрізнити ці випадки.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.5. Шаблон №1 обробки виняткової ситуації" href="../assets/figures/fig-108.png"><img alt="Рис. 9.5. Шаблон №1 обробки виняткової ситуації" loading="lazy" src="../assets/figures/fig-108.png"/></a></div><figcaption>Рис. 9.5. Шаблон №1 обробки виняткової ситуації</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.6. Шаблон №2 обробки виняткової ситуації" href="../assets/figures/fig-109.png"><img alt="Рис. 9.6. Шаблон №2 обробки виняткової ситуації" loading="lazy" src="../assets/figures/fig-109.png"/></a></div><figcaption>Рис. 9.6. Шаблон №2 обробки виняткової ситуації</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.7. Шаблон №3 обробки виняткової ситуації" href="../assets/figures/fig-110.png"><img alt="Рис. 9.7. Шаблон №3 обробки виняткової ситуації" loading="lazy" src="../assets/figures/fig-110.png"/></a></div><figcaption>Рис. 9.7. Шаблон №3 обробки виняткової ситуації</figcaption></figure>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.8. Шаблон №4 генерації виняткової ситуації" href="../assets/figures/fig-111.png"><img alt="Рис. 9.8. Шаблон №4 генерації виняткової ситуації" loading="lazy" src="../assets/figures/fig-111.png"/></a></div><figcaption>Рис. 9.8. Шаблон №4 генерації виняткової ситуації</figcaption></figure>
+<p>Приклад 9.3. Шаблон №1. Відкривання відсутнього файла для читання спричиняє FileNotFoundError. Обробник FileExistsError пропускає цей виняток (рис. 9.9).</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.9. Неправильний тип класу винятку" href="../assets/figures/fig-112.png"><img alt="Рис. 9.9. Неправильний тип класу винятку" loading="lazy" src="../assets/figures/fig-112.png"/></a></div><figcaption>Рис. 9.9. Неправильний тип класу винятку</figcaption></figure>
+<p>Приклад 9.4. Шаблон №1. Дозволяється використовувати більше ніж один блок except.</p>
+<p>У новому сеансі ім’я d не визначено. Обчислення d / 0 припиняється вже під час пошуку d, тому NameError перехоплює останній обробник. Задайте d = 1 і порівняйте результат. Чи дійде виконання до відкривання файла?</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/handlers.py">t09/handlers.py</a></span></header><pre tabindex="0"><code># Змінна d не визначена.
+try:
+    s = d / 0
+    with open("file.log") as file:
+        read_data = file.read()
+except FileExistsError as exc:
+    print("File couldn't be created. {}".format(exc))
+except FileNotFoundError as exc:
+    print("Could not open file.log. {}".format(exc))
+except ZeroDivisionError as exc:
+    print("Divide by 0. {}".format(exc))
+except Exception as exc:
+    print("Something wrong. {}".format(exc))
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/handlers.txt">t09/handlers.txt</a></span></header><pre tabindex="0"><code>Something wrong. name 'd' is not defined
+</code></pre></div>
+<p>Приклад 9.5. Шаблон №2. Запустіть програму в каталозі, де можна створити файл file.log. Після виходу з with спробуємо записати в той самий файл ще один рядок. Після наведеного рядка виведення програма завершиться винятком.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/closed.py">t09/closed.py</a></span></header><div class="expected">Очікуваний результат — ValueError під час запису в закритий файл.</div><pre tabindex="0"><code># Приклад завершується винятком.
+try:
+    with open("file.log", "w") as file:
+        file.write("useful info")
+except FileNotFoundError as exc:
+    print("Could not open file.log. {}"
+        .format(exc))
+else:
+    print("Виняткової ситуації не виникло.")
+    try:
+        file.write("test data")
+    except OSError as exc:
+        print("Cannot write to file")
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/closed.txt">t09/closed.txt</a></span></header><pre tabindex="0"><code>Виняткової ситуації не виникло.
+</code></pre></div>
+<p>Коли виконується file.write("test data"), ім’я file усе ще посилається на файловий об’єкт, проте його атрибут closed уже має значення True.</p>
+<p>Запис у закритий файл спричиняє ValueError. Обробник OSError його пропускає (рис. 9.10). Замініть OSError на ValueError і повторіть запуск.</p>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.10. Запис у закритий файл" href="../assets/figures/fig-113.png"><img alt="Рис. 9.10. Запис у закритий файл" loading="lazy" src="../assets/figures/fig-113.png"/></a></div><figcaption>Рис. 9.10. Запис у закритий файл</figcaption></figure>
+<p>Приклад 9.5а. Шаблон №3. Створіть порожній файл file3.log і відкрийте його для читання. При спробі запису виникне io.UnsupportedOperation. Блок finally закриє файл. Якщо ж відкривання файла не вдалося, виконання до try не дійде.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/readonly.py">t09/readonly.py</a><sup><a href="#n-101" id="ref-101">[101]</a></sup></span></header><pre tabindex="0"><code>import io
+
+# Підготуйте порожній файл file3.log.
+f = open("file3.log", "r")
+try:
+    f.write("write info in log.")
+except io.UnsupportedOperation as exc:
+    print(f"Cannot write to file. {exc}")
+else:
+    print("Виняткової ситуації не виникло.")
+finally:
+    print("Звільнення ресурсів.")
+    f.close()
+</code></pre></div>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/readonly.txt">t09/readonly.txt</a></span></header><pre tabindex="0"><code>Cannot write to file. not writable
+Звільнення ресурсів.
+</code></pre></div>
+<p>Приклад 9.6. Шаблон №4. Запустіть програму в каталозі, де немає file1.log.</p>
+<p>Обробник виведе повідомлення й повторно підніме FileNotFoundError. Інструкцію raise без аргументів використовують, коли виняток має обробити також код, що викликав функцію. За відсутності активного винятку така інструкція спричинить RuntimeError.</p>
+<p>Цей шаблон не використовують для побудови бізнес-логіки.</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/propagate.py">t09/propagate.py</a></span></header><div class="expected">Очікуваний результат — FileNotFoundError за відсутності файла.</div><pre tabindex="0"><code># Приклад завершується винятком.
+try:
+    with open("file1.log") as file:
+        read_data = file.read()
+except FileNotFoundError as exc:
+    print(f"Could not open file1.log. {exc}")
+    raise
+finally:
+    print("Цей блок виконається завжди")
+</code></pre></div>
+<h2 class="section" id="section-4">Класи винятків користувача</h2>
+<p>Для прикладних бібліотек доречно реалізувати спеціальний клас для обробки виняткових ситуацій (рис. 9.11):</p>
+<div class="points"><span>•</span><div>спеціальні винятки покращують зручність використання класу;</div></div>
+<div class="points"><span>•</span><div>методи __init__() та __str__() можна успадкувати від Exception або визначити власні;</div></div>
+<div class="points"><span>•</span><div>від розробника залежить, що буде робити його власний клас для обробки винятків;</div></div>
+<div class="points"><span>•</span><div>інструкцією raise можна породити виняток;</div></div>
+<div class="points"><span>•</span><div>дозволяється будувати ієрархію спеціальних класів винятків.</div></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.11. Побудова спеціальних класів для обробки винятків" href="../assets/figures/fig-114.png"><img alt="Рис. 9.11. Побудова спеціальних класів для обробки винятків" loading="lazy" src="../assets/figures/fig-114.png"/></a></div><figcaption>Рис. 9.11. Побудова спеціальних класів для обробки винятків</figcaption></figure>
+<p>Все що було сказане про стандартні винятки справедливе й для класів винятків користувача.</p>
+<p>Основною мотивацією використання класів винятків користувача є надання конкретної інформації про винятки відповідно до предметної галузі, наприклад, для певного набору даних можна створити класи винятків AppValueUnderflow та AppValueOverflow, що будуть сигналізувати про вихід значення за дозволений діапазон, втім, з погляду стандартного типу даних, діапазони можуть бути дозволеними.</p>
+<p>У будь-якому разі, додавання класів винятків користувача повинно спрощувати роботу із прикладною бібліотекою, а самі класи винятків мають забезпечити очікуваний результат.</p>
+<p>Приклад 9.7. Визначимо базовий клас MyAppException і його підклас. Повідомлення про необроблений виняток міститиме назву спеціалізованого класу (рис. 9.12).</p>
+<div class="listing"><header><span><a download="" href="../assets/examples/t09/custom.py">t09/custom.py</a></span></header><div class="expected">Очікуваний результат — власний виняток MyAppSpecializedException.</div><pre tabindex="0"><code># Приклад завершується винятком.
+class MyAppException(Exception):
+    def __init__(self, *args):
+        self.message = args[0] if args else None
+
+    def __str__(self):
+        if self.message:
+            return f"MyAppException, {self.message}"
+        else:
+            return "MyAppException has been raised."
+
+class MyAppSpecializedException(MyAppException):
+    def __str__(self):
+        if self.message:
+            return f"MyAppSpecializedException, {self.message}"
+        else:
+            return "MyAppSpecializedException has been raised."
+
+raise MyAppSpecializedException("Houston, We’ve Had a Problem.")
+</code></pre></div>
+<figure><div class="images"><a aria-label="Збільшити. Рис. 9.12. Результат генерування винятку" href="../assets/figures/fig-115.png"><img alt="Рис. 9.12. Результат генерування винятку" loading="lazy" src="../assets/figures/fig-115.png"/></a></div><figcaption>Рис. 9.12. Результат генерування винятку</figcaption></figure>
+<h2 class="section" id="section-5">Резюме</h2>
+<p>Контроль за винятками дозволяє керувати процесом виконання програми та її завершення. Винятки не використовують для реалізації бізнес-логіки.</p>
+<p>Не рекомендується використання except без визначення типу винятку та except Exception, тому слід визначити можливі виняткові ситуації у програмі та перехоплювати саме їх.</p>
+<p>Коли потрібно розрізняти кілька помилок прикладної бібліотеки, для них можна визначити спільний базовий клас, похідний від Exception.</p>
+<p>Потрібно ретельно планувати роботу із винятками та враховувати той факт, що у модулях верхнього рівня може нічого бути не відомим про клас винятку користувача, що призведе до несподіваного аварійного завершення програми при спробі передати обробку винятку у модулі верхнього рівня.</p>
+<h2 class="section" id="section-6">Питання для самоперевірки</h2>
+<div class="points"><span>1.</span><div>Назвіть основні причини виникнення виняткових ситуацій?</div></div>
+<div class="points"><span>2.</span><div>Що таке структура даних «стек»? Назвіть його основні характеристики та дозволені операції.</div></div>
+<div class="points"><span>3.</span><div>Що таке стек викликів? Як він використовується?</div></div>
+<div class="points"><span>4.</span><div>Як організувати обробку виняткової ситуації за допомогою стандартних класів винятків?</div></div>
+<div class="points"><span>5.</span><div>Коли використовується блок else?</div></div>
+<div class="points"><span>6.</span><div>Коли використовується блок finally?</div></div>
+<div class="points"><span>7.</span><div>Чи може блок else містити вкладений блок try…except?</div></div>
+<div class="points"><span>8.</span><div>Як побудувати спеціальний клас винятків? Які методи повинні бути в ньому?</div></div>
+<div class="points"><span>9.</span><div>Для чого не потрібно використовувати механізм обробки виключень?</div></div>
+<div class="points"><span>10.</span><div>Як передати виключення у модуль верхнього рівня, якщо у модулі вже перехоплено певну виняткову ситуацію?</div></div>
+<h2 class="lab" id="section-7">Практичне завдання. Обробка виняткових ситуацій</h2>
+<p>Для кожного можливого збою визначте, яка частина програми може його обробити. Перевірте роботу обробника на відповідних вхідних даних.</p>
+<h2 class="section" id="section-8">Приклад програмної реалізації</h2>
+<p>Скористайтеся прикладами 9.3–9.7.</p>
+<h2 class="section" id="section-9">Індивідуальне завдання</h2>
+<div class="points"><span>1)</span><div>Дайте відповіді на запитання для самоперевірки.</div></div>
+<div class="points"><span>2)</span><div>Повторіть приклади, надайте у звіті результат виконання, поясніть результати.</div></div>
+<div class="points"><span>3)</span><div>Виконайте індивідуальне завдання:</div></div>
+<div class="points sub"><span>•</span><div>розробіть клас, що відповідає варіанту,</div></div>
+<div class="points sub"><span>•</span><div>визначте та обґрунтуйте перелік атрибутів та методів (інтерфейс класу);</div></div>
+<div class="points sub"><span>•</span><div>відобразіть діаграму класу; приведіть програмний код та результати виконання. Дозволено використовувати різні види відносин між класами.</div></div>
+<div class="points sub"><span>•</span><div>Розробіть модульні тести.</div></div>
+<div class="points"><span>4)</span><div>Результати мають містити приклади обробки всіх заданих виняткових ситуацій.</div></div>
+<p>Варіанти завдань:</p>
+<div class="points"><span>1)</span><div>Реалізувати клас, що репрезентує час у форматі «DD:MM:YY», перевантажте «-», «-=», «&gt;», «&gt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>2)</span><div>Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «*», «*=», «/», «/=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у вигляді десяткового дробу.</div></div>
+<div class="points"><span>3)</span><div>Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «&gt;», «&gt;=», «&lt;», «&lt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у вигляді десяткового дробу.</div></div>
+<div class="points"><span>4)</span><div>Клас, що репрезентує «великі» цілі числа, число зберігається у двох змінних — молодша частина та старша частина, кожна частина може зберігати від 0 до 9999, перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>5)</span><div>Реалізувати клас, для роботи із зростом людей та тварин у форматі «M,CC», максимальний зріс — 6 м 99 см, перевантажте «+», «+=», «-», «-=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>6)</span><div>Реалізувати клас, для роботи із вагою у форматі «KK,GGG», тобто максимальна вага не перевищує 99,999 кг, перевантажте «+», «+=», «-», «-=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>7)</span><div>Реалізувати клас, що репрезентує час у форматі «HH:MM:SS» Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «-», «-=», «&gt;», «&gt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>8)</span><div>Реалізувати клас для роботи із 4-х розрядними вісімковими числами (0000…7777), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>9)</span><div>Реалізувати клас, що репрезентує час у форматі «HH:MM:SS» Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>10)</span><div>Реалізувати клас, що репрезентує дату у форматі «YY:MM:DD», перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін.</div></div>
+<div class="points"><span>11)</span><div>Клас, що репрезентує великі цілі числа, число зберігається у двох змінних — молодша частина та старша частина, кожна частина може зберігати від 0 до 9999, перевантажте «&gt;», «&gt;=», «&lt;», «&lt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>12)</span><div>Клас, що репрезентує правильні дробі (1/2, 4/7), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у вигляді десяткового дробу.</div></div>
+<div class="points"><span>13)</span><div>Реалізувати клас, що репрезентує римські числа, перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>14)</span><div>Реалізувати клас, що репрезентує римські числа, перевантажте «&gt;», «&gt;=», «&lt;», «&lt;=», «==» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div>
+<div class="points"><span>15)</span><div>Реалізувати клас для роботи із 3-х розрядними п’ятирічними числами (000…555), перевантажте «+», «+=», «-», «-=» та необхідні «магічні методи» __init__, __str__(), __repr__() та ін. Забезпечити представлення результату у десятковій системі числення.</div></div><h2 id="section-notes">Примітки</h2><div class="notes"><div class="points" id="n-99"><span><a aria-label="Повернутися до примітки 99 в тексті" href="#ref-99">99</a></span><div>У CPython інтерпретатор виконує байт-код. Його склад може змінюватися від версії до версії.</div></div><div class="points" id="n-100"><span><a aria-label="Повернутися до примітки 100 в тексті" href="#ref-100">100</a></span><div>Модуль dis. <a href="https://docs.python.org/3.14/library/dis.html">https://docs.python.org/3.14/library/dis.html</a></div></div><div class="points" id="n-101"><span><a aria-label="Повернутися до примітки 101 в тексті" href="#ref-101">101</a></span><div>Це дещо синтетичний приклад, але легко уявити, що ресурси вже виділені і з ними працюють, а у разі помилки їх потрібно звільнити</div></div></div></div></article>
+<nav aria-label="Навігація між темами" class="step"><a href="08.html"><span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>Попередня</span><b>Перевантаження операторів. Декоратори</b></a><a href="10.html"><span>Наступна<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></span><b>Метакласи та декоратори</b></a></nav>
+<div class="attribution"><p>© О. В. Мнушка, В. М. Савченко, О. Б. Маций, 2021. © ХНАДУ, 2021. <a href="https://repository.kpi.kharkov.ua/entities/publication/b0c1a766-c1b6-4bb6-99e5-906aab9ffbe3">Бібліотека ХПІ</a> · <a href="https://dspace.khadi.kharkov.ua/items/d2dcd029-4963-4223-b4f0-82eb01bcbfe4">Репозитарій ХНАДУ</a> · ISBN оригіналу 978-966-303-752-3.</p><p>Електронна версія з виправленнями. Оновлено пояснення й приклади. Знімки екрана відтворюють середовище 2021 року.</p></div></main><aside class="onpage"><p>На цій сторінці</p><a href="#section-1">Стек викликів у Python</a><a href="#section-2">Стандартні класи винятків</a><a href="#section-3">Шаблони обробки виняткових ситуацій</a><a href="#section-4">Класи винятків користувача</a><a href="#section-5">Резюме</a><a href="#section-6">Питання для самоперевірки</a><a href="#section-7">Практичне завдання. Обробка виняткових ситуацій</a><a href="#section-8">Приклад програмної реалізації</a><a href="#section-9">Індивідуальне завдання</a><a href="#section-notes">Примітки</a></aside></div><footer class="foot"><div class="wrap"><div><strong>Кафедра «Комп’ютерна інженерія та програмування»</strong><br/>Національний технічний університет «Харківський політехнічний інститут»</div>
+<div class="fnav"><a href="https://web.kpi.kharkov.ua/cep/">Сайт кафедри <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="mailto:cep@khpi.edu.ua">cep@khpi.edu.ua</a><a aria-label="Угору" class="toTop" href="#top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" viewBox="0 0 24 24" width="22"><path d="M12 20V4m7 7-7-7-7 7"></path></svg></a></div></div></footer>
+</body></html>
